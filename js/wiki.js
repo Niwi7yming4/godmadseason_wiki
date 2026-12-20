@@ -8,13 +8,15 @@
   if (!DATA) return;
 
   const NAV_ITEMS = [
-    { id: "home", label: "首頁總覽", href: "index.html", count: null, icon: "assets/mc/item_nether_star.png" },
-    { id: "weapons", label: "神話武器", href: "weapons.html", count: DATA.weapons.length, icon: "assets/mc/item_netherite_sword.png" },
-    { id: "equipment", label: "裝備與飾品", href: "equipment.html", count: DATA.equipment.length, icon: "assets/mc/item_totem_of_undying.png" },
-    { id: "entities", label: "Boss・餓鬼・天象", href: "entities.html", count: DATA.bosses.length + DATA.entities.length + DATA.phenomena.length, icon: "assets/mc/item_ender_eye.png" },
-    { id: "vfx", label: "粒子序列圖鑑", href: "vfx.html", count: (window.VFX_ALL || DATA.vfxSequences).length, icon: "assets/mc/item_experience_bottle.png" },
-    { id: "archive", label: "0.1.0 典藏", href: "archive.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
-    { id: "agents", label: "AGENTS.md 規範", href: "agents.html", count: null, icon: "assets/mc/item_enchanted_book.png" }
+    { id: "home", label: "首頁", href: "index.html", count: null, icon: "assets/mc/item_nether_star.png" },
+    { id: "weapons", label: "神兵連段", href: "weapons.html", count: null, icon: "assets/mc/item_netherite_sword.png" },
+    { id: "equipment", label: "裝備服飾", href: "equipment.html", count: null, icon: "assets/mc/item_totem_of_undying.png" },
+    { id: "entities", label: "角色生物", href: "entities.html", count: null, icon: "assets/mc/item_ender_eye.png" },
+    { id: "world", label: "世界探索", href: "world.html", count: null, icon: "assets/mc/item_ender_eye.png" },
+    { id: "items", label: "道具符生", href: "items.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
+    { id: "vfx", label: "粒子 GIF", href: "vfx.html", count: null, icon: "assets/mc/item_experience_bottle.png" },
+    { id: "versions", label: "版本差異", href: "versions.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
+    { id: "archive", label: "歷代典藏", href: "archive.html", count: null, icon: "assets/mc/item_enchanted_book.png" }
   ];
 
   // 真實 MC 1.20.1 合成素材貼圖 (擷取自 minecraft-assets 1.20.1)
@@ -244,7 +246,7 @@
         return `<a class="tab-btn ${active}" href="${item.href}"><img src="${esc(item.icon)}" alt="" class="tab-icon">${esc(item.label)}${badge}</a>`;
       }).join("");
 
-      const searchPlaceholder = pageId === "home" ? "前往武器／裝備圖鑑搜尋..." : "即時搜尋名稱、ID、招式或屬性...";
+      const searchPlaceholder = pageId === "home" ? "搜尋全站條目..." : "即時搜尋名稱、ID、招式或屬性...";
       topbar.innerHTML = `
         <div class="brand-box">
           <div class="brand-emblem">
@@ -254,7 +256,7 @@
             <div class="brand-text-main">${esc(DATA.meta.modName)}</div>
             <div class="brand-text-sub">
               <span>百科圖鑑 WIKI</span>
-              <span class="ver-badge">開發快照 · 正式 0.1.0 尚未公開</span>
+              <span class="ver-badge">0.1.1 · 彼岸花開</span>
             </div>
           </div>
         </div>
@@ -262,7 +264,7 @@
         <div class="topbar-controls">
           <button class="mc-btn mobile-tree-toggle" id="mobileTreeBtn">☰ 目錄</button>
           <button class="mc-btn" id="bgmToggleBtn">🎵 音樂：關</button>
-          <button class="mc-btn" id="petToggleBtn">🐾 桌寵：開</button>
+          <button class="mc-btn" id="petToggleBtn">🐾 桌寵：關</button>
           <div class="top-search">
             <input type="search" id="globalSearch" placeholder="${esc(searchPlaceholder)}">
           </div>
@@ -279,87 +281,42 @@
       draftStrip.innerHTML = `
         <div style="display:flex;align-items:center;gap:8px;">
           <img src="assets/mc/block_soul_fire_0.png" alt="Soul Fire" class="soul-fire-icon soul-fire-anim">
-          <span><strong>【開發快照聲明】</strong>本百科依目前開發中模組快照建置，<strong>正式 0.1.0 版本尚未公開</strong>，實際數值與美術將隨後續更新持續調整。</span>
+          <span><strong>0.1.1 版本資料</strong> · 依模組封包與原始碼同步。</span>
         </div>
         <div class="tag-row" style="align-items:center;">
           <span class="tag tag-gold">${esc(DATA.meta.mcVersion)} Forge</span>
-          <a class="mc-btn" href="AGENTS.md" target="_blank" rel="noopener">📄 原始 AGENTS.md</a>
-          <a class="mc-btn" href="agents.html">📖 圖鑑閱讀規範</a>
+          <a class="mc-btn" href="versions.html">版本差異</a>
+          <a class="mc-btn" href="archive.html">歷代典藏</a>
         </div>
       `;
     }
 
     const sideTree = document.getElementById("sideTree");
     if (sideTree) {
-      const currentHash = window.location.hash.replace("#", "");
-      const weaponLinks = DATA.weapons.map((w) => {
-        const isActive = pageId === "weapons" && currentHash === w.id ? "active" : "";
-        return `
-          <li>
-            <a class="tree-link ${isActive}" href="weapons.html#${esc(w.id)}" data-tree-page="weapons" data-tree-id="${esc(w.id)}">
-              <span style="display:flex;align-items:center;gap:7px;min-width:0;">
-                <img src="${esc(w.icon)}" alt="" class="tree-mini-icon">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(w.name)}</span>
-              </span>
-              <span style="font-size:0.72rem;color:var(--text-dim);">${esc(w.baseDamage)}</span>
-            </a>
-          </li>
-        `;
+      const groups = [
+        ["玩家圖鑑", [["神兵與連段","weapons.html"],["裝備與服飾","equipment.html"],["符生與宿主相容","symbionts.html"],["物品與符生","items.html"],["製作配方","recipes.html"]]],
+        ["探索世界", [["神明、首領與生態","entities.html"],["世界探索與祭壇","world.html"],["進度圖鑑","advancements.html"]]],
+        ["展示與版本", [["粒子 GIF 圖鑑","vfx.html"],["0.1.0 → 0.1.1","versions.html"],["歷代版本典藏","archive.html"],["資料維護規範","agents.html"]]]
+      ];
+      const currentFile = location.pathname.split("/").pop() || "index.html";
+      const groupMarkup = groups.map(([title,entries]) => {
+        const links = entries.map(([name,href]) =>
+          '<li><a class="tree-link '+(currentFile===href?'active':'')+'" href="'+esc(href)+'"><span>'+esc(name)+'</span></a></li>').join("");
+        return '<div><div class="tree-group-title">'+esc(title)+'</div><ul class="tree-items">'+links+'</ul></div>';
       }).join("");
+      sideTree.innerHTML = groupMarkup;
 
-      const equipLinks = DATA.equipment.map((eq) => {
-        const isActive = pageId === "equipment" && currentHash === eq.id ? "active" : "";
-        return `
-          <li>
-            <a class="tree-link ${isActive}" href="equipment.html#${esc(eq.id)}" data-tree-page="equipment" data-tree-id="${esc(eq.id)}">
-              <span style="display:flex;align-items:center;gap:7px;min-width:0;">
-                <img src="${esc(eq.icon)}" alt="" class="tree-mini-icon">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(eq.name)}</span>
-              </span>
-            </a>
-          </li>
-        `;
-      }).join("");
-
-      sideTree.innerHTML = `
-        <div>
-          <div class="tree-group-title">
-            <span style="display:flex;align-items:center;gap:6px;"><img src="assets/mc/item_netherite_sword.png" class="tree-mini-icon"> 神話武器檢索</span>
-            <span>${DATA.weapons.length}</span>
-          </div>
-          <ul class="tree-items">${weaponLinks}</ul>
-        </div>
-        <div>
-          <div class="tree-group-title">
-            <span style="display:flex;align-items:center;gap:6px;"><img src="assets/mc/block_amethyst_cluster.png" class="tree-mini-icon"> 裝備與飾品檢索</span>
-            <span>${DATA.equipment.length}</span>
-          </div>
-          <ul class="tree-items">${equipLinks}</ul>
-        </div>
-        <div>
-          <div class="tree-group-title">
-            <span style="display:flex;align-items:center;gap:6px;"><img src="assets/mc/item_enchanted_book.png" class="tree-mini-icon"> 世界與規範</span>
-          </div>
-          <ul class="tree-items">
-            <li><a class="tree-link ${pageId === "entities" ? "active" : ""}" href="entities.html#boss"><span>古神 Boss（伊邪那美 / 提亞瑪特）</span></a></li>
-            <li><a class="tree-link" href="entities.html#gaki"><span>餓鬼怪物與衍生體</span></a></li>
-            <li><a class="tree-link" href="entities.html#phenomenon"><span>世界天象（倒懸神都 / 春至）</span></a></li>
-            <li><a class="tree-link ${pageId === "vfx" ? "active" : ""}" href="vfx.html"><span>實機粒子序列圖鑑 (${(window.VFX_ALL || []).length})</span></a></li>
-            <li><a class="tree-link ${pageId === "agents" ? "active" : ""}" href="agents.html"><span>AGENTS.md 開發規範</span></a></li>
-          </ul>
-        </div>
-      `;
     }
 
     if (pageId === "archive") {
       const badge = topbar?.querySelector(".ver-badge");
-      if (badge) badge.textContent = "0.1.0 · 首次公開測試";
+      if (badge) badge.textContent = document.body.dataset.version || "歷代版本典藏";
       if (draftStrip) draftStrip.textContent = "版本典藏　/　以下保留當年上架文字與展示素材。";
     }
     const footer = document.getElementById("pageFooter");
     if (footer) {
       footer.innerHTML = `
-        <span>${esc(DATA.meta.modName)} (${esc(DATA.meta.modId)}) · ${esc(pageId === "archive" ? "0.1.0 · 首次公開測試" : DATA.meta.stage)}</span>
+        <span>${esc(DATA.meta.modName)} (${esc(DATA.meta.modId)}) · ${esc(pageId === "archive" ? (document.body.dataset.version || "歷代版本典藏") : DATA.meta.stage)}</span>
         <span>${esc(DATA.meta.loader)} · ${esc(DATA.meta.tagline)}</span>
       `;
     }
@@ -434,7 +391,7 @@
     const search = document.getElementById("globalSearch");
     search?.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && search.value.trim()) {
-        window.location.href = `weapons.html?q=${encodeURIComponent(search.value.trim())}`;
+        window.location.href = `search.html?q=${encodeURIComponent(search.value.trim())}`;
       }
     });
   }
@@ -1047,7 +1004,7 @@
           "每一把神兵都有獨立建模跟第一人稱活體動畫喔！",
           "黃泉刀閒置久了還會自己敲刀鞘、拒絕歸鞘呢！",
           "拖曳我可以帶我去逛別的地方，雙擊我會跳起來喔！",
-          "正式 0.1.0 尚未公開，目前為開發快照！"
+          "0.1.1 彼岸花開，旅途還在繼續！"
         ]
       },
       {
@@ -1058,7 +1015,7 @@
           "嘶……（並沒有要爆炸，只是在賞花）",
           "Spring 降臨！金色裂隙和花瓣好漂亮～",
           "點右上角可以開啓溫柔的 MC 風格環境鋼琴音樂～",
-          "按鍵盤 ← → 可以快速切換神兵圖鑑！",
+          "在圖鑑搜尋武器或角色名稱，就可以找到相關資料！",
           "雙擊我會有驚喜跳躍動作喔！"
         ]
       },
@@ -1153,10 +1110,13 @@
     }));
 
     const petNodes = [];
-    let petsVisible = true;
+    let petsVisible = false;
+    try { petsVisible = localStorage.getItem("gms-wiki-pets") === "on"; } catch {}
     const toggleBtn = document.getElementById("petToggleBtn");
+    if (toggleBtn) toggleBtn.textContent = petsVisible ? "🐾 桌寵：開" : "🐾 桌寵：關";
     toggleBtn?.addEventListener("click", () => {
       petsVisible = !petsVisible;
+      try { localStorage.setItem("gms-wiki-pets", petsVisible ? "on" : "off"); } catch {}
       petNodes.forEach((n) => { n.style.display = petsVisible ? "flex" : "none"; });
       toggleBtn.textContent = petsVisible ? "🐾 桌寵：開" : "🐾 桌寵：關";
     });
@@ -1164,6 +1124,7 @@
     pets.forEach((p, idx) => {
       const el = document.createElement("div");
       el.className = "pet-mascot walking";
+      el.style.display = petsVisible ? "flex" : "none";
       el.style.left = `${p.x}px`;
       el.style.bottom = `${p.y}px`;
       el.innerHTML = `
@@ -1355,10 +1316,10 @@
     renderChrome();
     const page = document.body.dataset.page;
     if (page === "home") renderHome();
-    if (page === "weapons") renderWeapons();
-    if (page === "equipment") renderEquipment();
-    if (page === "entities") renderEntities();
-    if (page === "vfx") renderVfxGallery();
+    if (page === "weapons" && !document.body.dataset.catalog) renderWeapons();
+    if (page === "equipment" && !document.body.dataset.catalog) renderEquipment();
+    if (page === "entities" && !document.body.dataset.catalog) renderEntities();
+    if (page === "vfx" && !document.body.dataset.catalog) renderVfxGallery();
     startAnimations();
     initAmbientAudio();
     initMascotPets();

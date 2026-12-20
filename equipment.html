@@ -1,30 +1,17 @@
-﻿<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>裝備與飾品 — 神的瘋狂時節 v0.1.0 Wiki</title>
-  <link rel="stylesheet" href="css/wiki.css?v=20261117">
-</head>
-<body data-page="equipment">
-  <div class="wiki-shell">
-    <header class="topbar" id="topbar"></header>
-    <div class="draft-strip" id="draftStrip"></div>
-
-    <div class="workspace">
-      <aside class="side-tree mc-panel" id="sideTree"></aside>
-
-      <main class="stage">
-        <div class="showcase-strip mc-panel" id="equipStrip"></div>
-        <section class="inspector mc-panel-gold" id="equipInspector"></section>
-        <div class="card-grid" id="equipGrid"></div>
-      </main>
-    </div>
-
-    <footer class="footer mc-panel" id="pageFooter"></footer>
-  </div>
-
-  <script src="js/data.js?v=20261117"></script>
-  <script src="js/wiki.js?v=20261117"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裝備與服飾 — 神的瘋狂時節 0.1.1 Wiki</title>
+<link rel="stylesheet" href="css/wiki.css?v=v011catalog"><link rel="stylesheet" href="css/catalog.css?v=v011catalog">
+</head><body data-page="equipment" data-catalog="equipment">
+<div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
+<div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside>
+<main class="stage"><section class="catalog-header mc-panel-gold"><h1>裝備與服飾</h1><p>包含神話穿戴神器、六套和風裝束、佩飾與其他可穿戴條目。</p></section>
+<section class="catalog-toolbar mc-panel"><label for="catalog-query">搜尋條目<input id="catalog-query" type="search" placeholder="中文名、ID、招式或效果"></label>
+<label for="catalog-category">分類<select id="catalog-category"><option value="all">全部分類</option></select></label>
+<a class='mc-btn' href='weapons.html'>戰鬥連段</a><a class="mc-btn lookup-all" href="search.html">全站檢索</a></section>
+<div class="catalog-split"><section class="catalog-results">
+<div class="catalog-pagination mc-panel"><span id="catalog-count" role="status"></span><div><button class="mc-btn" id="catalog-prev">‹ 上一頁</button> <button class="mc-btn" id="catalog-next">下一頁 ›</button></div></div>
+<div id="catalog-list" class="catalog-list"></div><div class="catalog-pagination mc-panel"><span id="catalog-count-bottom"></span><div><button class="mc-btn" id="catalog-prev-bottom">‹ 上一頁</button> <button class="mc-btn" id="catalog-next-bottom">下一頁 ›</button></div></div></section>
+<section id="catalog-detail" class="catalog-detail mc-panel-gold" aria-label="條目詳細資料"></section></div></main></div><footer class="footer mc-panel" id="pageFooter"></footer>
+</div><script src="js/data.js?v=v011catalog"></script><script src="js/vfx-data.js?v=v011catalog"></script>
+<script src="js/wiki.js?v=v011catalog"></script><script src="js/catalog.js?v=v011catalog"></script></body></html>

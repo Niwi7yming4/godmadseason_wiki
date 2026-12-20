@@ -1,40 +1,17 @@
-﻿<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>粒子序列圖鑑 — 神的瘋狂時節 Wiki</title>
-  <link rel="stylesheet" href="css/wiki.css?v=20261117">
-</head>
-<body data-page="vfx">
-  <div class="wiki-shell">
-    <header class="topbar" id="topbar"></header>
-    <div class="draft-strip" id="draftStrip"></div>
-
-    <div class="workspace">
-      <aside class="side-tree mc-panel" id="sideTree"></aside>
-
-      <main class="stage">
-        <section class="mc-panel-gold" style="padding:18px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-            <div>
-              <div class="section-heading" style="margin-bottom:4px;">實機粒子動畫圖鑑（209 組循環 GIF）</div>
-              <p style="font-size:0.88rem;color:var(--text-muted);">已將序列幀預先合成為循環動畫 GIF 展示（不直接公開原始拆幀貼圖），支援依武器前綴篩選與關鍵字搜尋。</p>
-            </div>
-            <span class="tag tag-purple">共 209 組循環 GIF</span>
-          </div>
-        </section>
-
-        <div class="filter-bar mc-panel" id="vfxFilters"></div>
-        <div class="vfx-showcase-grid" id="vfxAllGrid"></div>
-      </main>
-    </div>
-
-    <footer class="footer mc-panel" id="pageFooter"></footer>
-  </div>
-
-  <script src="js/data.js?v=20261117"></script>
-  <script src="js/vfx-data.js?v=20261117"></script>
-  <script src="js/wiki.js?v=20261117"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>粒子動圖圖鑑 — 神的瘋狂時節 0.1.1 Wiki</title>
+<link rel="stylesheet" href="css/wiki.css?v=v011catalog"><link rel="stylesheet" href="css/catalog.css?v=v011catalog">
+</head><body data-page="vfx" data-catalog="vfx">
+<div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
+<div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside>
+<main class="stage"><section class="catalog-header mc-panel-gold"><h1>粒子動圖圖鑑</h1><p>以 0.1.1 模組粒子序列製成 GIF，按名稱與歸屬查閱。圖中播放速率供展示。</p></section>
+<section class="catalog-toolbar mc-panel"><label for="catalog-query">搜尋條目<input id="catalog-query" type="search" placeholder="中文名、ID、招式或效果"></label>
+<label for="catalog-category">分類<select id="catalog-category"><option value="all">全部分類</option></select></label>
+<a class='mc-btn' href='archive-0.1.1.html'>完整戰鬥展示</a><a class="mc-btn lookup-all" href="search.html">全站檢索</a></section>
+<div class="catalog-split"><section class="catalog-results">
+<div class="catalog-pagination mc-panel"><span id="catalog-count" role="status"></span><div><button class="mc-btn" id="catalog-prev">‹ 上一頁</button> <button class="mc-btn" id="catalog-next">下一頁 ›</button></div></div>
+<div id="catalog-list" class="catalog-list"></div><div class="catalog-pagination mc-panel"><span id="catalog-count-bottom"></span><div><button class="mc-btn" id="catalog-prev-bottom">‹ 上一頁</button> <button class="mc-btn" id="catalog-next-bottom">下一頁 ›</button></div></div></section>
+<section id="catalog-detail" class="catalog-detail mc-panel-gold" aria-label="條目詳細資料"></section></div></main></div><footer class="footer mc-panel" id="pageFooter"></footer>
+</div><script src="js/data.js?v=v011catalog"></script><script src="js/vfx-data.js?v=v011catalog"></script>
+<script src="js/wiki.js?v=v011catalog"></script><script src="js/catalog.js?v=v011catalog"></script></body></html>

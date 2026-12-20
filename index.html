@@ -1,72 +1,25 @@
-﻿<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>神的瘋狂時節 v0.1.0 百科圖鑑 — 首頁</title>
-  <link rel="stylesheet" href="css/wiki.css?v=20261117">
-</head>
-<body data-page="home">
-  <div class="wiki-shell">
-    <header class="topbar" id="topbar"></header>
-    <div class="draft-strip" id="draftStrip"></div>
-
-    <div class="workspace">
-      <aside class="side-tree mc-panel" id="sideTree"></aside>
-
-      <main class="stage">
-        <section class="mc-panel" style="padding:14px 18px">
-          <a class="mc-btn" href="archive.html">0.1.0 首頁典藏</a>
-          <span style="color:var(--text-muted)">　首度公開測試的原文與七張動圖</span>
-        </section>
-        <section class="mc-panel-gold" style="padding:18px;">
-          <div class="section-heading">0.1.0 模組實裝統計</div>
-          <div class="stats-grid" id="homeStats"></div>
-        </section>
-
-        <section class="mc-panel" style="padding:18px;">
-          <div class="section-heading">實機 8 幀序列粒子特效展示台（Live VFX）</div>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">直接讀取模組 <code>textures/particle/*_0..7.png</code> 序列幀貼圖即時循環播放：</p>
-          <div class="vfx-showcase-grid" id="vfxShowcase"></div>
-        </section>
-
-        <section class="mc-panel" style="padding:18px;">
-          <div class="section-heading">核心模組設計精華與系統架構</div>
-          <div style="display:grid;gap:10px;font-size:0.92rem;color:var(--text-muted);">
-            <div>• <strong style="color:var(--gold-bright);">獨立建模與武器「活體感」（<code>life.json</code> / <code>fidget</code> / <code>inspect</code>）</strong>：神兵與裝備皆擁有獨立 3D 建模與專屬第一人稱動作分鏡；武器在閒置時會自主呼吸、凝視、敲擊刀鞘甚至「拒絕歸鞘」，裝備也會隨水位、受擊與檢視鍵做出即時肢體回饋。</div>
-            <div>• <strong style="color:var(--gold-bright);">太刀深度連段與流派演化（<code>ComboSchool</code> / <code>Combo HUD</code>）</strong>：以太刀「黃泉津大神・穢血刀」為核心示範，結合雙持刀鞘（<code>socket2</code>）、拋鞘、延遲斬、解放一閃、格擋反擊，並依每日戰鬥習慣於「骨／蛆／蛇／鞘」四大流派間演化。</div>
-            <div>• <strong style="color:var(--gold-bright);">餓鬼道・真刀（<code>blade</code>）</strong>：獨立第一人稱狀態機、五段連招與 6 種情態變式、7 種可切換技能、活體投擲實體（<code>living_blade</code>）與處決吞形。</div>
-            <div>• <strong style="color:var(--gold-bright);">資料驅動神兵與神話裝備（<code>weapon</code> / <code>equipment</code>）</strong>：透過 <code>moveset.json</code> 驅動 14 把跨文明武器與 11 件神話裝備，整合連段取消、頓幀（hitstop）與 <code>meshvfx</code> 網格特效。</div>
-            <div>• <strong style="color:var(--gold-bright);">古神 Boss（WIP）、餓鬼生態與世界天象</strong>：規劃伊邪那美、提亞瑪特兩位古神 Boss（設計製作中），搭配 5 種餓鬼怪物、4 種花粉症原版特殊怪與 2 種大型天穹天象。</div>
-          </div>
-        </section>
-
-        <section class="mc-panel" style="padding:18px;">
-          <div class="section-heading">操作按鍵一覽</div>
-          <div class="table-wrap mc-recess">
-            <table>
-              <thead><tr><th>按鍵 / 組合</th><th>動作說明</th><th>備註</th></tr></thead>
-              <tbody id="keysTable"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="mc-panel" style="padding:18px;">
-          <div class="section-heading">管理員測試指令</div>
-          <div class="table-wrap mc-recess">
-            <table>
-              <thead><tr><th>指令</th><th>權限</th><th>效果說明</th></tr></thead>
-              <tbody id="commandsTable"></tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <footer class="footer mc-panel" id="pageFooter"></footer>
-  </div>
-
-  <script src="js/data.js?v=20261117"></script>
-  <script src="js/wiki.js?v=archive010"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首頁總覽 — 神的瘋狂時節 0.1.1 Wiki</title>
+<link rel="stylesheet" href="css/wiki.css?v=v011catalog"><link rel="stylesheet" href="css/catalog.css?v=v011catalog">
+</head><body data-page="home">
+<div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
+<div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside>
+<main class="stage"><section class="catalog-hero mc-panel-gold">
+<div><p class="source">Minecraft 1.20.1 · Forge 47.x · Java 17</p>
+<h1>神的瘋狂時節 · 0.1.1</h1><p>彼岸花開。走進神話世界，跟隨巨掌的攻勢、神兵的連段，以及旅人和妖靈的行跡。</p>
+<div class="actions"><a class="mc-btn" href="versions.html">0.1.0 → 0.1.1 版本差異</a><a class="mc-btn" href="archive-0.1.1.html">新版首頁與動圖</a><a class="mc-btn" href="archive.html">歷代典藏</a></div>
+</div><img src="assets/curseforge/0.1.1/00-red-spider-lily.gif" alt="0.1.1 彼岸花開"></section>
+<section class="catalog-section mc-panel"><h2>0.1.1 圖鑑資料</h2><div id="catalog-overview" class="catalog-overview"></div>
+<p class="catalog-muted">統計依 0.1.1 的實際條目及資源設定產生，實體語系涵蓋可召喚生物、衍生實體及特殊角色。配方與進度以封包檔案及顯示內容為準。</p></section>
+<section class="catalog-section mc-panel"><h2>開始遊玩</h2>
+<p><strong>新挑戰。</strong> 前往雪女宅邸、紅葉神社、傀儡劇場、雪乃道場與死神檔案館，依各祭壇的原址互動方式挑戰首領。</p>
+<p><strong>伊邪那美第二形態。</strong> 巨掌落地時攻擊指節或登掌反擊，繞行花冠，觀察肩膀動作與發亮的花絲。</p>
+<p><strong>戰鬥。</strong> 赫梯使用踝環連踢與鎖鏈擒拿，八岐的伸頸追咬、孔雀明王的展羽與俄耳甫斯之琴的七音混奏各有節奏。</p>
+<p><a href="world.html">查看祭壇與聚落</a> · <a href="weapons.html">查看武器連段</a> · <a href="recipes.html">查詢配方</a></p></section>
+<section class="catalog-section mc-panel"><h2>操作按鍵</h2><p class="catalog-muted">使用預設按鍵；可於 Minecraft 控制選單自訂。各武器的招式提示以遊戲內為準。</p>
+<div class="detail-table"><table><thead><tr><th>按鍵</th><th>動作</th><th>說明</th></tr></thead><tbody id="keysTable"></tbody></table></div>
+</section><section class="catalog-section mc-panel"><h2>管理員指令</h2><div class="detail-table"><table><thead><tr><th>指令</th><th>權限</th><th>用途</th></tr></thead><tbody id="commandsTable"></tbody></table></div></section>
+</main></div><footer class="footer mc-panel" id="pageFooter"></footer>
+</div><script src="js/data.js?v=v011catalog"></script><script src="js/vfx-data.js?v=v011catalog"></script>
+<script src="js/wiki.js?v=v011catalog"></script><script src="js/catalog.js?v=v011catalog"></script></body></html>

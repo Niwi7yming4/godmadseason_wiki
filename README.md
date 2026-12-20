@@ -1,7 +1,8 @@
 # 神的瘋狂時節 (Gods' Mad Season) — 資料百科 Wiki
 
-本專案為 Minecraft 1.20.1 Forge 模組 **《神的瘋狂時節 (Gods' Mad Season)》** 之官方資料百科網站（目前為**開發快照 Snapshot 版本，正式 0.1.0 尚未公開**）。
+本專案為 Minecraft 1.20.1 Forge 模組 **《神的瘋狂時節 (Gods' Mad Season)》** 之官方資料百科網站（圖鑑資料保留開發快照）。
 
+- [0.1.0 公開測試原文與動圖](assets/curseforge/0.1.0/) · [網頁典藏](https://niwi7yming4.github.io/godmadseason_wiki/archive.html)
 - 線上瀏覽（GitHub Pages）：`https://niwi7yming4.github.io/godmadseason_wiki/`（或本機直接開啟 `index.html`）
 - AI 開發與擴充規範：請參閱 [`AGENTS.md`](AGENTS.md)（或圖鑑版 [`agents.html`](agents.html)）
 

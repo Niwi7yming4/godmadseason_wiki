@@ -13,6 +13,7 @@
     { id: "equipment", label: "裝備與飾品", href: "equipment.html", count: DATA.equipment.length, icon: "assets/mc/item_totem_of_undying.png" },
     { id: "entities", label: "Boss・餓鬼・天象", href: "entities.html", count: DATA.bosses.length + DATA.entities.length + DATA.phenomena.length, icon: "assets/mc/item_ender_eye.png" },
     { id: "vfx", label: "粒子序列圖鑑", href: "vfx.html", count: (window.VFX_ALL || DATA.vfxSequences).length, icon: "assets/mc/item_experience_bottle.png" },
+    { id: "archive", label: "0.1.0 典藏", href: "archive.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
     { id: "agents", label: "AGENTS.md 規範", href: "agents.html", count: null, icon: "assets/mc/item_enchanted_book.png" }
   ];
 
@@ -350,10 +351,15 @@
       `;
     }
 
+    if (pageId === "archive") {
+      const badge = topbar?.querySelector(".ver-badge");
+      if (badge) badge.textContent = "0.1.0 · 首次公開測試";
+      if (draftStrip) draftStrip.textContent = "版本典藏　/　以下保留當年上架文字與展示素材。";
+    }
     const footer = document.getElementById("pageFooter");
     if (footer) {
       footer.innerHTML = `
-        <span>${esc(DATA.meta.modName)} (${esc(DATA.meta.modId)}) · ${esc(DATA.meta.stage)}</span>
+        <span>${esc(DATA.meta.modName)} (${esc(DATA.meta.modId)}) · ${esc(pageId === "archive" ? "0.1.0 · 首次公開測試" : DATA.meta.stage)}</span>
         <span>${esc(DATA.meta.loader)} · ${esc(DATA.meta.tagline)}</span>
       `;
     }

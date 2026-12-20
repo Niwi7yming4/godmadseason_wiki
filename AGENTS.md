@@ -60,6 +60,7 @@ Wiki 中所有數值、名稱、招式與指令，皆須直接從上層模組原
 wiki/
 ├── AGENTS.md              # 本規範文件（AI 協作指南）
 ├── agents.html            # AGENTS.md 的同風格圖鑑視覺化頁面
+├── archive.html           # 0.1.0 首頁典藏，原文與動圖固定存放於 assets/curseforge/0.1.0/
 ├── index.html             # 首頁：開發快照總覽、實機 8 幀粒子展示台、指令與按鍵
 ├── weapons.html           # 武器圖鑑：餓鬼道・真刀 + 14 把資料驅動神兵
 ├── equipment.html         # 神話裝備與飾品：11 件防具、盾牌與飾品

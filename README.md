@@ -5,7 +5,7 @@
 - [0.1.2 破勢・止水](archive-0.1.2.html) · [從 0.1.0 回來](versions-0.1.0-to-0.1.2.html) · [與 0.1.1 對照](versions-0.1.1-to-0.1.2.html) · [34 組處決](executions.html) · [古卷](scrolls.html)
 - [0.1.0 經典版](archive-0.1.0.html) · [0.1.1 彼岸花開](archive-0.1.1.html) · [歷代版本典藏](https://niwi7yming4.github.io/godmadseason_wiki/archive.html)
 - 線上瀏覽（GitHub Pages）：`https://niwi7yming4.github.io/godmadseason_wiki/`（或本機直接開啟 `index.html`）
-- AI 開發與擴充規範：請參閱 [`AGENTS.md`](AGENTS.md)（或圖鑑版 [`agents.html`](agents.html)）
+- [夜行手帖](index.html) · [旅人須知](agents.html) · [試接一招](weapons.html#avici) · [備好古卷的材料](recipes.html#artifact_scrolls)
 
 - [版本差異](versions.html) · [世界與祭壇](world.html) · [物品與符生](items.html) · [製作配方](recipes.html) · [全站搜尋](search.html)
 

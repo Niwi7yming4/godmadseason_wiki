@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>神的瘋狂時節 · 歷代版本典藏</title>
-  <link rel="stylesheet" href="css/wiki.css?v=v011catalog"><link rel="stylesheet" href="css/catalog.css?v=v011catalog">
+  <link rel="stylesheet" href="css/wiki.css?v=v012-nightwalk"><link rel="stylesheet" href="css/catalog.css?v=v012-nightwalk">
   <style>
     .edition{max-width:1030px;width:100%;margin-inline:auto;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}
     .edition h1{font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);margin:0 0 .35em}
@@ -42,14 +42,14 @@
 <body data-page="archive"><div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
 <div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside><main class="stage">
 <section class="edition mc-panel-gold" id="edition">
-<h1>歷代版本典藏</h1><p>查看每個時期的 CurseForge 首頁、動圖與文案，從現行展示或經典版本開始。</p>
+<h1>歷代版本典藏</h1><p>每一季都有自己的風景。挑一篇舊事，回去看看那時的朋友。</p>
 <div class="archive-tools"><label for="archive-filter">分類</label>
-<select id="archive-filter"><option value="all">全部版本</option><option value="current">現行展示</option><option value="classic">經典版本</option><option value="retired">歷史典藏</option></select>
+<select id="archive-filter"><option value="all">全部版本</option><option value="current">這一季</option><option value="classic">經典版本</option><option value="retired">歷史典藏</option></select>
 <input type="search" id="archive-search" aria-label="搜尋版本" placeholder="搜尋版本號或名稱"></div></section>
 <section class="edition"><div class="archive-cards" id="archive-cards"></div><p id="archive-empty" hidden>找不到符合條件的版本。</p></section>
 </main></div><footer class="footer mc-panel" id="pageFooter"></footer></div>
-<script src="js/data.js?v=v011catalog"></script><script src="js/wiki.js?v=v011catalog"></script>
-<script src="js/archive-versions.js"></script>
+<script src="js/data.js?v=v012-nightwalk"></script><script src="js/wiki.js?v=v012-nightwalk"></script>
+<script src="js/archive-versions.js?v=v012-nightwalk"></script>
 <script>
 (() => {
   if(new URLSearchParams(location.search).get("v")==="010" || location.hash.startsWith("#part-")) {
@@ -64,8 +64,8 @@
     for(const v of items){
       const card=make("article","","mc-panel archive-card"), cover=make("img");
       cover.src=v.cover;cover.alt=v.version+" "+v.title;cover.loading="lazy";
-      const state=(v.status==="current"?"現行展示":"歷史典藏")+(v.classic?" · 經典版":"");
-      const link=make("a","查看版本與原文","mc-btn");link.href=v.page;
+      const state=(v.status==="current"?"這一季":"歷史典藏")+(v.classic?" · 經典版":"");
+      const link=make("a","翻開故事","mc-btn");link.href=v.page;
       const nav=make("nav");nav.append(link);
       if(v.comparison){const compare=make("a","查看版本差異","mc-btn");compare.href=v.comparison;nav.append(compare);}
       card.append(cover,make("div",state,"archive-state"),make("h2",v.version+"　"+v.title),make("p",v.note),nav);grid.append(card);
@@ -73,4 +73,4 @@
   }
   get("archive-filter").addEventListener("change",render);get("archive-search").addEventListener("input",render);render();
 })();
-</script><script src="js/catalog.js?v=v011catalog"></script></body></html>
+</script><script src="js/journey.js?v=v012-nightwalk"></script><script src="js/catalog.js?v=v012-nightwalk"></script></body></html>

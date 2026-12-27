@@ -1,14 +1,36 @@
 (() => {
   "use strict";
   const data = window.WIKI_DATA;
+  const demonstrations = [{"id":"adonis","name":"阿多尼斯","actor":"玫瑰橫攔勾腕，反向旋柄纏肩，抽身帶倒","opponent":"抬手撥枝，腕被帶高，扭身跪地","file":"duel-adonis.gif","hits":2,"seconds":[1.7,2.4,3.1]},{"id":"amaterasu_sunblade","name":"天照","actor":"左鏡壓手，從盾緣內跨，右劍直貫","opponent":"拍盾沿滑開，反側胸口後仰","file":"duel-amaterasu-sunblade.gif","hits":1,"seconds":[1.6,2.25,3.25]},{"id":"ammit","name":"阿米特","actor":"低身鉗膝，拉向己方，抬顎撞上腹","opponent":"前腳被絆，雙臂撐下再受挑起","file":"duel-ammit.gif","hits":2,"seconds":[1.9,2.85,3.65]},{"id":"ankh","name":"安卡","actor":"反鉤前臂，橫跨一步，短刺肋側","opponent":"抽手受阻，被牽一步轉身側屈","file":"duel-ankh.gif","hits":2,"seconds":[1.7,2.35,3.35]},{"id":"avici","name":"阿鼻","actor":"右紅挑開前臂，左黑封退，重心壓前回剪","opponent":"擋後向右錯步試退，被左刃截住屈身","file":"duel-avici.gif","hits":2,"seconds":[1.55,2.3,3.25]},{"id":"brahma","name":"梵天","actor":"豎刃頂開兩臂，再沉胯斜劈","opponent":"雙腕交架，架勢自中線崩開","file":"duel-brahma.gif","hits":1,"seconds":[1.75,2.65,3.9]},{"id":"daikokuten","name":"大黑天","actor":"醉步晃開，刀背撥臂，踏進撞肩，轉腰斬落","opponent":"伸臂落空，撞後單膝跪下，肩背折向斜下","file":"duel-daikokuten.gif","hits":3,"seconds":[2.25,3.2,4.05]},{"id":"dojo_barbell","name":"道場槓鈴","actor":"雙手挺舉過頂，沉肩壓落，屈腿接回","opponent":"雙臂頂桿抗壓，兩膝先後跪地","file":"duel-dojo-barbell.gif","hits":1,"seconds":[1.9,2.6,3.95]},{"id":"duck_wrap","name":"鴨拳","actor":"閃入內側，左右晃拳誘防，停半拍反手勾拳","opponent":"交替擋拳，誤判放手被抬頜","file":"duel-duck-wrap.gif","hits":1,"seconds":[1.7,2.55,3.3]},{"id":"fangxiang","name":"方相","actor":"斜盾夾腕，踏地轉正推頂","opponent":"手陷盾緣，踵退背弓","file":"duel-fangxiang.gif","hits":1,"seconds":[1.55,2.35,3.1]},{"id":"fujin_gale_chakram","name":"風神","actor":"自腰側送輪，側轉避手，雙輪回夾","opponent":"縮腿躲過低輪，回身被橫撞旋跌","file":"duel-fujin-gale-chakram.gif","hits":1,"seconds":[1.85,2.65,3.55]},{"id":"hachiman_great_bow","name":"八幡大弓","actor":"側步讓過抓弓手，拉滿放一箭，弦震兩次回響","opponent":"探手抓空，胸肩受箭，回響逼退兩步","file":"duel-hachiman-great-bow.gif","hits":3,"seconds":[2.05,2.9,3.85]},{"id":"hachiman_odachi","name":"八幡大太刀","actor":"斜跨切入腰側，拔斬穿步納刀","opponent":"正面護頭，腰側失守，遲一拍回望","file":"duel-hachiman-odachi.gif","hits":1,"seconds":[1.55,2.4,3.2]},{"id":"hecate","name":"赫卡特","actor":"左燈晃向外側，借鏈牽臂，右手刺劍穿隙","opponent":"追燈格擋，肘被牽住而暴露脅下","file":"duel-hecate.gif","hits":1,"seconds":[1.9,2.95,4.1]},{"id":"hittite","name":"赫梯","actor":"沉肩踏進，在貼身距離抬腿踢開對手的防守","opponent":"前傾抱肘格腳，受踢離架","file":"duel-hittite.gif","hits":1,"seconds":[1.4,1.4,1.4]},{"id":"horus_set","name":"荷魯斯","actor":"高舉展肩，兩刃由上交剪","opponent":"抬腕接上架，雙手分開，向下沉","file":"duel-horus-set.gif","hits":1,"seconds":[1.65,2.4,3.3]},{"id":"horus_set_set","name":"賽特","actor":"沉身拖刃勾腿，錯步反撩","opponent":"抬膝太遲，單腳失重仰倒","file":"duel-horus-set-set.gif","hits":1,"seconds":[1.75,2.5,3.45]},{"id":"inari_kagura_staff","name":"稻荷","actor":"杖尾引視線，繞背用杖首叩肩","opponent":"逐步扭頭尋杖，回身慢一拍跪下","file":"duel-inari-kagura-staff.gif","hits":1,"seconds":[2.15,3.3,4.3]},{"id":"inugami_blackblood_odachi","name":"犬神","actor":"長步橫掃，壓到膝位，反撩收刀","opponent":"側身倒下，支肘欲起，被刀勢逼退","file":"duel-inugami-blackblood-odachi.gif","hits":3,"seconds":[2.1,2.8,3.8]},{"id":"kali","name":"迦梨","actor":"手腕連續換面短切，迴臂反斬","opponent":"連擋左右虛刃，最後反向失守","file":"duel-kali.gif","hits":1,"seconds":[1.95,2.75,3.7]},{"id":"kukurihime","name":"菊理媛","actor":"套腕收線，轉身借肩繃緊","opponent":"掙脫反把手纏住，肩先被扯回","file":"duel-kukurihime.gif","hits":2,"seconds":[1.8,2.7,3.35]},{"id":"norns_thread","name":"諾倫","actor":"交手織線，退半步，剪斷繃線","opponent":"偏頭移肩避線，斷線後蜷身捂胸","file":"duel-norns-thread.gif","hits":1,"seconds":[1.65,2.45,3.6]},{"id":"orochi","name":"八岐大蛇","actor":"上挑誘擋，蛇首後蓄，轉腕下噬","opponent":"手肘被向外拉開，掙扎後膝折","file":"duel-orochi.gif","hits":1,"seconds":[2.05,3.1,4.35]},{"id":"orpheus_lyre","name":"俄耳甫斯之琴","actor":"按弦側身閃過撲擊，背手放弦","opponent":"向前撲空，回頭時被音震推開","file":"duel-orpheus-lyre.gif","hits":1,"seconds":[2.0,2.8,3.75]},{"id":"parasite_axe","name":"寄生斧","actor":"斧咬肩卡住，踩胸借反作用拔斧","opponent":"雙掌抓柄，胸口受踹後鬆手","file":"duel-parasite-axe.gif","hits":2,"seconds":[1.7,2.5,3.5]},{"id":"parasite_spear","name":"寄生槍","actor":"壓桿點腹，滑手送槍挑背","opponent":"俯身抓桿，肩胛被挑起","file":"duel-parasite-spear.gif","hits":2,"seconds":[1.65,2.3,3.25]},{"id":"parasite_sword","name":"寄生劍","actor":"前探咬住，捲腕抽回手臂","opponent":"扳住刃背，跟著抽劍方向向前踉蹌","file":"duel-parasite-sword.gif","hits":2,"seconds":[1.8,2.55,3.4]},{"id":"peacock","name":"孔雀","actor":"展翅誘擋，繞背收屏，反切後肩","opponent":"遮眼回身找人，肩後受擊","file":"duel-peacock.gif","hits":1,"seconds":[2.2,3.35,4.55]},{"id":"samael","name":"薩邁爾","actor":"橫劍試壓，抬柄換刃下斬","opponent":"兩手扛劍，支撐側一沉，屈膝失衡","file":"duel-samael.gif","hits":1,"seconds":[1.85,2.75,3.55]},{"id":"sanqing","name":"三清","actor":"提鈴停步，收肘短掌震胸","opponent":"聞鈴短停，掌到胸前才後折","file":"duel-sanqing.gif","hits":1,"seconds":[1.55,2.25,3.0]},{"id":"sanshi","name":"三尸","actor":"探手點肩，側移轉向腹側下壓","opponent":"左肩抽動護頸，隨後按腹彎腰","file":"duel-sanshi.gif","hits":2,"seconds":[1.85,2.5,3.6]},{"id":"tsukuyomi_twin_moons","name":"月讀","actor":"主刃低掠引防，副刃高繞，弦月斜合","opponent":"沉腕低擋後仰頭，反側被交剪","file":"duel-tsukuyomi-twin-moons.gif","hits":2,"seconds":[1.85,2.55,3.5]},{"id":"yata","name":"八咫","actor":"斜鏡偏轉敵拳，翻鏡以緣回擊","opponent":"拳被滑開，抬手護臉胸前失守","file":"duel-yata.gif","hits":2,"seconds":[1.65,2.35,3.3]},{"id":"yomi","name":"黃泉","actor":"正手貫刺，前踏鎖柄，轉腕抽離","opponent":"雙臂扣住刀柄，隨抽刃失力前傾","file":"duel-yomi.gif","hits":2,"seconds":[2.05,2.85,3.9]}];
+  data.catalog.executions = demonstrations.map(d=>{
+    const weapon=data.catalog.weapons.find(v=>v.id===d.id);
+    return {...d,nickname:d.name,name:weapon?.name||d.name,icon:weapon?.icon,category:["","單段","雙段","三段"][d.hits]||"多段",new:d.id!=="hittite"};
+  });
+  const printLines = r => [r?.name,r?.desc,r?.category,r?.verse?.join(" "),r?.lines?.map(l=>l.text).join(" "),r?.margin?.join(" "),r?.lost].join(" ");
+  function bindClip(panel){
+    const f=panel.querySelector("[data-clip]"), btn=panel.querySelector("[data-toggle-clip]");
+    if(!f||!btn)return;
+    function show(on){
+      f.replaceChildren();
+      if(on){
+        const im=new Image();
+        im.alt=f.dataset.alt;
+        im.src=f.dataset.clip;
+        f.append(im);
+      }else f.textContent="選「播放動圖」觀看兩人的攻守。";
+      btn.setAttribute("aria-pressed",String(on));btn.textContent=on?"停止動圖":"播放動圖";
+    }
+    btn.onclick=()=>show(!f.querySelector("img"));
+    show(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
   const $ = id => document.getElementById(id);
   const escape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const text = (tag,value,css) => {const el=document.createElement(tag);el.textContent=value ?? "";if(css)el.className=css;return el;};
   const icon = (record) => record.icon ? '<img class="catalog-icon" src="'+escape(record.icon)+'" alt="" loading="lazy">' : '';
-  const links = {weapons:"神兵與連段",equipment:"裝備與服飾",entities:"角色與生物",world:"世界探索",items:"道具與符生",symbionts:"符生宿主",recipes:"配方",advancements:"進度",vfx:"粒子圖鑑"};
-  const controls={"L":"左鍵","R":"右鍵","Lhold":"蓄左鍵","Rhold":"蓄右鍵","SL":"蹲下左鍵","SR":"蹲下右鍵","G":"神器鍵","C":"滑鏟"};
+  const links = {executions:"雙人處決",scrolls:"神器古卷",weapons:"神兵與連段",equipment:"裝備與服飾",entities:"角色與生物",world:"世界探索",items:"道具與符生",symbionts:"符生宿主",recipes:"配方",advancements:"進度",vfx:"粒子圖鑑"};
+  const controls={"L+R":"左右鍵同按","sprint+L":"疾跑左鍵","sneak+L":"蹲下左鍵","air+L":"空中左鍵","sneak+R":"蹲下右鍵","slide+L":"滑鏟左鍵","slide+R":"滑鏟右鍵","L":"左鍵","R":"右鍵","Lhold":"蓄左鍵","Rhold":"蓄右鍵","SL":"蹲下左鍵","SR":"蹲下右鍵","G":"神器鍵","C":"滑鏟"};
   const pathFor = (page,id) => page+".html#"+encodeURIComponent(id);
-  const searchValue = (record) => [record.id,record.name,record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).map(x=>x.name),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
+  const searchValue = (record) => [record.id,record.name,record.actor,record.opponent,record.nickname,record.nature,printLines(record),printLines(record.en),record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).map(x=>x.name),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
   const markup = (title,content) => content ? '<section class="detail-section"><h3>'+escape(title)+'</h3>'+content+'</section>' : "";
   const list = values => values?.length ? "<ul>"+values.map(v=>"<li>"+escape(v)+"</li>").join("")+"</ul>" : "";
   const info = (rows) => '<dl class="detail-facts">'+rows.filter(([k,v])=>v!==undefined&&v!==null&&v!=="").map(([k,v])=>"<div><dt>"+escape(k)+"</dt><dd>"+escape(v)+"</dd></div>").join("")+"</dl>";
@@ -19,32 +41,67 @@
   }
   function details(record,page){
     const out=[];
-    if(record.desc)out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
-    if(record.media&&page!=="vfx")out.push('<figure class="detail-media"><img src="'+escape(record.media)+'" alt="'+escape(record.name)+'展示"><figcaption>0.1.1 展示動圖（離線演出）</figcaption></figure>');
+    if(record.desc&&page!=="scrolls"&&page!=="recipes")out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
+    if(record.scrollId)out.push('<a class="mc-btn" href="'+pathFor("scrolls",record.scrollId)+'">翻閱相關古卷</a>');
+    if(page==="scrolls"){
+      const copy=(r)=>'<div class="leaf"><h3>'+escape(r.name)+'</h3><p>'+escape(r.desc)+'</p><blockquote>'+r.verse.map(escape).join("<br>")+'</blockquote>'+
+        '<ol>'+r.lines.map(l=>'<li>'+escape(l.text)+'</li>').join("")+'</ol>'+list(r.margin)+(r.lost?'<p class="trace">'+escape(r.lost)+'</p>':'')+'</div>';
+      out.push('<p class="catalog-muted">'+(record.listed?'第 '+record.chapter+' 卷 · 卷內第 '+record.folio+' 篇':'舊物附錄 · 未收錄於遊戲卷目')+'</p>'+copy(record));
+      if(record.en)out.push('<details class="detail-section"><summary lang="en">English · '+escape(record.en.name)+'</summary><div lang="en">'+copy(record.en)+'</div></details>');
+      const peers=data.catalog.scrolls.filter(r=>r.listed===record.listed), n=peers.findIndex(r=>r.id===record.id);
+      const go=(t,label)=>t?'<a class="mc-btn" href="'+pathFor("scrolls",t.id)+'">'+label+' '+escape(t.name)+'</a>':'';
+      out.push('<nav class="guide-links">'+go(peers[n-1],'‹')+go(peers[n+1],'›')+'</nav>');
+      for(const key of ['weapons','equipment','symbionts']){
+        const a=data.catalog[key].filter(x=>x.scrollId===record.id);
+        if(a.length)out.push(markup(links[key],a.map(t=>'<a class="mc-btn" href="'+pathFor(key,t.id)+'">'+escape(t.name)+'</a>').join(" ")));
+      }
+    }
+    if(page==="executions"){
+      const f="assets/curseforge/0.1.2/"+record.file;
+      out.push('<div class="duel-lead"><span>持有者</span><span>處決鏡頭</span></div><figure class="duel-frame" data-clip="'+escape(f)+'" data-alt="'+escape(record.name+'，'+record.actor+'。'+record.opponent)+'"></figure>'+
+        '<nav class="guide-links"><button type="button" class="mc-btn" data-toggle-clip>播放動圖</button><a href="'+escape(f)+'">放大看</a></nav>'+
+        '<p class="catalog-muted">留意持兵的手，也看看對手怎麼換腳。</p>');
+      out.push(info([["持有者",record.actor],["受招者",record.opponent],["接觸",record.hits+" 段"]]));
+      out.push(markup("動作時間（秒）",table(["一般","強敵","頭目"],[record.seconds.map(n=>n.toFixed(2))])));
+      out.push('<nav class="guide-links"><a class="mc-btn" href="'+pathFor("weapons",record.id)+'">查看武器連段</a><a href="versions.html#field">旁觀者視角</a></nav>');
+    }
+    if(page==="weapons"&&data.catalog.executions.some(x=>x.id===record.id))
+      out.push('<a class="mc-btn" href="'+pathFor("executions",record.id)+'">看這把武器的處決</a>');
+
+    if(page==="world"&&record.enemyIds?.length){
+      const matches=record.enemyIds.map(id=>data.catalog.entities.find(r=>r.id===id)).filter(Boolean);
+      if(matches.length)out.push(markup("相關對手",matches.map(t=>'<a class="mc-btn" href="'+pathFor("entities",t.id)+'">'+escape(t.name)+'</a>').join(" ")));
+    }
+    if(page==="entities"){
+      const places=data.catalog.world.filter(r=>r.enemyIds?.includes(record.id));
+      if(places.length)out.push(markup("挑戰地點",places.map(t=>'<a class="mc-btn" href="'+pathFor("world",t.id)+'">'+escape(t.name)+'</a>').join(" ")));
+    }
+    if(page==="world"&&record.new)out.push('<nav class="guide-links"><a href="versions-0.1.1-to-0.1.2.html#topic-adventure">六處新地點的探索路線</a></nav>');
+
+    if(record.media&&page!=="vfx")out.push('<figure class="detail-media"><img src="'+escape(record.media)+'" alt="'+escape(record.name)+'展示"><figcaption>'+escape(record.name)+'</figcaption></figure>');
     const tips=(record.tips||[]).filter(x=>x!==record.desc);
-    if(tips.length)out.push(markup("使用與互動",list(tips)));
+    if(tips.length)out.push(markup("旅途提示",list(tips)));
     if(page==="weapons"){
-      out.push(markup("武器設定",info([["基礎傷害",record.baseDamage],["攻擊速度修飾",record.attackSpeed],["已整理分支節點",record.combo?.length||0]])));
+      out.push(markup("武器手感",info([["基礎傷害",record.baseDamage],["攻速變化",record.attackSpeed],["可選招式",record.combo?.length||0]])));
       if(record.normals?.length)out.push(markup("普攻順序",pills(record.normals)));
       if(record.skills)out.push(markup("技法",info(Object.entries(record.skills).map(([k,v])=>[({light:"短按右鍵",hold:"蓄力右鍵",sneak:"潛行技能"}[k]||k),v]).concat([["終極技",record.ultimate]]))));
-      if(record.combo?.length)out.push('<details class="detail-section" open><summary>連段分支 · '+record.combo.length+' 個節點</summary><p class="catalog-muted">招式名稱依 0.1.1 動作設定；從目前招式查看可用的下一步。其他命中與時機條件仍以遊戲為準。</p>'+table(["目前招式","設計／動作","下一步"],record.combo.map(r=>[r.name,r.design||r.id,r.next.map(n=>(controls[n.input]||n.input)+" → "+n.name).join("　")||"結束或其他條件"]))+'</details>');
+      if(record.combo?.length)out.push('<details class="detail-section"><summary>翻閱招式表 · '+record.combo.length+' 招</summary><p class="catalog-muted">同一個按鍵，在命中與揮空時可能接出不同招式。</p>'+table(["目前招式","動作","下一步"],record.combo.map(r=>[r.name,r.design||"—",r.next.map(n=>(controls[n.input]||n.input)+(n.condition?"（"+n.condition+"）":"")+" → "+n.name).join("　")||"收勢"]))+'</details>');
       if(record.id==="egui_true_blade")out.push(markup("取得方式",'<a class="mc-btn" href="recipes.html#egui_true_blade">查看真刀配方</a>'));
     }
     if(page==="equipment"){
-      out.push(markup("穿戴資料",info([["部位／類型",record.slot],["護甲值",record.defense],["被動效果",record.passive],["操作",record.active]])));
+      out.push(markup("穿上之後",info([["部位／類型",record.slot],["護甲值",record.defense],["被動效果",record.passive],["操作",record.active]])));
       out.push(markup("關聯招式",pills(record.moves)));
       if(data.weapons.some(w=>w.id===record.id))out.push('<a class="mc-btn" href="'+pathFor("weapons",record.id)+'">查看戰鬥連段</a>');
     }
     if(page==="entities"){
-      if(record.egg)out.push(markup("創造模式",info([["生怪蛋 ID","godsmadseason:"+record.egg]])));
-      if(record.moves?.length)out.push(markup("可核對的攻擊節拍",table(["招式設定 ID","命中節拍數","振刀類型"],record.moves.map(m=>[m.name,m.beats,m.parry.join("、")||"—"]))));
+      if(record.moves?.length)out.push('<details class="detail-section"><summary>看穿攻擊節奏</summary>'+table(["出招","命中節拍","振刀"],record.moves.map(m=>[m.name,m.beats,m.parry.map(t=>({perfect:"完美",normal:"一般"})[t]||t).join("、")||"—"]))+'</details>');
     }
     if(page==="world"){
-      out.push(markup("探索與挑戰",info([["版本",record.status],["生態域",record.biomes?.join("、")],["喚醒方式",record.interaction],["首領",record.boss],["查找指令",record.command]])));
+      out.push(markup("探索與挑戰",info([["生態域",record.biomes?.join("、")],["喚醒方式",record.interaction],["首領",record.boss]])));
       if(record.stations?.length)out.push(markup("居民工作站",table(["角色","工作設施","時段"],record.stations.map(s=>[s.role,s.block,s.when]))));
     }
     if(page==="recipes"){
-      out.push(markup("製作資料",info([["產物",record.resultId],["數量",record.qty],["耗時（ticks）",record.time]])));
+      out.push(info([["一次製作",record.qty+" 件"],["所需時間",record.time?record.time/20+" 秒":null]]));
       if(record.pattern?.length){
         const cells=[];
         for(let y=0;y<3;y++)for(let x=0;x<3;x++){
@@ -53,9 +110,14 @@
         }
         out.push(markup("工作台排列",'<div class="recipe-grid">'+cells.join("")+'</div>'));
       }
-      out.push(markup("材料",list(record.ingredients?.length?record.ingredients:Object.entries(record.key||{}).map(([k,v])=>k+" · "+v))));
     }
-    if(page==="advancements")out.push(markup("進度資料",info([["前置進度",record.parent],["觸發類型",record.triggers?.join("、")]])));
+    if(page==="advancements"){
+      const parent=data.catalog.advancements.find(a=>("godsmadseason:"+a.id)===record.parent);
+      const after=data.catalog.advancements.filter(a=>a.parent==="godsmadseason:"+record.id);
+      const jump=r=>'<a href="'+pathFor("advancements",r.id)+'">'+escape(r.name)+'</a>';
+      if(parent)out.push(markup("前一段旅程",jump(parent)));
+      if(after.length)out.push(markup("接著去看看",after.map(jump).join("　")));
+    }
     if(page==="items"){
       const recipes=data.catalog.recipes.filter(r=>r.resultId==="godsmadseason:"+record.id);
       if(recipes.length)out.push(markup("相關配方",recipes.map(r=>'<a class="mc-btn" href="'+pathFor("recipes",r.id)+'">'+escape(r.category)+'</a>').join(" ")));
@@ -63,11 +125,17 @@
     }
     if(page==="symbionts"){
       out.push(markup("相容宿主",table(["武器／神器","宿主共生槽上限"],record.hosts.map(h=>[h.name,h.sockets??"—"]))));
-      out.push(markup("寄生與培養",'<p>在共生祭臺放入相容的武器與活體器官。帶著符生戰鬥以培養默契，留意其活體狀態。</p>'+record.hosts.filter(h=>data.weapons.some(w=>w.id===h.id)||data.equipment.some(w=>w.id===h.id)).map(h=>'<a class="mc-btn" href="'+pathFor(data.weapons.some(w=>w.id===h.id)?"weapons":"equipment",h.id)+'">'+escape(h.name)+'</a>').join(" ")));
-      if(record.edible)out.push(markup("食用與烹調",info([["烤製品",record.cooked],["生食效果 ID",record.rawEffect],["烤製效果 ID",record.cookedEffect]])));
+      out.push(markup("寄生與培養",'<p>'+(record.fixed?'這是固有部件，無須另裝。':'主手持相容宿主、副手放入共生體，蹲下按右鍵嘗試寄入。')+'</p>'+record.hosts.filter(h=>data.weapons.some(w=>w.id===h.id)||data.equipment.some(w=>w.id===h.id)).map(h=>'<a class="mc-btn" href="'+pathFor(data.weapons.some(w=>w.id===h.id)?"weapons":"equipment",h.id)+'">'+escape(h.name)+'</a>').join(" ")));
+      if(record.edible)out.push(markup("食用與烹調",info([["烤製品",record.cooked]])));
     }
-    if(page==="vfx")out.push('<figure class="detail-vfx"><img src="'+escape(record.media)+'" alt="'+escape(record.name)+'"></figure>'+markup("粒子展示",info([["原序列幀數",record.frames],["來源","0.1.1 模組粒子序列 · GIF 迴圈預覽"]])));
-    if(!out.length)out.push('<p class="catalog-muted">遊戲內實際名稱及 ID 已同步，更多操作資料將由後續條目補充。</p>');
+    if(page==="vfx")out.push('<figure class="detail-vfx"><img src="'+escape(record.media)+'" alt="'+escape(record.name)+'"></figure>');
+    const infoRows=[["代號",record.id]];
+    if(record.command)infoRows.push(["尋路指令",record.command]);
+    if(record.egg)infoRows.push(["生怪蛋","godsmadseason:"+record.egg]);
+    if(page==="recipes")infoRows.push(["產物",record.resultId]);
+    if(page==="advancements")infoRows.push(["觸發條件",record.triggers?.join("、")]);
+    if(page==="symbionts"&&record.edible)infoRows.push(["生食效果",record.rawEffect],["烤製效果",record.cookedEffect]);
+    out.push('<details class="technical"><summary>更多資訊</summary>'+info(infoRows)+'</details>');
     return out.join("");
   }
   function catalog() {
@@ -76,9 +144,9 @@
     const selector=$("catalog-category"),query=$("catalog-query"),grid=$("catalog-list"),panel=$("catalog-detail");
     if(!grid||!panel)return;
     const isGlobal=page==="search";
-    const all=(isGlobal ? Object.entries(data.catalog).flatMap(([p,rows])=>rows.map(row=>({...row,page:p,searchCategory:links[p]}))) : (data.catalog[page]||[]).map(row=>({...row,page}))).map(row=>({...row,searchText:searchValue(row)}));
+    const all=(isGlobal ? Object.entries(data.catalog).flatMap(([p,rows])=>rows.map(row=>({...row,folio:row.page,page:p,searchCategory:links[p]}))) : (data.catalog[page]||[]).map(row=>({...row,folio:row.page,page}))).map(row=>({...row,searchText:searchValue(row)}));
     const categoryOf = r => isGlobal ? r.searchCategory : r.category;
-    const size=page==="vfx"?12:24;
+    const size=page==="vfx"?12:page==="executions"?12:page==="scrolls"?10:24;
     let active="",offset=0,filtered=[];
     const requested = new URLSearchParams(location.search).get("q");
     query.value=requested||"";
@@ -98,10 +166,12 @@
     function show(record,updateHash){
       if(!record){panel.innerHTML='<div class="detail-empty">搜尋或選擇一項條目。</div>';return;}
       active=stateKey(record);
-      panel.innerHTML='<div class="detail-heading">'+icon(record)+'<div><p class="catalog-muted">'+escape(categoryOf(record))+'</p><h2>'+escape(record.name)+'</h2><code>'+escape(record.id)+'</code></div></div>'+
+      panel.innerHTML='<div class="detail-heading">'+icon(record)+'<div><p class="catalog-muted">'+escape(categoryOf(record))+'</p><h2>'+escape(record.name)+'</h2></div></div>'+
         '<button type="button" class="mc-btn catalog-back" id="catalog-back">返回條目列表</button>'+
-        '<div class="detail-badges">'+(record.status?'<span class="tag tag-gold">'+escape(record.status)+'</span>':'')+(record.new?'<span class="tag tag-jade">0.1.1 新條目</span>':'')+'</div>'+
+        '<div class="detail-badges">'+(record.new?'<span class="tag tag-jade">本季初見</span>':record.status==="保留舊版相容"?'<span class="tag tag-gold">往日舊物</span>':'')+'</div>'+
         (isGlobal?'<a class="mc-btn" href="'+pathFor(record.page,record.id)+'">前往 '+escape(links[record.page])+'</a>':'')+details(record,record.page);
+      bindClip(panel);
+      window.GmsJourney?.detail(panel,record,record.page,controls);
       grid.querySelectorAll("[data-record]").forEach(btn=>btn.classList.toggle("selected",btn.dataset.record===active));
       $('catalog-back').onclick=()=>grid.scrollIntoView({behavior:"smooth",block:"start"});
       if(updateHash&&!isGlobal){try{history.replaceState(null,"","#"+encodeURIComponent(record.id));}catch{}}
@@ -114,7 +184,7 @@
         const button=text("button","","catalog-row mc-recess"+(active===stateKey(record)?" selected":""));
         button.type="button";button.dataset.record=stateKey(record);
         button.innerHTML=(page==="vfx"?'<img class="vfx-preview" loading="lazy" src="'+escape(record.media)+'" alt="">':icon(record))+
-          '<div class="catalog-row-copy"><strong>'+escape(record.name)+'</strong><span>'+escape(categoryOf(record))+'</span><small>'+escape(record.id)+'</small></div>'+(record.new?'<span class="catalog-new" aria-label="新條目">新</span>':'');
+          '<div class="catalog-row-copy"><strong>'+escape(record.name)+'</strong><span>'+escape(categoryOf(record))+'</span></div>'+(record.new?'<span class="catalog-new" aria-label="新條目">新</span>':'');
         button.addEventListener("click",()=>{show(record,true);if(matchMedia("(max-width: 740px)").matches)panel.scrollIntoView({behavior:"smooth",block:"start"});});
         grid.append(button);
       }
@@ -161,22 +231,25 @@
     const el=$("version-changes");if(!el)return;
     const frozen=$('version-data');
     const d=frozen?JSON.parse(frozen.textContent):data.diff;
+    const [prior,current]=Object.keys(d).filter(k=>/^0\.\d+\.\d+$/.test(k)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
     const counts=d.counts.map(r=>[r.name,r.old,r.new,(r.new-r.old>0?"+":"")+(r.new-r.old)]);
-    counts.unshift(["JAR 檔案大小",Math.round(d["0.1.0"].bytes/1e5)/10+" MB",Math.round(d["0.1.1"].bytes/1e5)/10+" MB",""],["武器招式設定檔",d.movesets.old,d.movesets.new,"+"+(d.movesets.new-d.movesets.old)]);
-    $("version-metrics").innerHTML=table(["檔案項目","0.1.0","0.1.1","差異"],counts);
-    const compare=(key,list0,headers,mapper) => {$(key).innerHTML=table(headers,list0.map(mapper));};
-    compare("version-structures",d.newWorld,["新增地點","結構 ID"],r=>[r.name,r.id]);
-    if($("version-new-movesets"))compare("version-new-movesets",d.movesets.added,["新增設定","ID"],r=>[r.name,r.id]);
-    compare("version-weapons",d.movesets.changes,["武器","變更項目","分支節點 0.1.0 → 0.1.1"],r=>[r.name,r.fields.join("、"),r.oldNodes+" → "+r.newNodes]);
-    compare("version-items",d.newItems,["新語系／物品條目","分類","ID"],r=>[r.name,r.category,r.id]);
-    compare("version-entities",d.newEntities,["新實體語系","分類","ID"],r=>[r.name,r.category,r.id]);
-    compare("version-renames",d.renamed,["原名稱","新名稱","沿用 ID"],r=>[r.old,r.new,r.id]);
-    if($("version-source"))$("version-source").textContent="0.1.1 SHA-256 "+d["0.1.1"].sha256+"　·　0.1.0 SHA-256 "+d["0.1.0"].sha256;
-    if($("version-summary"))$("version-summary").textContent=d.movesets.changes.length+" 份共用武器設定有變更，"+d.newWorld.length+" 座新世界生成結構，"+d.newEntities.length+" 個新實體語系條目。";
+    counts.unshift(["JAR 檔案大小",Math.round(d[prior].bytes/1e5)/10+" MB",Math.round(d[current].bytes/1e5)/10+" MB",""],["武器招式設定檔",d.movesets.old,d.movesets.new,"+"+(d.movesets.new-d.movesets.old)]);
+    if($("version-metrics"))$("version-metrics").innerHTML=table(["檔案項目",prior,current,"差異"],counts);
+    const compare=(key,list0,headers,mapper) => {$(key).innerHTML=table(headers,list0.map(mapper))||"本版無變更。";};
+    compare("version-structures",d.newWorld,["新增地點"],r=>[r.name]);
+    if($("version-new-movesets"))compare("version-new-movesets",d.movesets.added,["新招式"],r=>[r.name]);
+    compare("version-weapons",d.movesets.changes,["武器","變更項目","招式數 "+prior+" → "+current],r=>[r.name,r.fields.join("、"),r.oldNodes+" → "+r.newNodes]);
+    compare("version-items",d.newItems,["物品與方塊","分類"],r=>[r.name,r.category]);
+    compare("version-entities",d.newEntities,["角色與生靈","分類"],r=>[r.name,r.category]);
+    if($("version-recipes"))compare("version-recipes",d.newRecipes||[],["新增配方","分類"],r=>[r.name,r.category]);
+    if($("version-advancements"))compare("version-advancements",d.newAdvancements||[],["新增可見進度","分類"],r=>[r.name,r.category]);
+    compare("version-renames",d.renamed,["原名稱","新名稱"],r=>[r.old,r.new]);
+    if($("version-source"))$("version-source").textContent=current+" SHA-256 "+d[current].sha256+ "　·　"+prior+" SHA-256 "+d[prior].sha256;
+    if($("version-summary"))$("version-summary").textContent="帶著古卷去找六處新地點。從同一招的兩個視角，看懂破勢、止水和最後一擊。";
   }
   function overview(){
     const list=$("catalog-overview");if(!list)return;
-    const countLabel={weapons:"戰鬥武器／招式組",equipment:"穿戴與裝束",entities:"實體語系條目",items:"物品與方塊條目",symbionts:"宿主相容符生",world:"世界地點／天象",recipes:"配方",advancements:"可讀進度",vfx:"粒子 GIF"};
+    const countLabel={executions:"雙人演武",scrolls:"古卷與附錄",weapons:"戰鬥流派",equipment:"服飾與裝備",entities:"神明與生靈",items:"物品與建材",symbionts:"符生",world:"地點與天象",recipes:"配方",advancements:"旅途進度",vfx:"招式光影"};
     for(const [page,rows]of Object.entries(data.catalog)){
       const a=text("a","","catalog-stat mc-panel");a.href=page+".html";
       a.append(text("strong",rows.length),text("span",countLabel[page]||links[page]));

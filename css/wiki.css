@@ -3,7 +3,7 @@
    美術風格：MC 1.20.1 像素石磚 × 神話動態圖鑑 UI (Full-Width)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap');
+/* Use installed fonts so file:// works without network requests. */
 
 :root {
   --bg-void: #0a0b10;

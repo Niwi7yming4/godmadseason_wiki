@@ -10,12 +10,14 @@
   const NAV_ITEMS = [
     { id: "home", label: "首頁", href: "index.html", count: null, icon: "assets/mc/item_nether_star.png" },
     { id: "weapons", label: "神兵連段", href: "weapons.html", count: null, icon: "assets/mc/item_netherite_sword.png" },
+    { id: "executions", label: "處決", href: "executions.html", count: null, icon: "assets/mc/item_netherite_sword.png" },
+    { id: "scrolls", label: "古卷", href: "scrolls.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
     { id: "equipment", label: "裝備服飾", href: "equipment.html", count: null, icon: "assets/mc/item_totem_of_undying.png" },
-    { id: "entities", label: "角色生物", href: "entities.html", count: null, icon: "assets/mc/item_ender_eye.png" },
+    { id: "entities", label: "神明與異獸", href: "entities.html", count: null, icon: "assets/mc/item_ender_eye.png" },
     { id: "world", label: "世界探索", href: "world.html", count: null, icon: "assets/mc/item_ender_eye.png" },
     { id: "items", label: "道具符生", href: "items.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
-    { id: "vfx", label: "粒子 GIF", href: "vfx.html", count: null, icon: "assets/mc/item_experience_bottle.png" },
-    { id: "versions", label: "版本差異", href: "versions.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
+    { id: "vfx", label: "招式光影", href: "vfx.html", count: null, icon: "assets/mc/item_experience_bottle.png" },
+    { id: "versions", label: "這季新事", href: "versions.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
     { id: "archive", label: "歷代典藏", href: "archive.html", count: null, icon: "assets/mc/item_enchanted_book.png" }
   ];
 
@@ -246,20 +248,20 @@
         return `<a class="tab-btn ${active}" href="${item.href}"><img src="${esc(item.icon)}" alt="" class="tab-icon">${esc(item.label)}${badge}</a>`;
       }).join("");
 
-      const searchPlaceholder = pageId === "home" ? "搜尋全站條目..." : "即時搜尋名稱、ID、招式或屬性...";
+      const searchPlaceholder = pageId === "home" ? "今晚想找誰？" : "找神明、兵器、配方…";
       topbar.innerHTML = `
-        <div class="brand-box">
+        <a class="brand-box" href="index.html" aria-label="神的瘋狂時節，回到夜行手帖">
           <div class="brand-emblem">
             <img src="assets/icons/egui_true_blade_icon.png" alt="Logo">
           </div>
           <div>
             <div class="brand-text-main">${esc(DATA.meta.modName)}</div>
             <div class="brand-text-sub">
-              <span>百科圖鑑 WIKI</span>
-              <span class="ver-badge">0.1.1 · 彼岸花開</span>
+              <span>行旅圖鑑</span>
+              <span class="ver-badge">0.1.2 · 破勢・止水</span>
             </div>
           </div>
-        </div>
+        </a>
         <nav class="top-tabs">${tabsHtml}</nav>
         <div class="topbar-controls">
           <button class="mc-btn mobile-tree-toggle" id="mobileTreeBtn">☰ 目錄</button>
@@ -277,26 +279,14 @@
     }
 
     const draftStrip = document.getElementById("draftStrip");
-    if (draftStrip) {
-      draftStrip.innerHTML = `
-        <div style="display:flex;align-items:center;gap:8px;">
-          <img src="assets/mc/block_soul_fire_0.png" alt="Soul Fire" class="soul-fire-icon soul-fire-anim">
-          <span><strong>0.1.1 版本資料</strong> · 依模組封包與原始碼同步。</span>
-        </div>
-        <div class="tag-row" style="align-items:center;">
-          <span class="tag tag-gold">${esc(DATA.meta.mcVersion)} Forge</span>
-          <a class="mc-btn" href="versions.html">版本差異</a>
-          <a class="mc-btn" href="archive.html">歷代典藏</a>
-        </div>
-      `;
-    }
-
+    if(draftStrip) draftStrip.hidden=true;
     const sideTree = document.getElementById("sideTree");
     if (sideTree) {
       const groups = [
+        ["破勢・止水", [["夜行手帖","index.html"],["從 0.1.0 回來","versions-0.1.0-to-0.1.2.html"],["雙人處決演武錄","executions.html"],["神器古卷","scrolls.html"],["青燈下的故事","archive-0.1.2.html"]]],
         ["玩家圖鑑", [["神兵與連段","weapons.html"],["裝備與服飾","equipment.html"],["符生與宿主相容","symbionts.html"],["物品與符生","items.html"],["製作配方","recipes.html"]]],
         ["探索世界", [["神明、首領與生態","entities.html"],["世界探索與祭壇","world.html"],["進度圖鑑","advancements.html"]]],
-        ["展示與版本", [["粒子 GIF 圖鑑","vfx.html"],["0.1.0 → 0.1.1","versions.html"],["歷代版本典藏","archive.html"],["資料維護規範","agents.html"]]]
+        ["往日篇章", [["招式光影","vfx.html"],["0.1.1 → 0.1.2","versions.html"],["0.1.0 → 0.1.1","versions-0.1.0-to-0.1.1.html"],["歷代版本典藏","archive.html"],["旅人須知","agents.html"]]]
       ];
       const currentFile = location.pathname.split("/").pop() || "index.html";
       const groupMarkup = groups.map(([title,entries]) => {
@@ -311,12 +301,12 @@
     if (pageId === "archive") {
       const badge = topbar?.querySelector(".ver-badge");
       if (badge) badge.textContent = document.body.dataset.version || "歷代版本典藏";
-      if (draftStrip) draftStrip.textContent = "版本典藏　/　以下保留當年上架文字與展示素材。";
+
     }
     const footer = document.getElementById("pageFooter");
     if (footer) {
       footer.innerHTML = `
-        <span>${esc(DATA.meta.modName)} (${esc(DATA.meta.modId)}) · ${esc(pageId === "archive" ? (document.body.dataset.version || "歷代版本典藏") : DATA.meta.stage)}</span>
+        <span>${esc(DATA.meta.modName)} · ${esc(pageId === "archive" ? (document.body.dataset.version || "歷代版本典藏") : DATA.meta.stage)}</span>
         <span>${esc(DATA.meta.loader)} · ${esc(DATA.meta.tagline)}</span>
       `;
     }
@@ -1004,7 +994,7 @@
           "每一把神兵都有獨立建模跟第一人稱活體動畫喔！",
           "黃泉刀閒置久了還會自己敲刀鞘、拒絕歸鞘呢！",
           "拖曳我可以帶我去逛別的地方，雙擊我會跳起來喔！",
-          "0.1.1 彼岸花開，旅途還在繼續！"
+          "0.1.2 收好古卷，等他先出手！"
         ]
       },
       {

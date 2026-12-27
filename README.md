@@ -1,7 +1,8 @@
 # 神的瘋狂時節 (Gods' Mad Season) — 資料百科 Wiki
 
-本專案為 Minecraft 1.20.1 Forge 模組 **《神的瘋狂時節 (Gods' Mad Season)》** 的官方資料百科網站，目前對應 0.1.1「彼岸花開」。
+本專案為 Minecraft 1.20.1 Forge 模組 **《神的瘋狂時節 (Gods' Mad Season)》** 的官方資料百科網站，目前對應 0.1.2「破勢・止水」。
 
+- [0.1.2 破勢・止水](archive-0.1.2.html) · [從 0.1.0 回來](versions-0.1.0-to-0.1.2.html) · [與 0.1.1 對照](versions-0.1.1-to-0.1.2.html) · [34 組處決](executions.html) · [古卷](scrolls.html)
 - [0.1.0 經典版](archive-0.1.0.html) · [0.1.1 彼岸花開](archive-0.1.1.html) · [歷代版本典藏](https://niwi7yming4.github.io/godmadseason_wiki/archive.html)
 - 線上瀏覽（GitHub Pages）：`https://niwi7yming4.github.io/godmadseason_wiki/`（或本機直接開啟 `index.html`）
 - AI 開發與擴充規範：請參閱 [`AGENTS.md`](AGENTS.md)（或圖鑑版 [`agents.html`](agents.html)）

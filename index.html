@@ -1,25 +1,35 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>首頁總覽 — 神的瘋狂時節 0.1.1 Wiki</title>
-<link rel="stylesheet" href="css/wiki.css?v=v011catalog"><link rel="stylesheet" href="css/catalog.css?v=v011catalog">
+<title>夜行手帖 — 神的瘋狂時節 0.1.2 Wiki</title>
+<link rel="stylesheet" href="css/wiki.css?v=v012-nightwalk"><link rel="stylesheet" href="css/catalog.css?v=v012-nightwalk">
 </head><body data-page="home">
 <div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
 <div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside>
-<main class="stage"><section class="catalog-hero mc-panel-gold">
-<div><p class="source">Minecraft 1.20.1 · Forge 47.x · Java 17</p>
-<h1>神的瘋狂時節 · 0.1.1</h1><p>彼岸花開。走進神話世界，跟隨巨掌的攻勢、神兵的連段，以及旅人和妖靈的行跡。</p>
-<div class="actions"><a class="mc-btn" href="versions.html">0.1.0 → 0.1.1 版本差異</a><a class="mc-btn" href="archive-0.1.1.html">新版首頁與動圖</a><a class="mc-btn" href="archive.html">歷代典藏</a></div>
-</div><img src="assets/curseforge/0.1.1/00-red-spider-lily.gif" alt="0.1.1 彼岸花開"></section>
-<section class="catalog-section mc-panel"><h2>0.1.1 圖鑑資料</h2><div id="catalog-overview" class="catalog-overview"></div>
-<p class="catalog-muted">統計依 0.1.1 的實際條目及資源設定產生，實體語系涵蓋可召喚生物、衍生實體及特殊角色。配方與進度以封包檔案及顯示內容為準。</p></section>
-<section class="catalog-section mc-panel"><h2>開始遊玩</h2>
-<p><strong>新挑戰。</strong> 前往雪女宅邸、紅葉神社、傀儡劇場、雪乃道場與死神檔案館，依各祭壇的原址互動方式挑戰首領。</p>
-<p><strong>伊邪那美第二形態。</strong> 巨掌落地時攻擊指節或登掌反擊，繞行花冠，觀察肩膀動作與發亮的花絲。</p>
-<p><strong>戰鬥。</strong> 赫梯使用踝環連踢與鎖鏈擒拿，八岐的伸頸追咬、孔雀明王的展羽與俄耳甫斯之琴的七音混奏各有節奏。</p>
-<p><a href="world.html">查看祭壇與聚落</a> · <a href="weapons.html">查看武器連段</a> · <a href="recipes.html">查詢配方</a></p></section>
-<section class="catalog-section mc-panel"><h2>操作按鍵</h2><p class="catalog-muted">使用預設按鍵；可於 Minecraft 控制選單自訂。各武器的招式提示以遊戲內為準。</p>
+<main class="stage"><section class="catalog-hero story" id="road" aria-labelledby="road-title">
+  <div class="road-picture">
+    <figure id="road-film"><img width="1024" height="464" src="assets/curseforge/0.1.2/blue-lantern.gif" alt="青行燈手提青焰，月亮在屋脊後升起"></figure>
+    <button type="button" id="road-motion" aria-pressed="true">收起動圖</button>
+  </div>
+  <div class="road-chapter">
+    <p class="road-place" id="road-place">百物語　／　最後一盞</p>
+    <h1 id="road-title">青行燈</h1>
+    <div id="road-scene" aria-live="polite"><p>澪燈翻開了最後一頁。講台旁，五盞燈都熄了。</p></div>
+    <div id="road-choice"></div>
+    <p id="road-reply" role="status"></p>
+    <nav id="road-clues" aria-label="延伸閱讀"><a href="entities.html#aoandon_boss">讀青行燈的故事</a></nav>
+  </div>
+  <nav aria-label="選一段旅程" id="road-stops"></nav>
+</section>
+<section class="journey-start">
+ <a href="weapons.html#avici"><img src="assets/catalog_icons/0.1.1/avici.png" alt=""><span><small>刀路隨你</small><strong>試接一套連招</strong>先出一刀，再選下一步。</span></a>
+ <a href="executions.html#amaterasu_sunblade"><img src="assets/curseforge/0.1.2/icons/amaterasu_sunblade.png" alt=""><span><small>破勢・止水</small><strong>看雙人演武</strong>從握劍的手看到對手腳下。</span></a>
+ <a href="scrolls.html#rite_steps"><img src="assets/curseforge/0.1.2/icons/artifact_scrolls.png" alt=""><span><small>墨跡未乾</small><strong>翻開一冊古卷</strong>從墊步、滑鏟開始練起。</span></a>
+</section>
+<section class="catalog-section mc-panel home-atlas"><h2>行旅圖鑑</h2><div id="catalog-overview" class="catalog-overview"></div></section>
+<nav class="guide-links trip-links"><a href="versions-0.1.0-to-0.1.2.html">久違了，從 0.1.0 回來</a><a href="versions.html">這一季的新故事</a><a href="archive.html">往日篇章</a></nav>
+<details class="catalog-section mc-panel"><summary>忘了怎麼出招？查看按鍵</summary><p class="catalog-muted">以下為預設按鍵，可於 Minecraft 控制選單自訂。各武器的招式提示以遊戲內為準。</p>
 <div class="detail-table"><table><thead><tr><th>按鍵</th><th>動作</th><th>說明</th></tr></thead><tbody id="keysTable"></tbody></table></div>
-</section><section class="catalog-section mc-panel"><h2>管理員指令</h2><div class="detail-table"><table><thead><tr><th>指令</th><th>權限</th><th>用途</th></tr></thead><tbody id="commandsTable"></tbody></table></div></section>
+</details><details class="catalog-section mc-panel"><summary>給世界管理員的指令</summary><div class="detail-table"><table><thead><tr><th>指令</th><th>權限</th><th>用途</th></tr></thead><tbody id="commandsTable"></tbody></table></div></details>
 </main></div><footer class="footer mc-panel" id="pageFooter"></footer>
-</div><script src="js/data.js?v=v011catalog"></script><script src="js/vfx-data.js?v=v011catalog"></script>
-<script src="js/wiki.js?v=v011catalog"></script><script src="js/catalog.js?v=v011catalog"></script></body></html>
+</div><script src="js/data.js?v=v012-nightwalk"></script><script src="js/vfx-data.js?v=v012-nightwalk"></script>
+<script src="js/wiki.js?v=v012-nightwalk"></script><script src="js/journey.js?v=v012-nightwalk"></script><script src="js/catalog.js?v=v012-nightwalk"></script></body></html>

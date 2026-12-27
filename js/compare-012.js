@@ -8,7 +8,7 @@
     return el;
   }
   const groups=[];
-  if(new URLSearchParams(location.search).get("lang")==="en")lang.value="en";
+  if(GmsLang.en)lang.value="en";
   for(const group of changes.sections){
     let block=make("details","","delta-group"),heading=make("summary",""),rows=[];
     block.id="topic-"+group.id;

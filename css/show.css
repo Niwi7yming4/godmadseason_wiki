@@ -1,0 +1,173 @@
+/* Two tellings of 雪夜回信: a wooden street theatre and a pop-up cast. */
+.play-modes{display:flex;align-items:center;gap:8px}
+.paper-theatre .play-modes button{
+ font:600 15px/1.1 var(--song);letter-spacing:.1em;position:relative;padding:10px 16px;
+ color:#e4c29b;border-block:1px solid #ac805545
+}
+.play-modes button[aria-pressed=true],.play-modes button:hover{
+ color:#fff0c5;background:#9b322a;
+ clip-path:polygon(0 50%,7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%);
+ border-color:#f1a45b
+}
+#theatre.showing :is(.bookstand,.book-tools,.cast-list,.fold-book,.theatre-heading>.paper-pause){display:none}
+#theatre.showing{background:radial-gradient(ellipse at 50% 47%,#612b3b90,transparent 65%),linear-gradient(#0b1020,#181323dc,#0b1020),var(--surf)}
+.snow-show{position:relative;isolation:isolate;--wood:#5d2432;--brass:#ffbf59;--polish:#d37a37;--shadow:#210e21}
+.show-banner,.story-script,.scene-nav{max-width:1040px;margin:auto}
+.show-banner{display:flex;align-items:center;justify-content:center;gap:21px;padding:14px 0 9px}
+.snow-show .show-banner button{font:14px/1.1 var(--font-ui);min-height:37px}
+.show-banner .show-auto:before{content:"";border-left:10px solid #f6b781;border-block:6px solid transparent}
+.show-banner .show-auto[aria-pressed=true]:before{border:0;border-inline:3px solid #fa9961;width:4px;height:12px;box-sizing:content-box}
+.snow-show .scenery{max-width:1210px;margin:auto;isolation:isolate;position:relative;container-type:inline-size}
+.snow-show .scenery:before{
+ position:absolute;inset:9% -8%;content:"";background:radial-gradient(ellipse at center,#ef9c5240,transparent 68%);
+ z-index:-1;pointer-events:none;
+}
+.snow-show :is(.scene-back,.scene-ahead){
+ position:absolute;z-index:6;top:calc(50% - 28px);width:56px;height:56px;padding:0;
+ cursor:pointer;filter:drop-shadow(0 3px 0 #200c22)
+}
+.snow-show :is(.scene-back,.scene-ahead) img{width:100%;image-rendering:pixelated}
+.snow-show :is(.scene-back,.scene-ahead):hover{filter:brightness(1.24) drop-shadow(0 0 8px #f69940a1)}
+.snow-show .scene-back{left:0}.scene-back img{transform:scaleX(-1)}.snow-show .scene-ahead{right:0}
+.snow-show .scene-back:disabled{opacity:.35;cursor:default}
+/* The hinges, both faces of the doors and the fitted rails are one Blender render.
+   The illustration sits in the clear opening of the proscenium. */
+.kabuki{width:min(87%,131svh,1110px);position:relative;margin:0 auto}
+.shiba-frame{position:relative;isolation:isolate;width:100%;aspect-ratio:392/186;container-type:inline-size}
+.case-model{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;image-rendering:pixelated}
+.kabuki .art-stack{position:absolute;inset:11.25% 22.25%;overflow:hidden;display:block;cursor:grab;touch-action:pan-y;user-select:none}
+.kabuki.pulling .art-stack{cursor:grabbing}
+.art-stack .k-rear,.picture-card,.picture-card .k-front{
+ position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;max-width:none;pointer-events:none;-webkit-user-drag:none
+}
+.picture-card{overflow:hidden;background:#281525;box-shadow:4px 0 #f9da91,-2px 0 #8a4430,-7px 0 12px #1b0d2980}
+.kabuki .gate-open{
+ position:absolute;z-index:5;inset:12% 20%;align-items:flex-start;padding-top:10.7%;
+ color:#ffe59c;font:400 clamp(13px,2.25cqw,26px)/1.1 var(--script);text-shadow:0 2px #521124,0 0 8px #ffa235ba
+}
+.kabuki.door-moving .gate-open{color:transparent;text-shadow:none}
+.kabuki.shut:not(.door-moving) .art-stack{visibility:hidden}
+.kabuki .gate-open:hover{color:#fffdde;text-shadow:0 0 10px #ffd265}
+.snow-show .enact{width:min(88%,111svh);margin:auto;position:relative;touch-action:pan-y}
+.enact .pop-stage{cursor:ew-resize}
+.enact .group-play{
+ --fold:0;position:absolute;z-index:2;inset:0;transform-origin:50% 78%;
+ transform:perspective(160cqw) rotateX(calc(72deg * var(--fold))) scaleY(calc(1 - .7 * var(--fold)));
+ display:block;width:100%;height:100%;touch-action:pan-y;
+}
+.stage-cast{position:absolute;inset:0;display:block;pointer-events:none}
+.player-cut{
+ position:absolute;height:var(--h);width:34%;left:calc(var(--x) - 17%);bottom:var(--base);display:block;
+}
+.player-cut:before{
+ content:"";position:absolute;bottom:-3%;left:16%;width:68%;height:12%;
+ background:radial-gradient(ellipse,#330f24d6,#69272864 52%,transparent 70%)
+}
+.player-cut.on-seat:before{
+ bottom:-3%;height:18%;background:radial-gradient(ellipse,#351029 30%,#7c162e 63%,#eeaa49 64% 68%,transparent 69%);
+ filter:drop-shadow(0 .61cqw #49102a)
+}
+.player-cut img,.player-cut canvas,.take-wing img,.take-wing canvas{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;
+ image-rendering:pixelated;object-fit:contain;display:block;filter:drop-shadow(.35cqw .45cqw #170c1e79)
+}
+.player-cut.backward img,.player-cut.backward canvas{scale:-1 1}
+.fox-cut:before{bottom:3%;width:45%;left:26%;height:15%}
+.stage-cast .prop{
+ position:absolute;left:var(--x);top:var(--y);width:var(--w);translate:-50% -50%;
+ display:block;image-rendering:pixelated;filter:drop-shadow(.2cqw .32cqw #230f21a8)
+}
+.prop.torch{filter:drop-shadow(0 0 1.6cqw #ff963e)}
+.take-wing{position:absolute;top:4%;left:66%;width:19%;aspect-ratio:1}
+.fx-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fx-dust i{position:absolute;display:block;width:.66%;aspect-ratio:1;opacity:0;background:#fff2ce;animation:drift-glow var(--speed) linear infinite}
+.snow-show[data-story="snow"][data-frame="2"] .fx-dust i{
+ background:#b4eeffab;height:6%;width:.3%;rotate:26deg;animation-name:pine-rain;animation-duration:1.4s
+}
+.snow-show[data-story="snow"]:is([data-frame="3"],[data-frame="4"],[data-frame="5"],[data-frame="6"]) .fx-dust i{animation-name:cold-fall;background:#fff8ec}
+.snow-show[data-story="snow"][data-frame="5"] .fx-dust i{animation-duration:1.5s}
+.swapping .fx-dust{visibility:hidden}
+@keyframes drift-glow{0%,100%{opacity:0}50%{opacity:1;translate:0 -1.6cqw;box-shadow:0 0 8px #ffb333}}
+@keyframes cold-fall{0%{opacity:0}25%,65%{opacity:.93}100%{opacity:0;translate:-7cqw 18cqw}}
+@keyframes pine-rain{0%,100%{opacity:0}18%,71%{opacity:.7}100%{translate:-17cqw 31cqw}}
+@keyframes low-flight{0%{translate:-23cqw 13cqw;scale:.29}40%{translate:-8cqw 4cqw}100%{translate:0 0;scale:1}}
+@keyframes passing{0%{translate:9cqw 0}100%{translate:0 0}}
+@keyframes crossing{0%{translate:10cqw 0}100%{translate:0 0}}
+@keyframes carry{from{translate:-11cqw -6cqw;rotate:-12deg}to{translate:-50% -50%;rotate:7deg}}
+@keyframes forward{from{translate:-8cqw 8cqw;rotate:-25deg}to{translate:-50% -50%;rotate:7deg}}
+@keyframes torch{from{translate:18cqw -50%}to{translate:-50% -50%}}
+@keyframes glint{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+@keyframes sound-ring{0%{opacity:.95;scale:.3}95%,100%{scale:1.6;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .take-wing{animation:low-flight 1.37s ease-out both}.take-wing :is(img,canvas){scale:-1 1}
+ .leading{animation:passing 1.36s linear both}
+ .following{animation:passing 1.6s .16s ease-in-out both}
+ .crossing,.hide-in{animation:crossing 1.1s ease-out both}
+ .spoken[data-frame="1"] .missive{animation:carry 1.05s ease-in-out both}
+ .spoken[data-frame="4"] .missive{animation:forward .98s ease-in-out both}
+ .spoken .torch{animation:torch 1s ease-in-out both}
+
+ .accent[data-story="snow"]:is([data-frame="5"],[data-frame="6"],[data-frame="8"]) :is(.picture-card,.stage-cast):after{
+  content:"";position:absolute;display:block;left:29%;top:36%;width:13%;aspect-ratio:1;border:3px solid #ffda70;
+  box-shadow:inset 0 0 8px #ffc86799,0 0 6px #e49543;border-radius:50%;opacity:0;animation:sound-ring .83s .18s ease-out 2
+ }
+ .accent[data-frame="5"] .picture-card:after{left:10%;top:26%}
+ .accent[data-frame="6"] .picture-card:after{left:10%;top:57%}
+ .accent[data-frame="8"] .picture-card:after{left:37%;top:16%}
+}
+.scene-nav{display:grid;grid-template-columns:repeat(8,1fr);padding-block:11px}
+.snow-show .scene-nav button{position:relative;flex-direction:column;gap:1px;padding:6px 0;letter-spacing:.03em;color:#d4beab;font-size:14px}
+.credits{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1em;color:#ddae84;padding:2px 0 19px;font-size:14px}
+.credits a{font:14px var(--song);color:var(--jade)}
+@media(prefers-reduced-motion:reduce){.snow-show *{animation:none!important;transition:none!important}}
+@media(max-width:930px){
+ .show-banner,.story-script{margin-inline:3%}
+ .snow-show .enact{width:100%}
+ .paper-theatre .play-modes button{padding:10px;font-size:14px}
+ .snow-show .scene-nav button{font-size:12px}
+ .theatre-heading{gap:14px}
+}
+@media(max-width:760px){
+ .theatre-heading{flex-wrap:wrap}
+ .play-modes{order:5;width:100%;justify-content:center;padding-top:1px}
+ .paper-theatre .play-modes button{padding-inline:14px}
+ .show-banner{gap:11px}
+ .show-banner h3{font-size:24px}
+ .show-banner>span{font-size:11px;letter-spacing:.07em;padding:5px 3px}
+ .snow-show .show-banner button{font-size:13px;letter-spacing:.03em}
+ .scene-nav{padding:9px 4%}
+ .scene-nav button span{display:none}
+ .kabuki{width:88%}
+ .snow-show :is(.scene-back,.scene-ahead){width:39px;height:39px;font-size:30px;top:calc(50% - 20px)}
+ .snow-show .enact{width:110%;margin-left:-5%}
+
+}
+@media(max-width:405px){.paper-theatre .play-modes button{font-size:13px;padding-inline:11px}}
+
+.show-banner{position:relative;z-index:3}
+.snow-show[data-story="snow"][data-frame="6"] .stage-cast:before{
+ content:"";position:absolute;bottom:21%;left:39%;width:27%;height:5%;
+ background:
+ repeating-linear-gradient(90deg,#6e413994 0 7%,transparent 7% 20%) top left/100% 32% no-repeat,
+ repeating-linear-gradient(90deg,transparent 0 10%,#98624b8c 10% 17%,transparent 17% 20%) bottom left/100% 32% no-repeat;rotate:-5deg;
+}
+.snow-show[data-story="snow"][data-frame="4"] .missive{z-index:3}
+.snow-show[data-story="snow"][data-frame="5"].accent .stage-cast:after{top:39%;left:30%}
+.snow-show[data-story="snow"][data-frame="8"].accent .stage-cast:after{top:46%}
+.snow-show .show-auto[aria-pressed=true]{color:#ffe29b}
+
+
+@media(max-width:760px){
+ .showing .theatre-heading{justify-content:center;gap:7px}
+ .showing .theatre-heading h2{margin-inline:auto}
+ .showing .theatre-heading:after{display:none}
+ .show-banner{padding-top:7px}
+ .snow-show[data-story="snow"][data-frame="8"] .credits{gap:.65em}
+}
+@media(min-width:761px) and (max-height:800px){
+ #theatre.showing{padding-top:16px}
+ .show-banner{padding-block:7px}
+ .snow-show .scene-nav{padding:6px 0}
+}
+
+.show-banner .foley[aria-pressed=true]{color:#8aefdd}

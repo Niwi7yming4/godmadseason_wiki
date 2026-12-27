@@ -1,0 +1,77 @@
+/* A chapter selector set in the shrine's evening sky. */
+#voyage{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;--aura:#7ae5e8;background:#0b1020;color:#ffe8c6;--label:"Noto Serif TC","PMingLiU","GMS Print",serif}
+.orbit-window{height:clamp(475px,min(47cqw,calc(100svh - 169px)),710px);position:relative;isolation:isolate}
+.firmament,.celestial{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none}
+.firmament{cursor:grab;overflow:hidden;isolation:isolate;z-index:0}
+.firmament:active{cursor:grabbing}
+.firmament .celestial{image-rendering:pixelated}
+.firmament:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:16;background:linear-gradient(0deg,#0b1020,transparent 14%,transparent 94%,#0a102466)}
+.floating{position:absolute;aspect-ratio:1;border:none;padding:0;background:transparent;isolation:isolate;touch-action:pan-y;clip-path:polygon(5% 32%,38% 0,69% 0,99% 33%,97% 80%,50% 100%,0 72%)}
+.floating img{pointer-events:none;display:block;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 6px 7px #14071a9c);transition:filter .22s}
+.floating:not(.lead) img{filter:drop-shadow(0 4px 7px #070a23a8) saturate(.78)}
+.floating:hover img,.floating.lead:hover img{filter:drop-shadow(0 5px 8px #110b22d1) brightness(1.14)}
+.floating.lead:before{content:"";position:absolute;inset:8%;z-index:-1;opacity:.29;background:radial-gradient(ellipse,var(--aura),transparent 74%)}
+.voyage-top{position:absolute;z-index:3;top:4%;left:6.8%;right:5.5%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.location-knot{display:flex;align-items:center;gap:18px;letter-spacing:.36em;font:600 15px/1.45 var(--label);color:#f4cf98}
+.locus{display:grid;place-items:center;width:30px;height:30px;position:relative;color:var(--aura);letter-spacing:0;isolation:isolate}
+.locus:before{content:"";position:absolute;inset:2px;rotate:45deg;border:1px solid #efb460;outline:1px solid #bb664782;outline-offset:3px;background:#111326;z-index:-1}
+.location-knot:after{content:"";height:1px;width:95px;background:linear-gradient(90deg,#b46b41,transparent)}
+.halt{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#e7cfac;text-shadow:0 1px 4px #061429;background:none;border:0;height:42px;padding:0 6px}
+.halt:before{content:"";display:block;width:5px;height:11px;border-inline:2px solid #ffd896}
+.halt[aria-pressed=true]:before{border:0;width:10px;height:12px;clip-path:polygon(0 0,100% 50%,0 100%);background:#ffdfab}
+.summons{position:absolute;z-index:2;left:6.5%;width:31%;top:51%;transform:translateY(-50%);pointer-events:none}
+.voyage-heading{display:flex;align-items:end;gap:3.7%;font-size:1em;margin:0 0 16px -1.1%;padding:0}
+.voyage-heading canvas{image-rendering:pixelated;display:block}
+.scene-letter{width:min(85%,calc(8cqw * var(--length)));filter:drop-shadow(0 5px 0 #0f0a21) drop-shadow(0 2px 18px #e15c1f22)}
+.scene-stamp{width:8%;margin-bottom:2.8%;transform:rotate(-5deg);filter:drop-shadow(0 3px 2px #100714)}
+.captain,.directions{margin:0;pointer-events:auto}
+.captain{display:flex;align-items:center;gap:15px;font:700 clamp(20px,2.06cqw,32px)/1.43 var(--label);letter-spacing:.13em;color:#fff0d5}
+.captain:before{content:"";width:9px;height:9px;transform:rotate(45deg);box-shadow:0 0 10px var(--aura);background:var(--aura)}
+.captain:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#bd8e5e88,transparent)}
+.directions{color:#e1d6c8;font:400 clamp(15px,1.38cqw,19px)/1.95 var(--font-ui);letter-spacing:.04em;max-width:20em;margin:14px 0 24px;text-wrap:pretty;text-shadow:0 1px 5px #0d0e21}
+.passage{display:flex;gap:20px;align-items:center;pointer-events:auto}
+.go-tale{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;color:#ffedbe;font-size:17px;font-weight:600;letter-spacing:.12em;min-height:54px;padding:0 21px 0 14px;white-space:nowrap}
+.go-tale:before{content:"";position:absolute;inset:0 -10px 0 -6px;z-index:-1;background:linear-gradient(95deg,#91281d,#b74221c4 60%,#76202b2a),repeating-linear-gradient(0deg,#d89a4e3b 0 1px,transparent 1px 3px);clip-path:polygon(0 8%,65% 2%,94% 5%,90% 9%,100% 14%,87% 19%,98% 27%,94% 57%,100% 62%,91% 66%,98% 80%,89% 81%,100% 91%,62% 97%,0 94%,3% 72%,0 39%,3% 34%)}
+.go-tale:after{content:"";display:block;height:9px;width:26px;clip-path:polygon(0 47%,77% 47%,66% 0,100% 61%,0 68%);background:currentColor}
+.go-tale img{image-rendering:pixelated;width:35px;height:35px}
+.go-tale:hover:before{filter:brightness(1.28)}
+.go-entry{font-size:14px;color:#ebcc9f;letter-spacing:.1em;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#cd8748;white-space:nowrap}
+.tiller{position:absolute;z-index:3;bottom:2%;left:66.5%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;color:#ffe6c7;text-shadow:0 2px 4px #090819;font-size:13px;letter-spacing:.19em}
+.tiller button{position:relative;width:43px;height:43px;background:none;border:none;color:#f4cca0;font:28px/1 Georgia;display:grid;place-items:center;padding-bottom:4px;isolation:isolate}
+.tiller button:before{position:absolute;content:"";inset:7px;border:1px solid #dcaa6da3;transform:rotate(45deg);z-index:-1;background:#0d1028a6}
+.tiller button:hover:before{background:#90341e94;border-color:#ffd58c}
+.route-knots{position:relative;display:grid;grid-template-columns:repeat(8,1fr);padding:0 4% 18px;background:linear-gradient(#0b1020 0%,#0b1020e0 47%,#10132977),var(--surf)}
+.route-knots:before{position:absolute;content:"";height:1px;inset:14px 2% auto;background:var(--trim)}
+.route-knots button{display:flex;flex-direction:column;align-items:center;gap:15px;justify-content:start;border:0;background:none;color:#c7b9aa;font:600 clamp(15px,1.46cqw,22px)/1.5 var(--label);letter-spacing:.12em;padding:10px 0 12px;position:relative}
+.route-knots i{width:9px;height:9px;transform:rotate(45deg);display:block;background:#302339;border:1px solid #dc9862;outline:3px solid #0b1020}
+.route-knots button:hover,.route-knots button[aria-pressed=true]{color:#ffda9d}
+.route-knots button[aria-pressed=true] i{background:var(--aura);border-color:#dffffd;outline:1px solid #f2bd79;outline-offset:4px;box-shadow:0 0 23px 4px var(--aura)}
+.route-knots .won:after{content:"印";font:600 12px/1.2 var(--label);color:#ffbd98;border:1px solid #d85734;position:absolute;top:1px;left:67%;rotate:-8deg;background:#6f2929;padding:1px 3px}
+@container(min-width:731px) and (max-width:1000px){
+ .summons{width:32%;left:5%}.passage{gap:9px}.go-tale{font-size:14px;padding:0 8px;gap:6px}.go-tale img{width:27px;height:27px}
+ .go-entry{font-size:13px}.go-tale:after{width:17px}.directions{font-size:15px;letter-spacing:0}
+ .route-knots{padding-inline:2%}.route-knots button{letter-spacing:.04em}
+}
+@container(max-width:730px){
+ .orbit-window{height:auto;display:flex;flex-direction:column;--view:clamp(310px,84cqw,405px)}
+ .firmament{height:var(--view);position:relative;flex:none}
+ .summons{position:relative;top:auto;left:auto;transform:none;margin:0 6%;width:auto}
+ .voyage-top{top:6px;left:5%;right:4%}.location-knot{font-size:13px;letter-spacing:.14em;gap:10px}.location-knot:after{display:none}
+ .locus{width:23px;height:23px}
+ .tiller{left:50%;top:calc(var(--view) - 47px);bottom:auto;white-space:nowrap;gap:6px;font-size:11px}
+ .tiller button{width:39px;height:39px}
+ .captain{font-size:18px;letter-spacing:.05em}
+ .captain:before{width:6px;height:6px}
+ .voyage-heading{margin:4px 0 8px;gap:9px}
+ .scene-letter{width:calc(clamp(38px,11cqw,53px) * var(--length))}
+ .scene-stamp{width:17px;margin-bottom:2px}
+ .directions{font-size:14px;line-height:1.75;max-width:100%;margin:6px 0 10px}
+ .go-tale{font-size:15px;min-height:43px}
+ .go-tale img{width:28px;height:28px}
+ .route-knots{margin-top:14px;grid-template-columns:repeat(4,1fr);padding-inline:2%;padding-bottom:13px}
+ .route-knots:after{position:absolute;content:"";height:1px;inset:66px 2% auto;background:var(--trim)}
+ .route-knots button{font-size:clamp(14px,3.9cqw,18px);height:52px;gap:9px;letter-spacing:.02em;z-index:1}
+ .route-knots i{flex:none}
+ .route-knots .won:after{left:75%;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.floating img{transition:none}}

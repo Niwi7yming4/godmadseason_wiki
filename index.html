@@ -1,36 +1,100 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夜行手帖 — 神的瘋狂時節 0.1.2 Wiki</title>
+<title>神的瘋狂時節 Wiki · 百物語與行旅圖鑑</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/curseforge/0.1.2/icons/hyaku_paper_lantern.png">
-<link rel="stylesheet" href="css/wiki.css?v=v012-nightwalk"><link rel="stylesheet" href="css/catalog.css?v=v012-nightwalk">
+<link rel="stylesheet" href="css/shrine.css?v=v012-ritual2">
+<link rel="stylesheet" href="css/lantern.css?v=v012-ink7">
+<link rel="stylesheet" href="css/voyage.css?v=v012-ink7">
+<link rel="stylesheet" href="css/book.css?v=v012-ink7">
+<link rel="stylesheet" href="css/stage-ink.css?v=v012-ink7">
+<link rel="stylesheet" href="css/show.css?v=v012-ink7">
+<link rel="stylesheet" href="css/caption.css?v=v012-ink7">
+<link rel="stylesheet" href="css/field-guide.css?v=v012-ritual2">
 </head><body data-page="home">
 <div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
 <div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside>
-<main class="stage"><section class="catalog-hero story" id="road" aria-labelledby="road-title">
+<main class="stage"><section id="voyage" aria-label="首領試煉地圖">
+ <div class="orbit-window">
+   <div class="firmament" aria-hidden="true"><canvas class="celestial"></canvas></div>
+   <div class="voyage-top"><div class="location-knot"><span class="locus"></span><span>首領試煉</span></div><button class="halt" aria-pressed="false">暫停動態</button></div>
+   <section class="summons" aria-live="polite">
+     <h1 class="voyage-heading"><span class="book-sr"></span><canvas class="scene-letter" aria-hidden="true"></canvas><canvas class="scene-stamp" aria-hidden="true"></canvas></h1>
+     <p class="captain"></p>
+     <p class="directions"></p>
+     <div class="passage"><a class="go-tale" href="#tale-summon"><img src="assets/curseforge/0.1.2/icons/hyaku_paper_lantern.png" alt=""><span>進入百物語</span></a><a class="go-entry" href="entities.html#aoandon_boss">首領圖鑑</a></div>
+   </section>
+   <div class="tiller"><button type="button" class="prev-isle" aria-label="上一座島">‹</button><span>拖曳切換</span><button type="button" class="next-isle" aria-label="下一座島">›</button></div>
+ </div>
+ <nav class="route-knots" aria-label="八處試煉"></nav>
+</section>
+<div id="ao-fable" hidden lang="zh-Hant" aria-label="青行燈的百物語">
+<section class="nocturne" aria-label="百物語，青行燈篇">
+<div class="bay"><canvas class="world" role="img" aria-label="提著青焰紙燈的澪燈，背後是月下的巨鬼"></canvas></div>
+<header class="folio">
+ <div class="crest"><a href="#voyage">‹ 試煉地圖</a><span aria-hidden="true">／</span><a href="entities.html#aoandon_boss">青行燈圖鑑</a></div>
+ <button class="turn" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2zM12 6v15M5 9h4M5 12h4m7-4h3m-3 3h3"/></svg><span>翻開旅記</span>
+ </button>
+</header>
+<div class="tale">
+ <div class="intro">
+  <div class="preface">百物語</div>
+  <h1 class="callig"><span class="sr">青行燈・澪燈</span><canvas class="lettering title-ink" aria-hidden="true"></canvas><span class="seal"><canvas class="lettering" aria-hidden="true"></canvas></span></h1>
+  <i class="divider"></i>
+  <div class="real" aria-live="polite"><h3 class="line">召喚條件</h3><p class="detail">在講台周圍放至少五個靈魂燈籠或藍色蠟燭方塊。蹲下，用主手右鍵點講台。</p></div>
+  <button class="play" type="button"><img class="flare" alt="" src="assets/curseforge/0.1.2/icons/hyaku_paper_lantern.png"><span>觀看巨鬼出招</span></button>
+ </div>
+ <div class="gesture">
+  <button type="button" class="angle"><svg viewBox="0 0 28 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 6C-2 7-1 16 10 16h12m-5-5 5 5-5 5M21 5q8 1 5 7M12 11V2h5v9"/></svg><span>轉個角度</span></button>
+  <button type="button" class="run" aria-pressed="false" aria-label="暫停演出"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="resume" d="M4 2L18 10 4 18z"/></svg></button>
+ </div>
+</div>
+<button type="button" class="goal" hidden><span class="target-label">揮擊</span></button>
+<div class="ledger" hidden>
+ <div class="vignette">百物語　青行燈<span class="seal"><canvas class="lettering" aria-hidden="true"></canvas></span></div>
+ <article class="paper-entry" aria-live="polite"><div class="rubric">旅記　百物語</div><h3></h3><p></p><p></p><div class="entryfoot"><img class="item" alt=""><span></span></div><a class="note-link"></a></article>
+</div>
+<nav class="chapters" aria-label="百物語篇章">
+ <button type="button" aria-pressed="true"><img alt="" src="assets/curseforge/0.1.2/icons/hyaku_paper_lantern.png">召喚條件</button>
+ <button type="button" aria-pressed="false"><img alt="" src="assets/tales/0.1.2/palm.gif">鬼手掙脫</button>
+ <button type="button" aria-pressed="false"><img alt="" src="assets/curseforge/0.1.2/icons/hyaku_page_ink.png">燈火機制</button>
+ <button type="button" aria-pressed="false"><img alt="" src="assets/curseforge/0.1.2/icons/kaidan_codex.png">戰利品</button>
+</nav>
+</section></div>
+<section class="paper-theatre" id="theatre" aria-labelledby="theatre-title"></section>
+<div class="home-pages">
+<section class="journey-start">
+ <a id="home-stars" href="weapons.html#adonis" aria-haspopup="dialog"><img src="assets/catalog_icons/0.1.1/adonis.png" alt=""><span><small>阿多尼斯</small><strong>關聯星圖</strong>從玫瑰找到共生體。</span></a>
+ <a href="weapons.html#avici"><img src="assets/catalog_icons/0.1.1/avici.png" alt=""><span><small>神兵連段</small><strong>阿鼻雙刀</strong>選招式，試接連段。</span></a>
+ <a href="executions.html#amaterasu_sunblade"><img src="assets/curseforge/0.1.2/icons/amaterasu_sunblade.png" alt=""><span><small>破勢・止水</small><strong>雙人處決</strong>對照攻守雙方動作。</span></a>
+ <a href="scrolls.html#rite_steps"><img src="assets/curseforge/0.1.2/icons/artifact_scrolls.png" alt=""><span><small>神器古卷</small><strong>履塵篇</strong>逐式看墊步與滑鏟。</span></a>
+</section>
+<div class="part-heading"><h2 data-letter>首領試煉</h2><a href="#voyage">返回試煉地圖　↑</a></div>
+<section class="catalog-hero story" id="road" aria-labelledby="road-title">
   <div class="road-picture">
-    <figure id="road-film"><img width="1024" height="464" src="assets/curseforge/0.1.2/blue-lantern.gif" alt="青行燈手提青焰，月亮在屋脊後升起"></figure>
+    <figure id="road-film"><img loading="lazy" width="1024" height="464"  alt="青行燈手提青焰，月亮在屋脊後升起"></figure>
     <button type="button" id="road-motion" aria-pressed="true">收起動圖</button>
   </div>
   <div class="road-chapter">
-    <p class="road-place" id="road-place">百物語　／　最後一盞</p>
-    <h1 id="road-title">青行燈</h1>
-    <div id="road-scene" aria-live="polite"><p>澪燈翻開了最後一頁。講台旁，五盞燈都熄了。</p></div>
+    <p class="road-place" id="road-place">百物語　／　召喚準備</p>
+    <h3 id="road-title">青行燈</h3>
+    <div id="road-scene" aria-live="polite"><p>在講台周圍放五個靈魂燈籠或藍色蠟燭方塊。</p></div>
     <div id="road-choice"></div>
     <p id="road-reply" role="status"></p>
-    <nav id="road-clues" aria-label="延伸閱讀"><a href="entities.html#aoandon_boss">讀青行燈的故事</a></nav>
+    <nav id="road-clues" aria-label="延伸閱讀"><a href="entities.html#aoandon_boss">青行燈圖鑑</a></nav>
   </div>
   <nav aria-label="選一段旅程" id="road-stops"></nav>
 </section>
-<section class="journey-start">
- <a href="weapons.html#avici"><img src="assets/catalog_icons/0.1.1/avici.png" alt=""><span><small>刀路隨你</small><strong>試接一套連招</strong>先出一刀，再選下一步。</span></a>
- <a href="executions.html#amaterasu_sunblade"><img src="assets/curseforge/0.1.2/icons/amaterasu_sunblade.png" alt=""><span><small>破勢・止水</small><strong>看雙人演武</strong>從握劍的手看到對手腳下。</span></a>
- <a href="scrolls.html#rite_steps"><img src="assets/curseforge/0.1.2/icons/artifact_scrolls.png" alt=""><span><small>墨跡未乾</small><strong>翻開一冊古卷</strong>從墊步、滑鏟開始練起。</span></a>
-</section>
-<section class="catalog-section mc-panel home-atlas"><h2>行旅圖鑑</h2><div id="catalog-overview" class="catalog-overview"></div></section>
-<nav class="guide-links trip-links"><a href="versions-0.1.0-to-0.1.2.html">久違了，從 0.1.0 回來</a><a href="versions.html">這一季的新故事</a><a href="archive.html">往日篇章</a></nav>
-<details class="catalog-section mc-panel"><summary>忘了怎麼出招？查看按鍵</summary><p class="catalog-muted">以下為預設按鍵，可於 Minecraft 控制選單自訂。各武器的招式提示以遊戲內為準。</p>
+<section class="catalog-section mc-panel home-atlas"><div class="part-heading"><h2 data-letter>行旅圖鑑</h2><a href="search.html">全站搜尋　›</a></div><div id="catalog-overview" class="catalog-overview"></div></section>
+<nav class="guide-links trip-links"><a href="versions-0.1.0-to-0.1.2.html">0.1.0 回歸指南</a><a href="versions.html">0.1.2 版本差異</a><a href="archive.html">歷代版本典藏</a></nav>
+<details class="catalog-section mc-panel" id="bindings"><summary>預設按鍵</summary><p class="catalog-muted">以下為預設按鍵，可於 Minecraft 控制選單自訂。各武器的招式提示以遊戲內為準。</p>
 <div class="detail-table"><table><thead><tr><th>按鍵</th><th>動作</th><th>說明</th></tr></thead><tbody id="keysTable"></tbody></table></div>
-</details><details class="catalog-section mc-panel"><summary>給世界管理員的指令</summary><div class="detail-table"><table><thead><tr><th>指令</th><th>權限</th><th>用途</th></tr></thead><tbody id="commandsTable"></tbody></table></div></details>
-</main></div><footer class="footer mc-panel" id="pageFooter"></footer>
-</div><script src="js/data.js?v=v012-nightwalk"></script><script src="js/vfx-data.js?v=v012-nightwalk"></script>
-<script src="js/wiki.js?v=v012-nightwalk"></script><script src="js/journey.js?v=v012-nightwalk"></script><script src="js/catalog.js?v=v012-nightwalk"></script></body></html>
+</details><details class="catalog-section mc-panel"><summary>管理員指令</summary><div class="detail-table"><table><thead><tr><th>指令</th><th>權限</th><th>用途</th></tr></thead><tbody id="commandsTable"></tbody></table></div></details>
+</div></main></div><footer class="footer mc-panel" id="pageFooter"></footer>
+</div><script src="js/data.js?v=v012-stage5"></script>
+<script src="js/field-names.js?v=v012-ritual2"></script><script src="js/language.js?v=v012-ritual2"></script><script src="js/vfx-data.js?v=v012-stage5"></script>
+<script src="js/letters.js?v=v012-ritual2"></script><script src="js/art.js?v=v012-ritual2"></script><script src="js/move-names.js?v=v012-stage5"></script><script src="js/atlas.js?v=v012-ritual2"></script>
+<script src="js/pets.js?v=v012-stage5"></script><script src="js/paper-stage.js?v=v012-ink7"></script><script src="js/repertory.js?v=v012-ink7"></script>
+<script src="js/caption.js?v=v012-ink7"></script><script src="js/moon.js?v=v012-ink7"></script>
+<script src="js/show.js?v=v012-ink7"></script><script src="js/book.js?v=v012-ink7"></script><script src="js/wiki.js?v=v012-stage5"></script><script src="js/journey.js?v=v012-ritual2"></script><script src="js/threads.js?v=v012-ritual2"></script><script src="js/catalog.js?v=v012-ritual2"></script><script src="js/voyage.js?v=v012-ritual2"></script><script src="js/lantern.js?v=v012-ritual2"></script>
+<script src="js/routes-012.js?v=v012-ritual2"></script><script src="js/altars.js?v=v012-ritual2"></script><script src="js/field-guide.js?v=v012-ritual2"></script></body></html>

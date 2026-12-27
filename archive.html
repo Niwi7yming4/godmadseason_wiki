@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>神的瘋狂時節 · 歷代版本典藏</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/curseforge/0.1.2/icons/hyaku_paper_lantern.png">
-  <link rel="stylesheet" href="css/wiki.css?v=v012-nightwalk"><link rel="stylesheet" href="css/catalog.css?v=v012-nightwalk">
+  <link rel="stylesheet" href="css/shrine.css?v=v012-ritual2">
   <style>
     .edition{max-width:1030px;width:100%;margin-inline:auto;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}
     .edition h1{font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);margin:0 0 .35em}
@@ -39,17 +39,20 @@
 .archive-state{font-size:.85rem;color:#d9bc8e}
 .archive-source{width:100%;min-height:240px;font-family:Consolas,monospace;resize:vertical}
 .edition [hidden]{display:none!important}
-</style></head>
+</style><link rel="stylesheet" href="css/field-guide.css?v=v012-ritual2">
+</head>
 <body data-page="archive"><div class="wiki-shell"><header class="topbar" id="topbar"></header><div class="draft-strip" id="draftStrip"></div>
 <div class="workspace"><aside class="side-tree mc-panel" id="sideTree"></aside><main class="stage">
 <section class="edition mc-panel-gold" id="edition">
-<h1>歷代版本典藏</h1><p>每一季都有自己的風景。挑一篇舊事，回去看看那時的朋友。</p>
+<h1>歷代版本典藏</h1><p>依版本查閱歷代首頁、展示動圖與當時的更新內容。</p>
 <div class="archive-tools"><label for="archive-filter">分類</label>
 <select id="archive-filter"><option value="all">全部版本</option><option value="current">這一季</option><option value="classic">經典版本</option><option value="retired">歷史典藏</option></select>
 <input type="search" id="archive-search" aria-label="搜尋版本" placeholder="搜尋版本號或名稱"></div></section>
 <section class="edition"><div class="archive-cards" id="archive-cards"></div><p id="archive-empty" hidden>找不到符合條件的版本。</p></section>
 </main></div><footer class="footer mc-panel" id="pageFooter"></footer></div>
-<script src="js/data.js?v=v012-nightwalk"></script><script src="js/wiki.js?v=v012-nightwalk"></script>
+<script src="js/data.js?v=v012-theatre2"></script>
+<script src="js/field-names.js?v=v012-ritual2"></script><script src="js/language.js?v=v012-ritual2"></script><script src="js/letters.js?v=v012-ritual2"></script><script src="js/art.js?v=v012-ritual2"></script><script src="js/move-names.js?v=v012-theatre2"></script><script src="js/atlas.js?v=v012-ritual2"></script>
+<script src="js/pets.js?v=v012-theatre2"></script><script src="js/wiki.js?v=v012-ritual2"></script>
 <script src="js/archive-versions.js?v=v012-festival"></script>
 <script>
 (() => {
@@ -74,4 +77,5 @@
   }
   get("archive-filter").addEventListener("change",render);get("archive-search").addEventListener("input",render);render();
 })();
-</script><script src="js/journey.js?v=v012-nightwalk"></script><script src="js/catalog.js?v=v012-nightwalk"></script></body></html>
+</script><script src="js/journey.js?v=v012-ritual2"></script><script src="js/catalog.js?v=v012-ritual2"></script>
+<script src="js/routes-012.js?v=v012-ritual2"></script><script src="js/altars.js?v=v012-ritual2"></script><script src="js/field-guide.js?v=v012-ritual2"></script></body></html>

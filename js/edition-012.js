@@ -49,7 +49,7 @@
   }
   for(const el of [kind,lang,media,density])el.onchange=render;
   document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
-  if(location.hash==="#en")lang.value="en";
+  if(location.hash==="#en"||(!local&&window.GmsLang?.en))lang.value="en";
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)media.checked=false;
   render();
 })();

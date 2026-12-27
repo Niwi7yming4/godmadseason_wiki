@@ -1,25 +1,11 @@
 /**
- * 《神的瘋狂時節 (Gods' Mad Season)》開發快照百科圖鑑
+ * 《神的瘋狂時節 (Gods' Mad Season)》行旅圖鑑
  * MC 1.20.1 像素貼圖 × 滿版雙欄檢索 × 序列幀動畫播放器
  */
 
 (function () {
   const DATA = window.WIKI_DATA;
   if (!DATA) return;
-
-  const NAV_ITEMS = [
-    { id: "home", label: "首頁", href: "index.html", count: null, icon: "assets/mc/item_nether_star.png" },
-    { id: "weapons", label: "神兵連段", href: "weapons.html", count: null, icon: "assets/mc/item_netherite_sword.png" },
-    { id: "executions", label: "處決", href: "executions.html", count: null, icon: "assets/mc/item_netherite_sword.png" },
-    { id: "scrolls", label: "古卷", href: "scrolls.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
-    { id: "equipment", label: "裝備服飾", href: "equipment.html", count: null, icon: "assets/mc/item_totem_of_undying.png" },
-    { id: "entities", label: "神明與異獸", href: "entities.html", count: null, icon: "assets/mc/item_ender_eye.png" },
-    { id: "world", label: "世界探索", href: "world.html", count: null, icon: "assets/mc/item_ender_eye.png" },
-    { id: "items", label: "道具符生", href: "items.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
-    { id: "vfx", label: "招式光影", href: "vfx.html", count: null, icon: "assets/mc/item_experience_bottle.png" },
-    { id: "versions", label: "這季新事", href: "versions.html", count: null, icon: "assets/mc/item_enchanted_book.png" },
-    { id: "archive", label: "歷代典藏", href: "archive.html", count: null, icon: "assets/mc/item_enchanted_book.png" }
-  ];
 
   // 真實 MC 1.20.1 合成素材貼圖 (擷取自 minecraft-assets 1.20.1)
   const WITHER_SKULL_SVG = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -237,81 +223,6 @@
     }, intervalMs);
   }
 
-  function renderChrome() {
-    const pageId = document.body.dataset.page || "home";
-
-    const topbar = document.getElementById("topbar");
-    if (topbar) {
-      const tabsHtml = NAV_ITEMS.map((item) => {
-        const active = item.id === pageId ? "active" : "";
-        const badge = item.count !== null ? `<span class="tab-count">${item.count}</span>` : "";
-        return `<a class="tab-btn ${active}" href="${item.href}"><img src="${esc(item.icon)}" alt="" class="tab-icon">${esc(item.label)}${badge}</a>`;
-      }).join("");
-
-      const searchPlaceholder = pageId === "home" ? "今晚想找誰？" : "找神明、兵器、配方…";
-      topbar.innerHTML = `
-        <a class="brand-box" href="index.html" aria-label="神的瘋狂時節，回到夜行手帖">
-          <div class="brand-emblem">
-            <img src="assets/icons/egui_true_blade_icon.png" alt="Logo">
-          </div>
-          <div>
-            <div class="brand-text-main">${esc(DATA.meta.modName)}</div>
-            <div class="brand-text-sub">
-              <span>行旅圖鑑</span>
-              <span class="ver-badge">0.1.2 · 破勢・止水</span>
-            </div>
-          </div>
-        </a>
-        <nav class="top-tabs">${tabsHtml}</nav>
-        <div class="topbar-controls">
-          <button class="mc-btn mobile-tree-toggle" id="mobileTreeBtn">☰ 目錄</button>
-          <button class="mc-btn" id="bgmToggleBtn">🎵 音樂：關</button>
-          <button class="mc-btn" id="petToggleBtn">🐾 桌寵：關</button>
-          <div class="top-search">
-            <input type="search" id="globalSearch" placeholder="${esc(searchPlaceholder)}">
-          </div>
-        </div>
-      `;
-
-      document.getElementById("mobileTreeBtn")?.addEventListener("click", () => {
-        document.getElementById("sideTree")?.classList.toggle("mobile-open");
-      });
-    }
-
-    const draftStrip = document.getElementById("draftStrip");
-    if(draftStrip) draftStrip.hidden=true;
-    const sideTree = document.getElementById("sideTree");
-    if (sideTree) {
-      const groups = [
-        ["破勢・止水", [["夜行手帖","index.html"],["從 0.1.0 回來","versions-0.1.0-to-0.1.2.html"],["雙人處決演武錄","executions.html"],["神器古卷","scrolls.html"],["青燈下的故事","archive-0.1.2.html"]]],
-        ["玩家圖鑑", [["神兵與連段","weapons.html"],["裝備與服飾","equipment.html"],["符生與宿主相容","symbionts.html"],["物品與符生","items.html"],["製作配方","recipes.html"]]],
-        ["探索世界", [["神明、首領與生態","entities.html"],["世界探索與祭壇","world.html"],["進度圖鑑","advancements.html"]]],
-        ["往日篇章", [["招式光影","vfx.html"],["0.1.1 → 0.1.2","versions.html"],["0.1.0 → 0.1.1","versions-0.1.0-to-0.1.1.html"],["歷代版本典藏","archive.html"],["旅人須知","agents.html"]]]
-      ];
-      const currentFile = location.pathname.split("/").pop() || "index.html";
-      const groupMarkup = groups.map(([title,entries]) => {
-        const links = entries.map(([name,href]) =>
-          '<li><a class="tree-link '+(currentFile===href?'active':'')+'" href="'+esc(href)+'"><span>'+esc(name)+'</span></a></li>').join("");
-        return '<div><div class="tree-group-title">'+esc(title)+'</div><ul class="tree-items">'+links+'</ul></div>';
-      }).join("");
-      sideTree.innerHTML = groupMarkup;
-
-    }
-
-    if (pageId === "archive") {
-      const badge = topbar?.querySelector(".ver-badge");
-      if (badge) badge.textContent = document.body.dataset.version || "歷代版本典藏";
-
-    }
-    const footer = document.getElementById("pageFooter");
-    if (footer) {
-      footer.innerHTML = `
-        <span>${esc(DATA.meta.modName)} · ${esc(pageId === "archive" ? (document.body.dataset.version || "歷代版本典藏") : DATA.meta.stage)}</span>
-        <span>${esc(DATA.meta.loader)} · ${esc(DATA.meta.tagline)}</span>
-      `;
-    }
-  }
-
   function highlightTreeItem(page, id) {
     document.querySelectorAll("#sideTree .tree-link").forEach((el) => {
       const match = el.dataset.treePage === page && el.dataset.treeId === id;
@@ -452,7 +363,7 @@
     function renderInspector(w) {
       if (!w) return;
       const statusTag = w.status === "細修中"
-        ? `<span class="tag tag-wip">快照細修中</span>`
+        ? `<span class="tag tag-jade">神兵</span>`
         : `<span class="tag tag-jade">${esc(w.status)}</span>`;
 
       const vfxMatch = findVfxForOwner(w.name) || (w.id === "egui_true_blade" ? { prefix: "void_tear", name: "虛空裂隙" } : null);
@@ -969,253 +880,15 @@
         if (!ctx) ctx = new AudioCtx();
         if (ctx.state === "suspended") ctx.resume();
         playing = true;
-        btn.textContent = "🎵 音樂：開";
+        btn.textContent = "音樂　開";
         scheduleBar();
         loopTimer = setInterval(scheduleBar, 3800);
         showToast("已開啟 MC 風格環境鋼琴音樂");
       } else {
         playing = false;
         clearInterval(loopTimer);
-        btn.textContent = "🎵 音樂：關";
+        btn.textContent = "音樂　關";
       }
-    });
-  }
-
-  function initMascotPets() {
-    if (document.querySelector(".pet-mascot")) return;
-    const isMobile = window.innerWidth <= 768;
-    const allPets = [
-      {
-        name: "繁花矢骷髏",
-        sprite: "assets/sprites/mascot_skeleton.png",
-        speed: 1.05,
-        lines: [
-          "頭上的花朵今天也在吸收神話靈氣～",
-          "每一把神兵都有獨立建模跟第一人稱活體動畫喔！",
-          "黃泉刀閒置久了還會自己敲刀鞘、拒絕歸鞘呢！",
-          "拖曳我可以帶我去逛別的地方，雙擊我會跳起來喔！",
-          "0.1.2 收好古卷，等他先出手！"
-        ]
-      },
-      {
-        name: "粉紅苦力怕",
-        sprite: "assets/sprites/mascot_creeper.png",
-        speed: 0.9,
-        lines: [
-          "嘶……（並沒有要爆炸，只是在賞花）",
-          "Spring 降臨！金色裂隙和花瓣好漂亮～",
-          "點右上角可以開啓溫柔的 MC 風格環境鋼琴音樂～",
-          "在圖鑑搜尋武器或角色名稱，就可以找到相關資料！",
-          "雙擊我會有驚喜跳躍動作喔！"
-        ]
-      },
-      {
-        name: "薔薇寄生殭屍",
-        sprite: "assets/sprites/rose_zombie.png",
-        speed: 0.85,
-        lines: [
-          "胸口的薔薇…好香…但我還是想散步…",
-          "阿多尼斯的狂花和春至天象很有緣分喔！",
-          "花粉症發作中…哈啾！",
-          "抓我起來看看吧，我很溫馴的～"
-        ]
-      },
-      {
-        name: "捕蠅花蜘蛛",
-        sprite: "assets/sprites/flower_spider.png",
-        speed: 1.25,
-        lines: [
-          "咔嚓咔嚓…背上的捕蠅草在等小蟲子…",
-          "八隻腳在像素石磚上爬來爬去最舒服了！",
-          "聽說三屍斬仙刃裡也封著三隻蟲呢…",
-          "別害怕，我只吃過路的花粉粒子！"
-        ]
-      },
-      {
-        name: "枯竭骨鬼",
-        sprite: "assets/sprites/gif/husk_walk.gif",
-        idleSprite: "assets/sprites/gif/husk_idle.gif",
-        emoteSprite: "assets/sprites/gif/husk_emote.gif",
-        speed: 1.15,
-        lines: [
-          "餓鬼道・真刀五段連擊會召喚我出來幫忙喔！",
-          "好餓…有沒有多餘的靈魂？",
-          "太刀的新流派「骨」跟我們很搭對吧！"
-        ]
-      },
-      {
-        name: "殘宴影鬼",
-        sprite: "assets/sprites/gif/phantom_walk.gif",
-        idleSprite: "assets/sprites/gif/phantom_idle.gif",
-        emoteSprite: "assets/sprites/gif/phantom_emote.gif",
-        speed: 1.15,
-        lines: [
-          "從陰影裡偷偷觀察你的武器流派…",
-          "小心我從背後偷襲！HP 22 / ATK 7！",
-          "ComboSchool 會記住你每天的戰鬥習慣喔！"
-        ]
-      },
-      {
-        name: "針咽餓鬼",
-        sprite: "assets/sprites/gif/needle_walk.gif",
-        idleSprite: "assets/sprites/gif/needle_idle.gif",
-        emoteSprite: "assets/sprites/gif/needle_emote.gif",
-        speed: 1.0,
-        lines: [
-          "喉嚨細細的…只能吞下最精純的魂魄…",
-          "（默默在網頁底部散步）",
-          "拋鞘、延遲斬、解放一閃…太刀動作超帥的！"
-        ]
-      },
-      {
-        name: "焦口熾鬼",
-        sprite: "assets/sprites/gif/pyro_walk.gif",
-        idleSprite: "assets/sprites/gif/pyro_idle.gif",
-        emoteSprite: "assets/sprites/gif/pyro_emote.gif",
-        speed: 1.1,
-        lines: [
-          "我可是完全免疫火焰的！岩漿裡也能散步！",
-          "呼呼～覺得太熱的話把我拖到旁邊吧！",
-          "塔比提的爐心之皮跟我的體溫很像呢！"
-        ]
-      },
-      {
-        name: "貪食大魔",
-        sprite: "assets/sprites/gif/behemoth_walk.gif",
-        idleSprite: "assets/sprites/gif/behemoth_idle.gif",
-        emoteSprite: "assets/sprites/gif/behemoth_emote.gif",
-        speed: 0.8,
-        lines: [
-          "吼！！大口吞噬！！HP 80 的壓迫感！",
-          "把我抓起來我也不會生氣啦～",
-          "去看看「粒子序列圖鑑」，有兩百多組特效在動喔！"
-        ]
-      }
-    ];
-    const pets = (isMobile ? allPets.slice(0, 4) : allPets).map((p, i) => ({
-      ...p,
-      x: Math.max(16, (window.innerWidth / (isMobile ? 5 : 10)) * (i + 0.5)),
-      y: 12,
-      dir: i % 2 === 0 ? 1 : -1
-    }));
-
-    const petNodes = [];
-    let petsVisible = false;
-    try { petsVisible = localStorage.getItem("gms-wiki-pets") === "on"; } catch {}
-    const toggleBtn = document.getElementById("petToggleBtn");
-    if (toggleBtn) toggleBtn.textContent = petsVisible ? "🐾 桌寵：開" : "🐾 桌寵：關";
-    toggleBtn?.addEventListener("click", () => {
-      petsVisible = !petsVisible;
-      try { localStorage.setItem("gms-wiki-pets", petsVisible ? "on" : "off"); } catch {}
-      petNodes.forEach((n) => { n.style.display = petsVisible ? "flex" : "none"; });
-      toggleBtn.textContent = petsVisible ? "🐾 桌寵：開" : "🐾 桌寵：關";
-    });
-
-    pets.forEach((p, idx) => {
-      const el = document.createElement("div");
-      el.className = "pet-mascot walking";
-      el.style.display = petsVisible ? "flex" : "none";
-      el.style.left = `${p.x}px`;
-      el.style.bottom = `${p.y}px`;
-      el.innerHTML = `
-        <div class="pet-bubble"></div>
-        <img src="${esc(p.sprite)}" alt="${esc(p.name)}" class="pet-sprite" draggable="false" title="${esc(p.name)}（可拖曳／點擊互動）">
-      `;
-      document.body.appendChild(el);
-      petNodes.push(el);
-
-      const bubble = el.querySelector(".pet-bubble");
-      const img = el.querySelector(".pet-sprite");
-      let bubbleTimeout = null;
-      let paused = false;
-      let dragging = false;
-      let moved = false;
-      let startX = 0, startY = 0, origLeft = 0, origBottom = 0;
-
-      function say(text) {
-        if (!petsVisible) return;
-        bubble.textContent = text;
-        bubble.classList.add("visible");
-        clearTimeout(bubbleTimeout);
-        bubbleTimeout = setTimeout(() => bubble.classList.remove("visible"), 3600);
-      }
-
-      el.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        moved = false;
-        paused = true;
-        el.classList.remove("walking");
-        el.classList.add("dragging");
-        startX = e.clientX;
-        startY = e.clientY;
-        origLeft = p.x;
-        origBottom = p.y;
-        el.setPointerCapture?.(e.pointerId);
-      });
-
-      el.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        if (Math.hypot(dx, dy) > 5) moved = true;
-        p.x = Math.max(0, Math.min(window.innerWidth - 92, origLeft + dx));
-        p.y = Math.max(0, Math.min(window.innerHeight - 110, origBottom - dy));
-        el.style.left = `${Math.round(p.x)}px`;
-        el.style.bottom = `${Math.round(p.y)}px`;
-      });
-
-      function setPetAnim(mode) {
-        // 僅在點擊互動時切換，避免定時切換 src 造成額外網路請求
-        if (mode === "emote" && p.emoteSprite) img.src = p.emoteSprite;
-        else img.src = p.sprite;
-      }
-
-      function endDrag() {
-        if (!dragging) return;
-        dragging = false;
-        el.classList.remove("dragging");
-        if (!moved) {
-          setPetAnim("emote");
-          say(p.lines[Math.floor(Math.random() * p.lines.length)]);
-        } else {
-          setPetAnim("idle");
-          say(`${p.name}：哇～換位置囉！`);
-        }
-        setTimeout(() => { paused = false; el.classList.add("walking"); setPetAnim("walk"); }, 1800);
-      }
-
-      el.addEventListener("dblclick", () => {
-        el.classList.remove("happy");
-        void el.offsetWidth;
-        el.classList.add("happy");
-        setPetAnim("emote");
-        say(`${p.name}：跳躍慶祝！✨`);
-        setTimeout(() => el.classList.remove("happy"), 600);
-      });
-
-      el.addEventListener("pointerup", endDrag);
-      el.addEventListener("pointercancel", endDrag);
-
-      setTimeout(() => say(p.lines[0]), 800 + idx * 1100);
-      setInterval(() => {
-        if (!dragging && Math.random() < 0.45) say(p.lines[Math.floor(Math.random() * p.lines.length)]);
-      }, 8500 + idx * 1700);
-
-      setInterval(() => {
-        if (paused || dragging || !petsVisible) return;
-        if (Math.random() < 0.015) {
-          paused = true;
-          el.classList.remove("walking");
-          setTimeout(() => { if (!dragging) { paused = false; el.classList.add("walking"); } }, 1400);
-          return;
-        }
-        p.x += p.dir * p.speed;
-        const maxX = Math.max(100, window.innerWidth - 104);
-        if (p.x <= 8) { p.x = 8; p.dir = 1; }
-        if (p.x >= maxX) { p.x = maxX; p.dir = -1; }
-        el.style.left = `${Math.round(p.x)}px`;
-        img.style.transform = p.dir < 0 ? "scaleX(-1)" : "scaleX(1)";
-      }, 60);
     });
   }
 
@@ -1302,8 +975,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initAmbientParticles();
-    renderChrome();
+    window.GmsAtlas.mount();
     const page = document.body.dataset.page;
     if (page === "home") renderHome();
     if (page === "weapons" && !document.body.dataset.catalog) renderWeapons();
@@ -1312,6 +984,6 @@
     if (page === "vfx" && !document.body.dataset.catalog) renderVfxGallery();
     startAnimations();
     initAmbientAudio();
-    initMascotPets();
+    window.GmsPet.mount();
   });
 })();

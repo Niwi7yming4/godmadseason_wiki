@@ -26,11 +26,15 @@
   const $ = id => document.getElementById(id);
   const escape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const text = (tag,value,css) => {const el=document.createElement(tag);el.textContent=value ?? "";if(css)el.className=css;return el;};
-  const icon = (record) => record.icon ? '<img class="catalog-icon" src="'+escape(record.icon)+'" alt="" loading="lazy">' : '';
+  function icon(record){
+    const src=record.page==="world"&&window.GmsThreads?.scene("world/"+record.id)||record.icon;
+    return src ? '<img class="catalog-icon" src="'+escape(src)+'" alt="" loading="lazy">' : '';
+  }
+  const {pretty,when}=GmsMoves;
   const links = {executions:"雙人處決",scrolls:"神器古卷",weapons:"神兵與連段",equipment:"裝備與服飾",entities:"角色與生物",world:"世界探索",items:"道具與符生",symbionts:"符生宿主",recipes:"配方",advancements:"進度",vfx:"粒子圖鑑"};
   const controls={"L+R":"左右鍵同按","sprint+L":"疾跑左鍵","sneak+L":"蹲下左鍵","air+L":"空中左鍵","sneak+R":"蹲下右鍵","slide+L":"滑鏟左鍵","slide+R":"滑鏟右鍵","L":"左鍵","R":"右鍵","Lhold":"蓄左鍵","Rhold":"蓄右鍵","SL":"蹲下左鍵","SR":"蹲下右鍵","G":"神器鍵","C":"滑鏟"};
   const pathFor = (page,id) => page+".html#"+encodeURIComponent(id);
-  const searchValue = (record) => [record.id,record.name,record.actor,record.opponent,record.nickname,record.nature,printLines(record),printLines(record.en),record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).map(x=>x.name),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
+  const searchValue = (record) => [record.id,record.name,record.searchOriginal,GmsLang.tr(record.name),GmsLang.tr(record.category),record.actor,record.opponent,record.nickname,record.nature,printLines(record),printLines(record.en),record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).flatMap(x=>[x.name,pretty(x.name),...x.next.map(n=>when(n.condition))]),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
   const markup = (title,content) => content ? '<section class="detail-section"><h3>'+escape(title)+'</h3>'+content+'</section>' : "";
   const list = values => values?.length ? "<ul>"+values.map(v=>"<li>"+escape(v)+"</li>").join("")+"</ul>" : "";
   const info = (rows) => '<dl class="detail-facts">'+rows.filter(([k,v])=>v!==undefined&&v!==null&&v!=="").map(([k,v])=>"<div><dt>"+escape(k)+"</dt><dd>"+escape(v)+"</dd></div>").join("")+"</dl>";
@@ -39,6 +43,46 @@
     if(!rows?.length)return "";
     return '<div class="detail-table"><table><thead><tr>'+headers.map(x=>"<th>"+escape(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>"<td>"+escape(x)+"</td>").join("")+'</tr>').join("")+'</tbody></table></div>';
   }
+  // One composited diagram at a time. Keep the actual text in the DOM for lookup.
+  function bindPlate(panel,r){
+    const plate=window.GmsPlates?.[r.id];
+    if(!plate)return;
+    const leaf=panel.querySelector(".leaf"),rows=Array.from(leaf.querySelectorAll("ol > li"));
+    const figure=text("figure","","ink-figure"),caption=text("figcaption",""),frame=text("div","","ink-dial");
+    const next=text("button","›"),previous=text("button","‹"),motion=text("button","暫停");
+    previous.setAttribute("aria-label","上一式");next.setAttribute("aria-label","下一式");
+    let current=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,stamp=0;
+    const keys=rows.map((row,i)=>{
+      const choose=text("button",row.textContent);
+      choose.type="button";choose.onclick=()=>select(i);
+      row.replaceChildren(choose);return choose;
+    });
+    const legend=text("span","");legend.setAttribute("aria-live","polite");
+    caption.append(previous,legend,next);figure.append(frame,caption,motion);
+    leaf.classList.add("illustrated");leaf.prepend(figure);
+    function select(i){
+      current=(i+rows.length)%rows.length;
+      const [name,animated]=plate[current], token=++stamp;
+      keys.forEach((b,index)=>b.setAttribute("aria-pressed",String(current===index)));
+      previous.hidden=next.hidden=rows.length===1;
+      motion.hidden=!animated;
+      motion.textContent=playing?"暫停動作":"播放動作";
+      legend.textContent=(animated?"動作":"圖解")+" "+(current+1)+" / "+rows.length;
+      const im=new Image();im.alt=rows[current].textContent;im.decoding="async";
+      im.onload=()=>{
+        if(stamp!==token)return;
+        if(playing||!animated){frame.replaceChildren(im);return;}
+        const still=document.createElement("canvas");still.width=im.width;still.height=im.height;
+        still.setAttribute("role","img");still.setAttribute("aria-label",im.alt);
+        still.getContext("2d").drawImage(im,0,0);frame.replaceChildren(still);
+      };
+      im.onerror=()=>{if(stamp===token)frame.textContent="圖解未載入";};
+      im.src="assets/tales/0.1.2/scrolls/"+name+".gif";
+    }
+    next.onclick=()=>select(current+1);previous.onclick=()=>select(current-1);
+    motion.onclick=()=>{playing=!playing;select(current);};
+    select(0);
+  }
   function details(record,page){
     const out=[];
     if(record.desc&&page!=="scrolls"&&page!=="recipes")out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
@@ -46,8 +90,8 @@
     if(page==="scrolls"){
       const copy=(r)=>'<div class="leaf"><h3>'+escape(r.name)+'</h3><p>'+escape(r.desc)+'</p><blockquote>'+r.verse.map(escape).join("<br>")+'</blockquote>'+
         '<ol>'+r.lines.map(l=>'<li>'+escape(l.text)+'</li>').join("")+'</ol>'+list(r.margin)+(r.lost?'<p class="trace">'+escape(r.lost)+'</p>':'')+'</div>';
-      out.push('<p class="catalog-muted">'+(record.listed?'第 '+record.chapter+' 卷 · 卷內第 '+record.folio+' 篇':'舊物附錄 · 未收錄於遊戲卷目')+'</p>'+copy(record));
-      if(record.en)out.push('<details class="detail-section"><summary lang="en">English · '+escape(record.en.name)+'</summary><div lang="en">'+copy(record.en)+'</div></details>');
+      out.push('<p class="catalog-muted">'+(record.listed?'第 '+record.chapter+' 卷 · 卷內第 '+record.folio+' 篇':'舊物附錄 · 未收錄於遊戲卷目')+'</p>'+copy(GmsLang.en&&record.en||record));
+      if(record.en&&!GmsLang.en)out.push('<details class="detail-section"><summary lang="en">English · '+escape(record.en.name)+'</summary><div lang="en">'+copy(record.en)+'</div></details>');
       const peers=data.catalog.scrolls.filter(r=>r.listed===record.listed), n=peers.findIndex(r=>r.id===record.id);
       const go=(t,label)=>t?'<a class="mc-btn" href="'+pathFor("scrolls",t.id)+'">'+label+' '+escape(t.name)+'</a>':'';
       out.push('<nav class="guide-links">'+go(peers[n-1],'‹')+go(peers[n+1],'›')+'</nav>');
@@ -60,7 +104,7 @@
       const f="assets/curseforge/0.1.2/"+record.file;
       out.push('<div class="duel-lead"><span>持有者</span><span>處決鏡頭</span></div><figure class="duel-frame" data-clip="'+escape(f)+'" data-alt="'+escape(record.name+'，'+record.actor+'。'+record.opponent)+'"></figure>'+
         '<nav class="guide-links"><button type="button" class="mc-btn" data-toggle-clip>播放動圖</button><a href="'+escape(f)+'">放大看</a></nav>'+
-        '<p class="catalog-muted">留意持兵的手，也看看對手怎麼換腳。</p>');
+        '<p class="catalog-muted">左側為持有者的第一人稱視角，右側顯示雙方站位。</p>');
       out.push(info([["持有者",record.actor],["受招者",record.opponent],["接觸",record.hits+" 段"]]));
       out.push(markup("動作時間（秒）",table(["一般","強敵","頭目"],[record.seconds.map(n=>n.toFixed(2))])));
       out.push('<nav class="guide-links"><a class="mc-btn" href="'+pathFor("weapons",record.id)+'">查看武器連段</a><a href="versions.html#field">旁觀者視角</a></nav>');
@@ -83,9 +127,9 @@
     if(tips.length)out.push(markup("旅途提示",list(tips)));
     if(page==="weapons"){
       out.push(markup("武器手感",info([["基礎傷害",record.baseDamage],["攻速變化",record.attackSpeed],["可選招式",record.combo?.length||0]])));
-      if(record.normals?.length)out.push(markup("普攻順序",pills(record.normals)));
-      if(record.skills)out.push(markup("技法",info(Object.entries(record.skills).map(([k,v])=>[({light:"短按右鍵",hold:"蓄力右鍵",sneak:"潛行技能"}[k]||k),v]).concat([["終極技",record.ultimate]]))));
-      if(record.combo?.length)out.push('<details class="detail-section"><summary>翻閱招式表 · '+record.combo.length+' 招</summary><p class="catalog-muted">同一個按鍵，在命中與揮空時可能接出不同招式。</p>'+table(["目前招式","動作","下一步"],record.combo.map(r=>[r.name,r.design||"—",r.next.map(n=>(controls[n.input]||n.input)+(n.condition?"（"+n.condition+"）":"")+" → "+n.name).join("　")||"收勢"]))+'</details>');
+      if(record.normals?.length)out.push(markup("普攻順序",pills(record.normals.map(pretty))));
+      if(record.skills)out.push(markup("技法",info(Object.entries(record.skills).map(([k,v])=>[({light:"短按右鍵",hold:"蓄力右鍵",sneak:"潛行技能"}[k]||k),pretty(v)]).concat([["終極技",pretty(record.ultimate)]]))));
+      if(record.combo?.length)out.push('<details class="detail-section"><summary>翻閱招式表 · '+record.combo.length+' 招</summary><p class="catalog-muted">命中與揮空可能接出不同招式。英文招式或代號附上繁中導讀名，原名保留在括號內。</p>'+table(["目前招式","動作","下一步"],record.combo.map(r=>[pretty(r.name)===r.name?r.name:pretty(r.name)+"（"+r.name+"）",r.design||"—",r.next.map(n=>(controls[n.input]||n.input)+(n.condition?"（"+when(n.condition)+"）":"")+" → "+pretty(n.name)).join("　")||"收勢"]))+'</details>');
       if(record.id==="egui_true_blade")out.push(markup("取得方式",'<a class="mc-btn" href="recipes.html#egui_true_blade">查看真刀配方</a>'));
     }
     if(page==="equipment"){
@@ -102,14 +146,6 @@
     }
     if(page==="recipes"){
       out.push(info([["一次製作",record.qty+" 件"],["所需時間",record.time?record.time/20+" 秒":null]]));
-      if(record.pattern?.length){
-        const cells=[];
-        for(let y=0;y<3;y++)for(let x=0;x<3;x++){
-          const key=(record.pattern[y]||"")[x]||" ";
-          cells.push('<div class="recipe-cell '+(key===" "?"empty":"")+'">'+escape(record.key[key]||"")+'</div>');
-        }
-        out.push(markup("工作台排列",'<div class="recipe-grid">'+cells.join("")+'</div>'));
-      }
     }
     if(page==="advancements"){
       const parent=data.catalog.advancements.find(a=>("godsmadseason:"+a.id)===record.parent);
@@ -146,7 +182,21 @@
     const isGlobal=page==="search";
     const all=(isGlobal ? Object.entries(data.catalog).flatMap(([p,rows])=>rows.map(row=>({...row,folio:row.page,page:p,searchCategory:links[p]}))) : (data.catalog[page]||[]).map(row=>({...row,folio:row.page,page}))).map(row=>({...row,searchText:searchValue(row)}));
     const categoryOf = r => isGlobal ? r.searchCategory : r.category;
-    const size=page==="vfx"?12:page==="executions"?12:page==="scrolls"?10:24;
+    const size=page==="vfx"||page==="executions"?12:page==="scrolls"?10:24;
+    const split=grid.closest(".catalog-split"), narrow=matchMedia("(max-width: 740px)");
+    const first={entities:"aoandon_boss",world:"japan/flower_street",items:"kaidan_codex",weapons:"avici",executions:"avici",advancements:"japan/flower_street"}[page];
+    if(first){
+      const i=all.findIndex(r=>r.id===first);
+      if(i>0)all.unshift(...all.splice(i,1));
+    }
+    function reading(on){
+      split.classList.toggle("reading",on);
+      if(narrow.matches)requestAnimationFrame(()=>{
+        const row=grid.querySelector(".selected");
+        if(!on&&row&&row.offsetTop>innerHeight*.6)row.scrollIntoView({block:"center"});
+        else split.scrollIntoView({block:"start"});
+      });
+    }
     let active="",offset=0,filtered=[];
     const requested = new URLSearchParams(location.search).get("q");
     query.value=requested||"";
@@ -161,70 +211,92 @@
     const requestedCategory=new URLSearchParams(location.search).get("category")||legacyCategory;
     if(requestedCategory&&opts.includes(requestedCategory))selector.value=requestedCategory;
     if(page==="entities"&&requestedHash==="pollen")query.value="pollen_";
-    function setSearch(q){query.value=q;offset=0;refresh();}
     function stateKey(r){return r.page+"/"+r.id;}
-    function show(record,updateHash){
-      if(!record){panel.innerHTML='<div class="detail-empty">搜尋或選擇一項條目。</div>';return;}
+    function show(record,updateHash,explicit=updateHash){
+      if(!record){document.querySelector(".atlas-head .altar")?.remove();split.classList.remove("reading");panel.innerHTML='<div class="detail-empty">可以用武器名、地名，或古卷中的一句詩再找一次。</div>';return;}
       active=stateKey(record);
       panel.innerHTML='<div class="detail-heading">'+icon(record)+'<div><p class="catalog-muted">'+escape(categoryOf(record))+'</p><h2>'+escape(record.name)+'</h2></div></div>'+
         '<button type="button" class="mc-btn catalog-back" id="catalog-back">返回條目列表</button>'+
-        '<div class="detail-badges">'+(record.new?'<span class="tag tag-jade">本季初見</span>':record.status==="保留舊版相容"?'<span class="tag tag-gold">往日舊物</span>':'')+'</div>'+
+        '<div class="detail-badges">'+(record.new?'<span class="tag tag-jade">本季新增</span>':record.status==="保留舊版相容"?'<span class="tag tag-gold">舊版相容</span>':'')+'</div>'+
         (isGlobal?'<a class="mc-btn" href="'+pathFor(record.page,record.id)+'">前往 '+escape(links[record.page])+'</a>':'')+details(record,record.page);
       bindClip(panel);
+      if(record.page==="scrolls")bindPlate(panel,record);
       window.GmsJourney?.detail(panel,record,record.page,controls);
-      grid.querySelectorAll("[data-record]").forEach(btn=>btn.classList.toggle("selected",btn.dataset.record===active));
-      $('catalog-back').onclick=()=>grid.scrollIntoView({behavior:"smooth",block:"start"});
+      GmsAtlas.decorate(panel,record.page,record,explicit);
+      if(explicit){
+        reading(true);
+        const header=panel.querySelector(".detail-heading");
+        header.tabIndex=-1;
+        if(updateHash)header.focus({preventScroll:true});
+        if(!narrow.matches&&panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:"start"});
+      }
+      grid.querySelectorAll("[data-record]").forEach(btn=>{
+        const selected=btn.dataset.record===active;
+        btn.classList.toggle("selected",selected);btn.setAttribute("aria-pressed",String(selected));
+      });
+      $('catalog-back').onclick=()=>{
+        reading(false);grid.querySelector(".selected")?.focus({preventScroll:true});
+        if(!isGlobal)try{history.replaceState(null,"",location.pathname+location.search)}catch{}
+      };
       if(updateHash&&!isGlobal){try{history.replaceState(null,"","#"+encodeURIComponent(record.id));}catch{}}
     }
-    function render(){
+    function render(explicit=false){
       const pageCount=Math.max(1,Math.ceil(filtered.length/size));offset=Math.max(0,Math.min(offset,pageCount-1));
       const set=filtered.slice(offset*size,offset*size+size);
       grid.replaceChildren();
       for(const record of set){
         const button=text("button","","catalog-row mc-recess"+(active===stateKey(record)?" selected":""));
         button.type="button";button.dataset.record=stateKey(record);
-        button.innerHTML=(page==="vfx"?'<img class="vfx-preview" loading="lazy" src="'+escape(record.media)+'" alt="">':icon(record))+
+        const slip=record.page==="scrolls"
+          ? '<span aria-hidden="true" class="folio-seal">'+(record.listed?'卷'+('〇一二三四五六七八九'[record.chapter]||escape(record.chapter)):'附錄')+'</span>'
+          :icon(record);
+        button.innerHTML=(record.page==="vfx"?'<img class="vfx-preview" loading="lazy" src="'+escape(record.media)+'" alt="">':slip)+
           '<div class="catalog-row-copy"><strong>'+escape(record.name)+'</strong><span>'+escape(categoryOf(record))+'</span></div>'+(record.new?'<span class="catalog-new" aria-label="新條目">新</span>':'');
-        button.addEventListener("click",()=>{show(record,true);if(matchMedia("(max-width: 740px)").matches)panel.scrollIntoView({behavior:"smooth",block:"start"});});
+        button.addEventListener("click",()=>show(record,true));
         grid.append(button);
       }
-      if(!set.length)grid.append(text("p","沒有符合條件的條目。","detail-empty"));
+      if(!set.length)grid.append(text("p","沒找到這一筆。試試只留兩個字，或把分類換回「全部分類」。","detail-empty"));
       const count=filtered.length+" 項 · 第 "+(offset+1)+" / "+pageCount+" 頁";
       $("catalog-count").textContent=count;
       if($("catalog-count-bottom"))$("catalog-count-bottom").textContent=count;
       $("catalog-prev").disabled=offset===0;$("catalog-next").disabled=offset>=pageCount-1;
       if($("catalog-prev-bottom"))$("catalog-prev-bottom").disabled=offset===0;
       if($("catalog-next-bottom"))$("catalog-next-bottom").disabled=offset>=pageCount-1;
-      const selected=set.find(r=>stateKey(r)===active)||set[0];show(selected,false);
+      const selected=set.find(r=>stateKey(r)===active)||set[0];show(selected,false,explicit);
+      grid.scrollTop=0;
+      const current=grid.querySelector(".selected");
+      if(current&&grid.scrollHeight>grid.clientHeight)grid.scrollTop=Math.max(0,current.offsetTop-grid.offsetTop-50);
     }
     function refresh(){
-      const q=query.value.trim().toLowerCase(),group=selector.value;
-      filtered=all.filter(r=>(group==="all"||categoryOf(r)===group)&&(!q||r.searchText.includes(q)));
-      render();
+      split.classList.remove("reading");
+      const q=query.value.trim().toLowerCase(),group=selector.value,terms=q.split(/\s+/);
+      filtered=all.filter(r=>(group==="all"||categoryOf(r)===group)&&terms.every(term=>r.searchText.includes(term)));
+      if(q)filtered.sort((a,b)=>Number(!a.name.toLowerCase().includes(q))-Number(!b.name.toLowerCase().includes(q)));
+      active="";render();
     }
     $("catalog-prev").onclick=()=>{offset--;render();};
     $("catalog-next").onclick=()=>{offset++;render();};
     if($("catalog-prev-bottom"))$("catalog-prev-bottom").onclick=()=>{offset--;render();grid.scrollIntoView({behavior:"smooth",block:"start"});};
     if($("catalog-next-bottom"))$("catalog-next-bottom").onclick=()=>{offset++;render();grid.scrollIntoView({behavior:"smooth",block:"start"});};
-    query.oninput=()=>{const global=$('globalSearch');if(global)global.value=query.value;offset=0;refresh();};
-    selector.onchange=()=>{offset=0;refresh();};
-    const global=$("globalSearch");
-    if(global){
-      global.value=query.value;
-      global.addEventListener("input",()=>setSearch(global.value));
-      global.addEventListener("keydown",event=>{if(event.key==="Enter")location.href="search.html?q="+encodeURIComponent(global.value.trim());});
-    }
+    query.oninput=selector.onchange=()=>{
+      offset=0;refresh();
+      const url=new URL(location.href);url.hash="";
+      for(const [k,v] of [["q",query.value.trim()],["category",selector.value==="all"?"":selector.value]]){
+        if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
+      }
+      try{history.replaceState(null,"",url)}catch{}
+    };
     if(requestedHash){
       const match=all.find(r=>r.id===requestedHash);
       if(match){
-        query.value="";active=stateKey(match);filtered=all;offset=Math.floor(all.indexOf(match)/size);render();
-        if(matchMedia("(max-width:740px)").matches)requestAnimationFrame(()=>panel.scrollIntoView({block:"start"}));
+        query.value="";selector.value="all";active=stateKey(match);filtered=all;offset=Math.floor(all.indexOf(match)/size);render(true);
+
       }else refresh();
     } else refresh();
     window.addEventListener("hashchange",()=>{
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const match=all.find(r=>r.id===id);
-      if(match){query.value="";selector.value="all";filtered=all;active=stateKey(match);offset=Math.floor(all.indexOf(match)/size);render();}
+      if(match){query.value="";selector.value="all";filtered=all;active=stateKey(match);offset=Math.floor(all.indexOf(match)/size);render(true);}
     });
   }
   function versions(){
@@ -252,16 +324,13 @@
     const countLabel={executions:"雙人演武",scrolls:"古卷與附錄",weapons:"戰鬥流派",equipment:"服飾與裝備",entities:"神明與生靈",items:"物品與建材",symbionts:"符生",world:"地點與天象",recipes:"配方",advancements:"旅途進度",vfx:"招式光影"};
     for(const [page,rows]of Object.entries(data.catalog)){
       const a=text("a","","catalog-stat mc-panel");a.href=page+".html";
-      a.append(text("strong",rows.length),text("span",countLabel[page]||links[page]));
+      const image=new Image();image.alt="";image.src=GmsAtlas.sections[page][1];
+      a.append(image,text("span",countLabel[page]||links[page]),text("strong",String(rows.length)));
       list.append(a);
     }
-    const q=$("globalSearch");
-    if(q)q.addEventListener("keydown",e=>{if(e.key==="Enter")location.href="search.html?q="+encodeURIComponent(q.value);});
+    const all=text("a","","catalog-stat mc-panel");all.href="search.html";
+    const glass=new Image();glass.alt="";glass.src=GmsAtlas.sections.search[1];
+    all.append(glass,text("span","全站搜尋"),text("strong","›"));list.append(all);
   }
-  document.addEventListener("DOMContentLoaded",()=>{
-    catalog();versions();overview();
-    if(!$("catalog-list")&&!$("catalog-overview")){
-      const q=$("globalSearch");if(q)q.addEventListener("keydown",e=>{if(e.key==="Enter")location.href="search.html?q="+encodeURIComponent(q.value);});
-    }
-  });
+  document.addEventListener("DOMContentLoaded",()=>{catalog();versions();overview();});
 })();

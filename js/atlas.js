@@ -20,7 +20,7 @@
     ["探索",["entities","world","advancements","vfx"]],
     ["製作",["items","recipes","symbionts","search"]],
     ["版本與說明",[
-      ["行旅動畫導覽","guide.html"],["版本更新","versions.html"],["歷代典藏","archive.html"],["旅人須知","agents.html"],["0.1.0 回歸指南","versions-0.1.0-to-0.1.2.html"]
+      ["行旅動畫導覽","guide.html"],["版本更新","versions.html"],["歷代典藏","archive.html"],["旅人須知","agents.html"],["我是巨人我驕傲","i-am-giant-and-proud/index.html"],["0.1.0 回歸指南","versions-0.1.0-to-0.1.2.html"]
     ]]
   ];
   const el=(tag,cls="",text="")=>{
@@ -280,7 +280,7 @@
     document.body.append(dialog);dialog.firstChild.append($("sideTree"));
     $("draftStrip").hidden=true;
     renderMenu();menus();illustrate();
-    $("pageFooter").innerHTML='<span>神的瘋狂時節　·　Minecraft 1.20.1　/　Forge</span><nav><a href="agents.html">旅人須知</a><a href="versions.html">版本差異</a><a href="archive.html">歷代典藏</a><a href="UNIFONT-LICENSE.txt">像素字授權</a><a href="IANSUI-LICENSE.txt">芫荽授權</a></nav>';
+    $("pageFooter").innerHTML='<span>神的瘋狂時節　·　Minecraft 1.20.1　/　Forge</span><nav><a href="agents.html">旅人須知</a><a href="versions.html">版本差異</a><a href="archive.html">歷代典藏</a><a href="i-am-giant-and-proud/index.html">我是巨人我驕傲</a><a href="UNIFONT-LICENSE.txt">像素字授權</a><a href="IANSUI-LICENSE.txt">芫荽授權</a></nav>';
   }
   window.GmsAtlas={mount,decorate,sections};
 })();

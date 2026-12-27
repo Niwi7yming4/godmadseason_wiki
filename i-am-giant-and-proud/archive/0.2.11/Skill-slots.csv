@@ -1,0 +1,109 @@
+﻿機型,Frame,槽位,0.1.11.14 繁中,0.2.11 繁中,0.1.11.14 EN,0.2.11 EN,0.1.11.14 ID,0.2.11 ID,ID 是否變更
+蜂后浮巢,Queen Hive,1,蜂刺連擊,蜂蜜噴射,Sting Combo,Honey Spray,iamgiantandproud:sting_combo,iamgiantandproud:honey_spray,是
+蜂后浮巢,Queen Hive,2,蜂蜜噴射,蜂巢飛彈,Honey Spray,Hive Missiles,iamgiantandproud:honey_spray,iamgiantandproud:hive_missiles,是
+蜂后浮巢,Queen Hive,3,蜂巢飛彈,花粉煙霧,Hive Missiles,Pollen Smoke,iamgiantandproud:hive_missiles,iamgiantandproud:pollen_smoke,是
+蜂后浮巢,Queen Hive,4,花粉煙霧,蜂蠟屏障,Pollen Smoke,Wax Barrier,iamgiantandproud:pollen_smoke,iamgiantandproud:wax_barrier,是
+蜂后浮巢,Queen Hive,5,垂直俯衝,採蜜光束,Vertical Dive,Nectar Beam,iamgiantandproud:vertical_dive,iamgiantandproud:nectar_beam,是
+蜂后浮巢,Queen Hive,6,蜂蠟屏障,蜂群標記,Wax Barrier,Swarm Mark,iamgiantandproud:wax_barrier,iamgiantandproud:swarm_mark,是
+蜂后浮巢,Queen Hive,7,採蜜光束,振翅音障,Nectar Beam,Wingbeat Gale,iamgiantandproud:nectar_beam,iamgiantandproud:wingbeat_gale,是
+蜂后浮巢,Queen Hive,8,空中翻滾,捨身毒刺,Barrel Roll,Sacrificial Stinger,iamgiantandproud:barrel_roll,iamgiantandproud:sacrificial_stinger,是
+蜂后浮巢,Queen Hive,9,女皇之怒,女皇之怒,Queen Wrath,Queen Wrath,iamgiantandproud:queen_wrath,iamgiantandproud:queen_wrath,否
+炸雞勇士,Cluck Commando,1,蛋蛋速射,小雞自殺機,Egg Burst,Chick Bomber,iamgiantandproud:egg_burst,iamgiantandproud:chick_bomber,是
+炸雞勇士,Cluck Commando,2,蛋黃噴射,啄木鳥鑽頭,Yolk Spray,Beak Drill,iamgiantandproud:yolk_spray,iamgiantandproud:beak_drill,是
+炸雞勇士,Cluck Commando,3,小雞自殺機,蛋殼屏障,Chick Bomber,Shell Barrier,iamgiantandproud:chick_bomber,iamgiantandproud:shell_barrier,是
+炸雞勇士,Cluck Commando,4,啄木鳥鑽頭,羽毛風暴,Beak Drill,Feather Storm,iamgiantandproud:beak_drill,iamgiantandproud:feather_storm,是
+炸雞勇士,Cluck Commando,5,蛋殼屏障,低空轟炸,Shell Barrier,Low Altitude Bombing,iamgiantandproud:shell_barrier,iamgiantandproud:low_altitude_bombing,是
+炸雞勇士,Cluck Commando,6,羽毛風暴,母雞召喚,Feather Storm,Hen Swarm,iamgiantandproud:feather_storm,iamgiantandproud:hen_swarm,是
+炸雞勇士,Cluck Commando,7,低空轟炸,振翅滑翔,Low Altitude Bombing,Flap Glide,iamgiantandproud:low_altitude_bombing,iamgiantandproud:flap_glide,是
+炸雞勇士,Cluck Commando,8,母雞召喚,啄序集火,Hen Swarm,Pecking Order,iamgiantandproud:hen_swarm,iamgiantandproud:pecking_order,是
+炸雞勇士,Cluck Commando,9,全家桶審判,全家桶審判,Family Bucket Judgement,Family Bucket Judgement,iamgiantandproud:family_bucket_judgement,iamgiantandproud:family_bucket_judgement,否
+哞哞重戰車,Moo Juggernaut,1,牛奶高壓水刀,哞哞音爆,Milk Jet,Moo Sonic,iamgiantandproud:milk_jet,iamgiantandproud:moo_sonic,是
+哞哞重戰車,Moo Juggernaut,2,哞哞音爆,牛排重錘,Moo Sonic,Steak Hammer,iamgiantandproud:moo_sonic,iamgiantandproud:steak_hammer,是
+哞哞重戰車,Moo Juggernaut,3,牛排重錘,蘑菇孢子霧,Steak Hammer,Spore Fog,iamgiantandproud:steak_hammer,iamgiantandproud:spore_fog,是
+哞哞重戰車,Moo Juggernaut,4,蘑菇孢子霧,衝鋒陷陣,Spore Fog,Bull Rush,iamgiantandproud:spore_fog,iamgiantandproud:bull_rush,是
+哞哞重戰車,Moo Juggernaut,5,衝鋒陷陣,牛奶無人機,Bull Rush,Milk Drone,iamgiantandproud:bull_rush,iamgiantandproud:milk_drone,是
+哞哞重戰車,Moo Juggernaut,6,牛奶無人機,鈴鐺力場,Milk Drone,Bell Field,iamgiantandproud:milk_drone,iamgiantandproud:bell_field,是
+哞哞重戰車,Moo Juggernaut,7,反芻草彈,牽繩拉拽,Cud Blind,Lead Pull,iamgiantandproud:cud_blind,iamgiantandproud:lead_pull,是
+哞哞重戰車,Moo Juggernaut,8,鈴鐺力場,反芻回復,Bell Field,Ruminate Recover,iamgiantandproud:bell_field,iamgiantandproud:ruminate_recover,是
+哞哞重戰車,Moo Juggernaut,9,牛肉盛宴,牛肉盛宴,Beef Feast,Beef Feast,iamgiantandproud:beef_feast,iamgiantandproud:beef_feast,否
+深淵守望者,Abyss Watcher,1,高壓水刀,渦輪衝撞,Pressure Cutter,Turbine Ram,iamgiantandproud:pressure_cutter,iamgiantandproud:turbine_ram,是
+深淵守望者,Abyss Watcher,2,渦輪衝撞,雷射光束,Turbine Ram,Guardian Laser,iamgiantandproud:turbine_ram,iamgiantandproud:guardian_laser,是
+深淵守望者,Abyss Watcher,3,雷射光束,音波脈衝,Guardian Laser,Sonic Pulse,iamgiantandproud:guardian_laser,iamgiantandproud:sonic_pulse,是
+深淵守望者,Abyss Watcher,4,音波脈衝,棱晶護盾,Sonic Pulse,Prism Shield,iamgiantandproud:sonic_pulse,iamgiantandproud:prism_shield,是
+深淵守望者,Abyss Watcher,5,棱晶護盾,深淵炸彈,Prism Shield,Abyss Bomb Skill,iamgiantandproud:prism_shield,iamgiantandproud:abyss_bomb_skill,是
+深淵守望者,Abyss Watcher,6,深淵炸彈,魚雷連射,Abyss Bomb Skill,Torpedo Volley,iamgiantandproud:abyss_bomb_skill,iamgiantandproud:torpedo_volley,是
+深淵守望者,Abyss Watcher,7,魚雷連射,荊棘棘刺,Torpedo Volley,Thorn Spines,iamgiantandproud:torpedo_volley,iamgiantandproud:thorn_spines,是
+深淵守望者,Abyss Watcher,8,偽裝迷彩,疲勞詛咒,Aquatic Camouflage,Fatigue Curse,iamgiantandproud:aquatic_camouflage,iamgiantandproud:fatigue_curse,是
+深淵守望者,Abyss Watcher,9,深淵凝視,深淵凝視,Abyss Gaze,Abyss Gaze,iamgiantandproud:abyss_gaze,iamgiantandproud:abyss_gaze,否
+鐵巨人守衛機,Iron Guardian Mecha,1,鐵拳連打,鐵砧粉碎拳,Iron Fist Combo,Anvil Crusher,iamgiantandproud:iron_fist_combo,iamgiantandproud:anvil_smash,是
+鐵巨人守衛機,Iron Guardian Mecha,2,鐵砧粉碎拳,鋼鐵風暴,Anvil Crusher,Steel Storm,iamgiantandproud:anvil_smash,iamgiantandproud:steel_storm,是
+鐵巨人守衛機,Iron Guardian Mecha,3,鋼鐵風暴,花瓣浮游盾,Steel Storm,Petal Drone Shield,iamgiantandproud:steel_storm,iamgiantandproud:petal_shield,是
+鐵巨人守衛機,Iron Guardian Mecha,4,花瓣浮游盾,重力投擲,Petal Drone Shield,Gravity Throw,iamgiantandproud:petal_shield,iamgiantandproud:gravity_throw,是
+鐵巨人守衛機,Iron Guardian Mecha,5,重力投擲,熔爐核心過載,Gravity Throw,Furnace Core Overdrive,iamgiantandproud:gravity_throw,iamgiantandproud:furnace_overdrive,是
+鐵巨人守衛機,Iron Guardian Mecha,6,熔爐核心過載,玫瑰爐心脈衝,Furnace Core Overdrive,Rose Reactor Pulse,iamgiantandproud:furnace_overdrive,iamgiantandproud:rose_reactor_pulse,是
+鐵巨人守衛機,Iron Guardian Mecha,7,玫瑰爐心脈衝,守衛推進撞擊,Rose Reactor Pulse,Guardian Thruster Ram,iamgiantandproud:rose_reactor_pulse,iamgiantandproud:thruster_ram,是
+鐵巨人守衛機,Iron Guardian Mecha,8,守衛推進撞擊,鐵壁格擋,Guardian Thruster Ram,Iron Parry,iamgiantandproud:thruster_ram,iamgiantandproud:iron_parry,是
+鐵巨人守衛機,Iron Guardian Mecha,9,鋼鐵審判,鋼鐵審判,Steel Judgement,Steel Judgement,iamgiantandproud:steel_judgement,iamgiantandproud:steel_judgement,否
+羊毛坦克,Wooly Panzer,1,羊毛散射,高壓液態羊毛,Wool Scatter,Liquid Wool Jet,iamgiantandproud:wool_scatter,iamgiantandproud:liquid_wool_jet,是
+羊毛坦克,Wooly Panzer,2,高壓液態羊毛,羊角衝鋒,Liquid Wool Jet,Horn Charge,iamgiantandproud:liquid_wool_jet,iamgiantandproud:horn_charge,是
+羊毛坦克,Wooly Panzer,3,羊角衝鋒,紡織飛彈,Horn Charge,Yarn Missile,iamgiantandproud:horn_charge,iamgiantandproud:yarn_missile,是
+羊毛坦克,Wooly Panzer,4,紡織飛彈,羊毛壁壘,Yarn Missile,Wool Bastion,iamgiantandproud:yarn_missile,iamgiantandproud:wool_bastion,是
+羊毛坦克,Wooly Panzer,5,羊毛壁壘,羊群圍毆,Wool Bastion,Sheep Swarm,iamgiantandproud:wool_bastion,iamgiantandproud:sheep_swarm,是
+羊毛坦克,Wooly Panzer,6,反芻砲,咩咩超音波,Cud Cannon,Bleat Sonic,iamgiantandproud:cud_cannon,iamgiantandproud:bleat_sonic,是
+羊毛坦克,Wooly Panzer,7,羊群圍毆,剪切爆衝,Sheep Swarm,Shear Burst,iamgiantandproud:sheep_swarm,iamgiantandproud:shear_burst,是
+羊毛坦克,Wooly Panzer,8,咩咩超音波,染色領域,Bleat Sonic,Dyed Effect Field,iamgiantandproud:bleat_sonic,iamgiantandproud:dyed_field,是
+羊毛坦克,Wooly Panzer,9,羊毛颶風,羊毛颶風,Wool Tornado,Wool Tornado,iamgiantandproud:wool_tornado,iamgiantandproud:wool_tornado,否
+骸骨射手,Bone Sharpshooter,1,骨刀二連,穿透狙擊,Bone Blade Combo,Piercing Snipe,iamgiantandproud:bone_blade_combo,iamgiantandproud:piercing_snipe,是
+骸骨射手,Bone Sharpshooter,2,靈魂速射,爆炸骨箭,Soul Rapid Fire,Explosive Bone Arrow,iamgiantandproud:soul_rapid_fire,iamgiantandproud:explosive_bone_arrow,是
+骸骨射手,Bone Sharpshooter,3,穿透狙擊,箭雨召喚,Piercing Snipe,Bone Arrow Rain,iamgiantandproud:piercing_snipe,iamgiantandproud:bone_arrow_rain,是
+骸骨射手,Bone Sharpshooter,4,爆炸骨箭,骨牆屏障,Explosive Bone Arrow,Bone Wall,iamgiantandproud:explosive_bone_arrow,iamgiantandproud:bone_wall,是
+骸骨射手,Bone Sharpshooter,5,箭雨召喚,骷髏馬召喚,Bone Arrow Rain,Skeleton Horse Call,iamgiantandproud:bone_arrow_rain,iamgiantandproud:skeleton_horse_call,是
+骸骨射手,Bone Sharpshooter,6,骨牆屏障,碎骨散射,Bone Wall,Bone Shrapnel,iamgiantandproud:bone_wall,iamgiantandproud:bone_shrapnel,是
+骸骨射手,Bone Sharpshooter,7,骷髏馬召喚,散骨重組,Skeleton Horse Call,Bone Reassemble,iamgiantandproud:skeleton_horse_call,iamgiantandproud:bone_reassemble,是
+骸骨射手,Bone Sharpshooter,8,碎骨散射,凋零箭矢,Bone Shrapnel,Wither Arrow,iamgiantandproud:bone_shrapnel,iamgiantandproud:wither_arrow,是
+骸骨射手,Bone Sharpshooter,9,亡靈安魂曲,亡靈安魂曲,Undead Requiem,Undead Requiem,iamgiantandproud:undead_requiem,iamgiantandproud:undead_requiem,否
+彈力巨神,Elastic Colossus,1,黏液重拳,彈跳壓頂,Slime Heavy Punch,Bounce Crush,iamgiantandproud:slime_heavy_punch,iamgiantandproud:bounce_crush,是
+彈力巨神,Elastic Colossus,2,黏膠噴球,分裂小隊,Adhesive Glob,Slime Split Squad,iamgiantandproud:adhesive_glob,iamgiantandproud:slime_split_squad,是
+彈力巨神,Elastic Colossus,3,彈跳壓頂,黏液陷阱,Bounce Crush,Slime Trap Skill,iamgiantandproud:bounce_crush,iamgiantandproud:slime_trap_skill,是
+彈力巨神,Elastic Colossus,4,分裂小隊,吞噬消化,Slime Split Squad,Engulf Digest,iamgiantandproud:slime_split_squad,iamgiantandproud:engulf_digest,是
+彈力巨神,Elastic Colossus,5,黏液陷阱,彈力護罩,Slime Trap Skill,Elastic Shield,iamgiantandproud:slime_trap_skill,iamgiantandproud:elastic_shield,是
+彈力巨神,Elastic Colossus,6,吞噬消化,變形突襲,Engulf Digest,Morph Grapple,iamgiantandproud:engulf_digest,iamgiantandproud:morph_grapple,是
+彈力巨神,Elastic Colossus,7,彈力護罩,體型切換,Elastic Shield,Size Shift,iamgiantandproud:elastic_shield,iamgiantandproud:size_shift,是
+彈力巨神,Elastic Colossus,8,變形突襲,吸收反彈,Morph Grapple,Absorb Rebound,iamgiantandproud:morph_grapple,iamgiantandproud:absorb_rebound,是
+彈力巨神,Elastic Colossus,9,史萊姆海嘯,史萊姆海嘯,Slime Tsunami,Slime Tsunami,iamgiantandproud:slime_tsunami,iamgiantandproud:slime_tsunami,否
+雪人巨神,Snow Colossus,1,凝雪光束軍刀,雪之濃縮彈,Condensed Snow Saber,Concentrated Snow Bomb,iamgiantandproud:snow_beam_saber,iamgiantandproud:concentrated_snow_bomb,是
+雪人巨神,Snow Colossus,2,南瓜加農砲,雪神的咆哮,Pumpkin Cannon,Roar of the Snow God,iamgiantandproud:pumpkin_cannon,iamgiantandproud:snow_gods_roar,是
+雪人巨神,Snow Colossus,3,雪之濃縮彈,肩部雪崩飛彈,Concentrated Snow Bomb,Avalanche Missile Pods,iamgiantandproud:concentrated_snow_bomb,iamgiantandproud:pauldron_missiles,是
+雪人巨神,Snow Colossus,4,雪神的咆哮,冰霜壁壘,Roar of the Snow God,Frost Barrier,iamgiantandproud:snow_gods_roar,iamgiantandproud:frost_barrier,是
+雪人巨神,Snow Colossus,5,肩部雪崩飛彈,暴雪衝鋒,Avalanche Missile Pods,Blizzard Charge,iamgiantandproud:pauldron_missiles,iamgiantandproud:blizzard_charge,是
+雪人巨神,Snow Colossus,6,冷卻霧氣噴射,冰道滑行,Emergency Cooling Mist,Glacial Glide,iamgiantandproud:cooling_mist,iamgiantandproud:snow_trail_glide,是
+雪人巨神,Snow Colossus,7,冰霜壁壘,冰柱突刺,Frost Barrier,Icicle Thrust,iamgiantandproud:frost_barrier,iamgiantandproud:icicle_thrust,是
+雪人巨神,Snow Colossus,8,暴雪衝鋒,南瓜誘餌,Blizzard Charge,Pumpkin Decoy,iamgiantandproud:blizzard_charge,iamgiantandproud:pumpkin_decoy,是
+雪人巨神,Snow Colossus,9,永恆雪境,永恆雪境,Eternal Snowfield,Eternal Snowfield,iamgiantandproud:eternal_snowfield,iamgiantandproud:eternal_snowfield,否
+織網行者,Web Walker,1,節肢穿刺,蛛網噴射,Arthropod Pierce,Web Spray,iamgiantandproud:arthropod_pierce,iamgiantandproud:web_spray,是
+織網行者,Web Walker,2,蛛網噴射,鉤鎖擺盪,Web Spray,Web Grapple,iamgiantandproud:web_spray,iamgiantandproud:web_grapple,是
+織網行者,Web Walker,3,鉤鎖擺盪,蛛網陷阱,Web Grapple,Web Trap Skill,iamgiantandproud:web_grapple,iamgiantandproud:web_trap_skill,是
+織網行者,Web Walker,4,毒液注入,蜘蛛地雷,Venom Injection,Spider Mine Skill,iamgiantandproud:venom_injection,iamgiantandproud:spider_mine_skill,是
+織網行者,Web Walker,5,蛛網陷阱,八足旋風,Web Trap Skill,Eight Leg Whirlwind,iamgiantandproud:web_trap_skill,iamgiantandproud:eight_leg_whirlwind,是
+織網行者,Web Walker,6,蜘蛛地雷,絲綢裝甲,Spider Mine Skill,Silk Armor,iamgiantandproud:spider_mine_skill,iamgiantandproud:silk_armor,是
+織網行者,Web Walker,7,八足旋風,八眼鎖定,Eight Leg Whirlwind,Eight-Eye Lock,iamgiantandproud:eight_leg_whirlwind,iamgiantandproud:eight_eye_lock,是
+織網行者,Web Walker,8,絲綢護甲,絲線墜擊,Silk Armor,Silk Drop,iamgiantandproud:silk_armor,iamgiantandproud:silk_drop,是
+織網行者,Web Walker,9,萬蛛之母,萬蛛之母,Mother Of Spiders,Mother Of Spiders,iamgiantandproud:mother_of_spiders,iamgiantandproud:mother_of_spiders,否
+奸商霸主,Villager Dominator,1,綠寶石點射,黑心特賣,Emerald Burst,Black Market Sale,iamgiantandproud:emerald_burst,iamgiantandproud:black_market_sale,是
+奸商霸主,Villager Dominator,2,抬價重拳,鐵巨人叫賣,Price Hike Punch,Mini Golem Rush,iamgiantandproud:price_hike_punch,iamgiantandproud:mini_golem_rush,是
+奸商霸主,Villager Dominator,3,黑心特賣,漲價力場,Black Market Sale,Inflation Field,iamgiantandproud:black_market_sale,iamgiantandproud:inflation_field,是
+奸商霸主,Villager Dominator,4,鐵巨人叫賣,逃稅噴射,Mini Golem Rush,Tax Evasion Boost,iamgiantandproud:mini_golem_rush,iamgiantandproud:tax_evasion_boost,是
+奸商霸主,Villager Dominator,5,漲價力場,分期付款飛彈,Inflation Field,Installment Missile,iamgiantandproud:inflation_field,iamgiantandproud:installment_missile,是
+奸商霸主,Villager Dominator,6,逃稅噴射,壟斷護盾,Tax Evasion Boost,Monopoly Shield,iamgiantandproud:tax_evasion_boost,iamgiantandproud:monopoly_shield,是
+奸商霸主,Villager Dominator,7,分期付款飛彈,強買強賣,Installment Missile,Hard Bargain,iamgiantandproud:installment_missile,iamgiantandproud:hard_bargain,是
+奸商霸主,Villager Dominator,8,壟斷護盾,職業切換,Monopoly Shield,Profession Shift,iamgiantandproud:monopoly_shield,iamgiantandproud:profession_shift,是
+奸商霸主,Villager Dominator,9,經濟泡沫,經濟泡沫,Economic Bubble,Economic Bubble,iamgiantandproud:economic_bubble,iamgiantandproud:economic_bubble,否
+腐爛巨人,Rotten Colossus,1,腐肉投擲,臭氣噴吐,Rotten Throw,Stench Breath,iamgiantandproud:rotten_throw,iamgiantandproud:stench_breath,是
+腐爛巨人,Rotten Colossus,2,臭氣噴吐,鐵鏟震地,Stench Breath,Shovel Quake,iamgiantandproud:stench_breath,iamgiantandproud:shovel_quake,是
+腐爛巨人,Rotten Colossus,3,鐵鏟震地,屍潮呼叫,Shovel Quake,Zombie Swarm,iamgiantandproud:shovel_quake,iamgiantandproud:zombie_swarm,是
+腐爛巨人,Rotten Colossus,4,屍潮呼叫,鑽地襲擊,Zombie Swarm,Burrow Ambush,iamgiantandproud:zombie_swarm,iamgiantandproud:burrow_ambush,是
+腐爛巨人,Rotten Colossus,5,鑽地襲擊,亡靈狂怒,Burrow Ambush,Undead Frenzy,iamgiantandproud:burrow_ambush,iamgiantandproud:undead_frenzy,是
+腐爛巨人,Rotten Colossus,6,亡靈狂怒,斷臂飛拳,Undead Frenzy,Detached Fist,iamgiantandproud:undead_frenzy,iamgiantandproud:detached_fist,是
+腐爛巨人,Rotten Colossus,7,腐朽光環,感染,Decay Aura,Infect,iamgiantandproud:decay_aura,iamgiantandproud:infect,是
+腐爛巨人,Rotten Colossus,8,斷臂飛拳,破門衝撞,Detached Fist,Door-Breaker Ram,iamgiantandproud:detached_fist,iamgiantandproud:door_breaker_ram,是
+腐爛巨人,Rotten Colossus,9,殭屍啟示錄,殭屍啟示錄,Zombie Apocalypse,Zombie Apocalypse,iamgiantandproud:zombie_apocalypse,iamgiantandproud:zombie_apocalypse,否

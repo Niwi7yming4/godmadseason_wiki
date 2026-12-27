@@ -1,0 +1,89 @@
+All Rights Reserved (Mecha Assets & Original Mod Work)
+Copyright (c) 2026 小雪花 (Niwi7yming4)
+
+"我是巨人我驕傲" / I Am Giant and Proud (mod id: iamgiantandproud)
+
+1. Scope of Reserved Rights
+ALL RIGHTS RESERVED by the authors (小雪花 (Niwi7yming4)) for all original
+mecha-related works and mod content, including:
+- All original mecha model geometry, rigs/skeletons, part states, and animations
+- All mecha modules, weapons, cockpit/cabin assets, custom mecha/module/UI/HUD
+  textures, skill icons, and custom particle flipbooks
+- All original source code (including mecha combat, physics, rendering, network
+  sync, and CoreMod scripts), data-driven mecha/skill/module/projectile
+  definitions, and localization files
+
+Unless explicitly permitted below or by prior written permission from the
+authors, you may not extract, modify, repackage, claim authorship of, or reuse
+the reserved mecha assets or original source code in other mods or projects.
+
+2. Third-Party Downloads & Disclaimer
+Downloading this mod from third-party websites, mirrors, launchers, or modpacks
+is permitted (including third-party re-hosting of the unmodified JAR).
+
+However, third-party download hosting and distribution are NOT operated,
+managed, verified, or endorsed by the authors. Any hosting issues, broken or
+outdated files, tampering, malware, or damages arising from third-party
+download sources are solely at the downloader's and host's own risk and are
+NOT the responsibility of the authors.
+
+3. Third-Party / Minecraft Vanilla Assets Disclaimer
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+OR MICROSOFT.
+
+This mod dynamically references vanilla Minecraft resources (such as
+minecraft:block/*, minecraft:item/*, and minecraft:entity/* textures and
+sounds) directly from the user's installed Minecraft client/server at runtime,
+and certain mecha atlas textures incorporate visual elements derived from or
+reassembled in Minecraft's vanilla aesthetic. All vanilla Minecraft names,
+textures, sounds, and intellectual property remain the sole property of Mojang
+Studios / Microsoft and are NOT claimed under this license.
+
+4. No Warranty
+This software is provided "AS IS", without warranty of any kind, express or
+implied. In no event shall the authors be liable for any claim, damages, or
+world-save issues arising from the use of this mod.
+
+---
+
+保留一切權利（All Rights Reserved — 機甲相關原創內容）
+Copyright (c) 2026 小雪花 (Niwi7yming4)
+
+1. 權利保留範圍
+本模組《我是巨人我驕傲》（iamgiantandproud）中，所有機甲相關原創內容均由作者
+（小雪花 (Niwi7yming4)）保留一切權利，涵蓋但不限於：
+- 原創機甲幾何模型、骨架／綁定結構、部位狀態與全部動作動畫
+- 機甲模組與武裝、座艙／艙內資產、自訂機甲／模組／HUD 介面貼圖、技能圖示
+  與自訂粒子序列貼圖
+- 原創程式碼（含機甲戰鬥、物理、渲染、網路同步與 CoreMod 腳本）、資料驅動之
+  機甲／技能／模組／彈體定義檔與四語系文本
+
+除下方明確允許之範圍外，未經作者事前書面授權，禁止擷取、修改、重製、冒稱著作
+權或將上述機甲相關素材與程式碼挪用於其他模組或專案。
+
+2. 第三方下載與免責聲明
+允許玩家透過第三方網站、鏡像站、啟動器或整合包下載與取得本模組（含未經修改之
+原始 JAR 檔案託管）。
+
+惟所有第三方下載與託管服務均非作者營運、管理或背書；因第三方下載站／託管平台
+所產生之任何問題（包括但不限於失效連結、舊版檔案、遭到竄改、惡意程式或其他
+託管風險），概不歸作者負責，亦不由作者提供支援，使用者須自行承擔風險。
+
+3. Minecraft 原版素材聲明
+本模組非 Minecraft 官方產品，亦未獲 Mojang Studios 或 Microsoft 核准或與其關聯。
+遊戲執行期間動態引用之原版材質／音效（如 minecraft:block/*、item/*、entity/*），
+以及部分結合原版視覺元素衍生重組之機甲圖集，其智慧財產權均歸屬 Mojang Studios /
+Microsoft 所有，不包含於本模組之著作權主張內。
+
+4. 無擔保條款
+本軟體係依「現狀」提供，不附帶任何明示或默示擔保；因使用本模組所生之任何損害、
+相容性問題或存檔異常，作者不承擔賠償責任。
+
+AI 輔助開發聲明 / AI-Assisted Development
+
+本模組在開發過程中使用了 AI 工具，協助撰寫程式、設計模型與特效，以及進行測試與除錯。
+如果你不喜歡使用 AI 輔助開發的作品，請自行斟酌，略過本模組即可。謝謝理解。
+
+AI tools assisted with programming, model and visual effects design, testing,
+and debugging. If you prefer to avoid AI-assisted projects, feel free to skip
+this mod. Thank you for understanding.

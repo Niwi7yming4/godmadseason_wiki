@@ -1,0 +1,103 @@
+![I Am Giant and Proud — chicken squadron, iron charge, snow missiles and Cthulhu in game](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/00-giant.gif)
+
+**Minecraft Java 1.20.1 · Forge 47.4.10+ · Java 17 · 0.2.11**
+
+# I Am Giant and Proud
+
+**Yes, the chicken fires smaller chickens.**
+
+A winged giant looms over the plains. Its eyes light up. You could dodge the beam, fire both shoulder pods, or send in a flock of tiny yellow chicks.
+
+**《我是巨人我驕傲》**　克蘇魯半身埋在土裡，眼睛開始發亮。你可以開著鐵巨人衝上去揍牠，也可以坐進一隻大雞，把一整隊小雞發射出去。
+
+![A close tracking shot of the flying chicks leaving their carrier](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/05-chicks.gif)
+
+## 01 / Pick your ride　挑一台上路
+
+**12 pilotable mechs.** Try the same stretch of ground in a charging Cow and a flying Bee. Then take the Spider up a wall or dive with the Guardian.
+
+![A Bee mech takes off, followed by a Cow charging into the giant](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/02-movement.gif)
+
+| Pick a frame | What to try first |
+| --- | --- |
+| Iron Golem · Snow Golem · Skeleton | Close the gap with a punch, fire a shoulder salvo or line up a piercing arrow. |
+| Chicken · Bee · Spider | Launch a flock, bank in midair or take the fight up a wall. |
+| Cow · Sheep · Slime | Ram, charge with your horns or bounce back into the fray. |
+| Guardian · Zombie · Villager | Fire a beam, breathe toxic mist or shower the battlefield with emeralds. |
+
+想試重量感就開牛甲衝鋒。想換個角度打，蜜蜂能飛、蜘蛛能爬牆，深淵守望者能下水。偏愛遠攻的話，試試骸骨射手的穿透狙擊。
+
+## 02 / Eyes on target　鎖定，繼續開火
+
+Click the middle mouse button to scan a creature. You can still move and shoot while the scan fills in. When a shot gets through, look down at the pilot’s reaction in the bottom-right corner.
+
+![Cockpit view of a chicken salvo and a Guardian exchanging beams with Cthulhu](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/01-cockpit.gif)
+
+滑鼠中鍵鎖定生物，掃描時照樣能移動、開火。切到第一人稱看看機械手臂的出招，再注意右下角駕駛員受擊時的反應。按 **V** 可以切換招式說明的詳細程度。
+
+## 03 / Six missiles or ten?　雙肩齊射
+
+The Snow Golem fires six missiles from alternating shoulders. Install the **Avalanche Pod Rack** and both shoulders fire together for the first four volleys. Two single shots finish the sequence.
+
+![Two separate in-game runs side by side, stock six on the left and pod rack ten on the right](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/03-rack.gif)
+
+左邊是原裝，左右肩交替打出六枚。右邊裝了 **雪崩追加莢艙**，前四輪雙肩一起射，最後兩枚交替補上，合計十枚。
+
+Choose from **48 frame-specific modules and 6 universal modules**. Dismount, approach your unoccupied mech and use shears on it to open the refit panel. Check the slot and weight before fitting a part.
+
+共有 **48 件專屬部件、6 件通用部件**。停穩下機後，拿剪刀右鍵點自己的空機甲開啟裝載台。注意槽位和載重，雪人的莢艙還能搭配冰河雙光劍與火控感測陣列。
+
+## 04 / Build the support you want　不蓋基地也能出擊
+
+A spare part can stay at home and defend it. Choose from **8 stationary or mobile platforms** with **13 named module combinations**. Try these three on a Service Facility Base. The Web Turret draws 66 W. The base supplies 55 W, so add a Capacitor Bank for full power.
+
+| Facility | Fit these modules |
+| --- | --- |
+| Web Turret · 蛛網砲塔 | Spinneret Turret + Targeting Array |
+| Shield Tower · 護盾塔 | Capacitor Bank + Radiator Fins |
+| Tidal Charging Pile · 潮湧充能樁 | Conduit Core + Radiator Fins |
+
+想在家門口留個照應，把紡器砲塔和火控感測陣列裝上工程設施基座。這組需要 66 W，基座供應 55 W，補上電容組就能滿功率運轉。要做護盾塔就搭配電容組與散熱鰭片，把電容組換成潮湧核心則能組成充能樁。想帶著走，還有四足步行砲架和軌道車架可選。
+
+## 05 / When the eyes light up　巨獸現身
+
+Cthulhu can spawn naturally at exposed, dry spots in plains, beaches, stony shores, swamps and river biomes when hostile spawning conditions are met. Look for the teal or red eyes. The giant hunts piloted mechs and can retaliate if provoked on foot.
+
+![A turn around the teal giant, a close toxic attack and a red-eyed counterattack at dusk](https://raw.githubusercontent.com/Niwi7yming4/godmadseason_wiki/6df64d96c84492d1c17c075858dd7475f375d4d9/assets/curseforge/i-am-giant-and-proud/0.2.11/04-abyss.gif)
+
+巨獸會在平原、沙灘、石岸、沼澤和河流生態域的露天地面稀有生成。留意觸腕橫掃、眼部射線和重砸。生命降到 **42%** 以下時，牠出手之間留給你的空檔會更短。
+
+## 06 / Your first sortie　第一次出擊
+
+Craft a **Cluck Commando Core** in a 3 × 3 crafting table. Use it on open ground, then right-click the empty mech with an empty hand. Select **1** and right-click to launch the chicks.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| Feather | Egg | Feather |
+| Hay Bale | Compass | Hay Bale |
+| Gold Ingot | Egg | Gold Ingot |
+
+炸雞勇士核心的配方從上到下依序是「羽毛、雞蛋、羽毛」「乾草捆、指南針、乾草捆」「金錠、雞蛋、金錠」。在空地用核心部署，空手右鍵登機，選第 **1** 格再按右鍵就能施放「小雞自殺機」。
+
+| Default controls | Action · 操作 |
+| --- | --- |
+| Left click | Basic attack. Hold and release on supported frames · 普攻，部分機型可蓄力 |
+| 1–9 / wheel → Right click | Select and use a skill · 選擇並施放招式 |
+| Middle click | Lock and scan, or release the lock · 鎖定分析或解除 |
+| Space / Left Ctrl | Jump or use frame movement / boost · 跳躍或機型移動／衝刺 |
+| R / Shift | Walk inside or return to the seat when stopped / dismount · 停穩後進艙或回座／下機 |
+| K / V | Status terminal / skill details · 狀態終端／切換招式說明 |
+
+## 07 / Before you launch　安裝與升級
+
+- **Minecraft Java 1.20.1** with **Forge 47.4.10+** and **Java 17**. Install the same JAR on the server and every client.
+- Back up your world, replace the older JAR in `mods` and check your keybinds. Terrain damage defaults to off on fresh configurations. Check `allowTerrainDamage` before testing near a build.
+- **Languages** · English / 繁體中文 / 简体中文 / 日本語
+
+升級前先備份世界，請移除舊版 JAR，避免同時載入兩版。多人遊戲請讓伺服器和所有玩家使用相同版本。新設定預設關閉地形破壞，舊世界請先確認伺服器設定。
+
+**Created by 小雪花 / Niwi7yming4** · All Rights Reserved. See the included LICENSE for permissions.
+
+AI tools assisted with programming, model and effects design, testing and debugging. The GIFs use game captures from development builds, edited for length, framing and playback speed. The flying chicks and giant close-ups use a test camera.
+
+本作開發有使用 AI 輔助，介意者請自行斟酌。動圖來自開發版本實機錄影，經剪輯、裁切與調速，小雞跟拍及巨獸環繞使用測試鏡頭。

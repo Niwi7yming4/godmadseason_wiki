@@ -1,0 +1,32 @@
+/* The cover shelf: one lit frame, and the season scroll it was taken from. */
+.cv-frame{margin:0 0 18px;position:relative;background:#070a18;border:1px solid var(--copper);box-shadow:0 0 0 4px #17121b,0 0 0 5px #836145}
+.cv-frame img,.cv-frame canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.cv-frame figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end;padding:18px clamp(16px,2.6vw,30px) 20px;border-top:1px solid var(--copper);background:#101629;color:#eee7d8}
+.cv-frame h2{font:600 clamp(23px,3vw,34px)/1.25 var(--song);color:#ffe0a8;margin:0;padding:0;border:0}
+.cv-frame figcaption p{margin:0;grid-column:1;line-height:1.75;max-width:62em;width:auto}
+.cv-frame .cv-acts{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.cv-scroll{list-style:none;margin:0;padding:0;border-left:1px solid var(--copper)}
+.cv-scroll li{margin:0}
+.cv-scroll button{display:grid;grid-template-columns:92px 190px minmax(0,1fr);gap:20px;align-items:center;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative}
+.cv-scroll button:before{content:"";position:absolute;left:-6px;top:50%;width:11px;height:11px;margin-top:-6px;background:#17121b;border:1px solid var(--copper);transform:rotate(45deg)}
+.cv-scroll button[aria-pressed=true]:before{background:#e6a65c}
+.cv-scroll button[aria-pressed=true]{background:#c3935e1f}
+.cv-scroll button:hover strong{color:var(--gold-bright)}
+.cv-scroll button:focus-visible{outline:2px solid var(--jade);outline-offset:-2px}
+.cv-scroll b{font:600 27px Georgia,serif;color:var(--gold);padding-left:10px}
+.cv-scroll canvas{width:190px;height:86px;object-fit:cover;image-rendering:pixelated;background:#070a18}
+.cv-scroll strong{display:block;font:600 19px/1.4 var(--song)}
+.cv-scroll span{color:var(--text-muted);line-height:1.6}
+@media(max-width:700px){.cv-frame figcaption{display:block}.cv-frame .cv-acts{flex-direction:row;flex-wrap:wrap;margin-top:14px}.cv-frame p{margin-top:8px}.cv-scroll button{grid-template-columns:58px minmax(0,1fr);gap:6px 12px;padding:13px 10px 13px 14px}.cv-scroll canvas{grid-column:2;width:100%;height:auto;aspect-ratio:2.2}.cv-scroll b{font-size:20px;padding:0;grid-row:1/3;align-self:start}}
+.cv-frame h1{font:600 clamp(24px,3.4vw,38px)/1.25 var(--song);color:#ffe0a8;margin:0}
+.cv-chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--copper)}
+.cv-chapters li{margin:0;border-bottom:1px solid var(--line)}
+.cv-chapters li:first-child{grid-column:1/-1}
+.cv-chapters a{display:flex;align-items:center;gap:18px;padding:16px 14px;color:inherit;text-decoration:none}
+.cv-chapters a:hover,.cv-chapters a:focus-visible{background:#c3935e1f}
+.cv-chapters img{width:64px;height:64px;image-rendering:pixelated;flex:none}
+.cv-chapters li:first-child img{width:96px;height:96px}
+.cv-chapters strong{display:block;font:600 21px/1.4 var(--song);color:var(--gold)}
+.cv-chapters li:first-child strong{font-size:27px}
+.cv-chapters span span{color:var(--text-muted);line-height:1.6}
+@media(max-width:700px){.cv-chapters{display:block}}

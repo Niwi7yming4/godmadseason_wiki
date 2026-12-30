@@ -19,8 +19,9 @@
     ["戰鬥",["weapons","executions","scrolls","equipment"]],
     ["探索",["entities","world","advancements","vfx"]],
     ["製作",["items","recipes","symbionts","search"]],
+    ["竹取月宴 0.1.3",[["食事篇","food.html"],["召喚篇","summon.html"],["減負篇","ease.html"],["動畫演出","show-013.html"]]],
     ["版本與說明",[
-      ["行旅動畫導覽","guide.html"],["版本更新","versions.html"],["歷代典藏","archive.html"],["旅人須知","agents.html"],["我是巨人我驕傲","i-am-giant-and-proud/index.html"],["0.1.0 回歸指南","versions-0.1.0-to-0.1.2.html"]
+      ["行旅動畫導覽","guide.html"],["版本更新","versions.html"],["歷代典藏","archive.html"],["封面典藏","covers.html"],["旅人須知","agents.html"],["我是巨人我驕傲","i-am-giant-and-proud/index.html"],["0.1.0 回歸指南","versions-0.1.0-to-0.1.2.html"]
     ]]
   ];
   const el=(tag,cls="",text="")=>{
@@ -261,7 +262,7 @@
     top.innerHTML=`
       <a class="site-brand" href="index.html" aria-label="神的瘋狂時節首頁">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="18.5" stroke-dasharray="27 2"/><path fill="currentColor" stroke="none" d="M24 5l4 9-4 5-4-5zm-7 6 2 6 5 5 5-5 2-6 5 7-5 7-7 12-7-12-5-7zM8 22l7 5 6 11-8-4zm32 0-7 5-6 11 8-4z"/><path d="M24 21v17M9 16q15 12 30 0"/></svg>
-        <span><strong>神的瘋狂時節</strong><small>官方百科　·　0.1.2</small></span>
+        <span><strong>神的瘋狂時節</strong><small>官方百科　·　0.1.3</small></span>
       </a>
       <nav class="atlas-tabs" aria-label="主要分類"></nav>
       <div class="atlas-buttons">

@@ -1,0 +1,844 @@
+/* 0.1.3 食事篇專用樣式：沿用 shrine.css 石磚、鎏金、夜色與羊皮紙系統 */
+
+html, body {
+  overflow-x: clip;
+}
+
+.fd-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 24px;
+  min-width: 0;
+}
+
+.fd-stage *,
+.fd-opener * {
+  border-radius: 0;
+}
+
+.fd-stage :focus-visible,
+.fd-opener :focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 2px;
+}
+
+/* 1. 開場與今日一品 */
+.stage .fd-opener.atlas-head {
+  padding-block: clamp(24px, 3vw, 38px);
+  min-height: 0;
+}
+
+.fd-opener-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: clamp(18px, 3vw, 44px);
+  width: 100%;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.fd-opener-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stage .fd-opener .fd-opener-copy h1,
+.stage .fd-opener .fd-opener-copy p {
+  max-width: none;
+}
+
+.fd-lead {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #f0e2cf;
+}
+
+.fd-steps {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+.fd-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  background: #0d1323d8;
+  border-left: 3px solid var(--copper);
+  border-bottom: 1px solid var(--line);
+}
+
+.fd-step-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.fd-step-body {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.fd-step-body strong {
+  color: var(--gold-bright);
+  margin-right: 8px;
+}
+
+/* 今日一品焦點區（大圖示 5x+） */
+.fd-daily {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 24px);
+  background: #101628eb;
+  border: 1px solid var(--copper);
+  box-shadow: inset 0 0 0 3px #0b1020, inset 0 0 0 4px #c3935e44;
+  min-width: 0;
+}
+
+.fd-daily-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.fd-daily-kicker {
+  font-family: var(--song);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.fd-reroll-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.fd-daily-main {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  min-width: 0;
+}
+
+.fd-daily-icon-box {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  background: #090d1a;
+  border: 1px solid var(--copper);
+  box-shadow: inset 0 0 18px #000000aa;
+  flex: none;
+}
+
+.fd-daily-icon {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fd-daily-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fd-daily-name {
+  font-family: var(--song);
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.35;
+  color: var(--gold-bright);
+  overflow-wrap: anywhere;
+}
+
+.fd-daily-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.fd-daily-station {
+  font-size: 13px;
+  color: var(--jade);
+  overflow-wrap: anywhere;
+}
+
+.fd-daily-ings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.fd-stage .fd-daily-desc {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.fd-daily-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+/* 共用小標籤與按鈕 */
+.fd-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.fd-sec-head h2 {
+  font-family: var(--song);
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.4;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.fd-sec-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 2. 廚具列 */
+.fd-stations-sec {
+  min-width: 0;
+}
+
+.fd-station-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 6px;
+}
+
+.fd-station-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: #12182b;
+  border: 1px solid #6b523e88;
+  color: var(--text-main);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  min-width: 0;
+}
+
+.fd-station-btn:hover {
+  background: #232036;
+  border-color: var(--copper);
+  color: var(--gold-bright);
+}
+
+.fd-station-btn[aria-pressed="true"] {
+  background: #5c261f;
+  border-color: var(--gold);
+  box-shadow: inset 3px 0 var(--gold);
+  color: var(--gold-bright);
+}
+
+.fd-station-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.fd-station-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fd-station-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.fd-station-btn[aria-pressed="true"] .fd-station-count {
+  color: var(--gold-bright);
+}
+
+/* 3. 食帖：工具列 + 物品欄格 + 紙頁 */
+.fd-cookbook-sec {
+  min-width: 0;
+}
+
+.fd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fd-search-label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 250px;
+  min-width: 0;
+  font-size: 13px;
+  color: #d7bea1;
+}
+
+.fd-search-input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 6px 12px;
+  background: #101628;
+  border: 1px solid #6c5240;
+  color: #efdfca;
+  font-size: 15px;
+}
+
+.fd-search-input::placeholder {
+  color: #a6a6af;
+}
+
+.fd-kind-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.fd-kind-btn {
+  min-height: 42px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #141a2d;
+  color: var(--text-main);
+  border: 1px solid #6c5240;
+}
+
+.fd-kind-btn:hover {
+  background: #2b2334;
+  border-color: var(--copper);
+  color: var(--gold-bright);
+}
+
+.fd-kind-btn[aria-pressed="true"] {
+  background: #653529;
+  border-color: var(--gold);
+  color: #ffefcf;
+}
+
+.fd-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  min-height: 42px;
+}
+
+.fd-result-count {
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--jade);
+}
+
+.fd-clear-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.fd-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(310px, 0.85fr);
+  gap: clamp(18px, 2.8vw, 36px);
+  align-items: start;
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.fd-grid-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 5px;
+  padding: 10px;
+  background: #0d1222;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 2px #080c17;
+}
+
+.fd-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 4px;
+  background: #161d32;
+  border: 1px solid #493c36;
+  box-shadow: inset 1px 1px 0 #090c16, inset -1px -1px 0 #313b56;
+  color: var(--text-main);
+}
+
+.fd-slot:hover {
+  background: #26253c;
+  border-color: var(--copper);
+}
+
+.fd-slot.is-selected {
+  background: #4e2421;
+  border-color: var(--gold-bright);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.fd-slot-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fd-no-icon {
+  font-family: var(--song);
+  font-size: 16px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.fd-slot-kind {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+  height: 6px;
+  background: var(--copper);
+}
+
+.fd-slot[data-kind="廚具"] .fd-slot-kind {
+  background: var(--jade);
+}
+
+.fd-slot[data-kind="食材"] .fd-slot-kind {
+  background: #9fd88f;
+}
+
+.fd-slot[data-kind="裝飾"] .fd-slot-kind {
+  background: var(--gold);
+}
+
+.fd-empty {
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  background: #101628;
+}
+
+.fd-more-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.fd-more-btn {
+  min-width: 220px;
+}
+
+/* 紙頁詳細欄 */
+.fd-sheet {
+  --text-main: var(--ink);
+  --text-muted: #684b40;
+  --gold: #86381e;
+  --gold-bright: #73241e;
+  --line: #8e5c364d;
+  position: sticky;
+  top: 14px;
+  isolation: isolate;
+  color-scheme: light;
+  color: var(--ink);
+  padding: clamp(20px, 2.6vw, 34px);
+  line-height: 1.8;
+  background-color: #f1dfb7;
+  background-image: linear-gradient(90deg, #9556294d, transparent 4%, transparent 96%, #95562933), var(--vellum);
+  border-top: 5px solid #7f3d2a;
+  border-bottom: 5px solid #7f3d2a;
+  box-shadow: 0 18px 36px #0003, inset 0 0 40px #864b1727;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fd-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px 10px;
+  border-inline: 3px double #8f4f3461;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.fd-sheet :focus-visible {
+  outline: 2px solid #126c74;
+  outline-offset: 2px;
+}
+
+.fd-sheet-head {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #9c562c7c;
+}
+
+.fd-sheet-head.no-icon {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fd-sheet-icon-box {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: #e5cea0;
+  border: 1px solid #9c562c80;
+}
+
+.fd-sheet-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fd-sheet-badge {
+  display: inline-block;
+  font-family: var(--song);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  background: #953a2c;
+  color: #fff0cb;
+  margin-bottom: 4px;
+}
+
+.fd-sheet-title {
+  font-family: var(--song);
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.35;
+  color: #482128;
+}
+
+.fd-sheet-alt {
+  font-size: 13px;
+  color: #6b4535;
+  margin-top: 2px;
+}
+
+.fd-sheet-meta {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #9c562c55;
+}
+
+.fd-sheet-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.fd-sheet-label {
+  color: #79422a;
+  font-weight: 700;
+}
+
+.fd-sheet-val {
+  color: #392121;
+  min-width: 0;
+}
+
+.fd-ing-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fd-ing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 2px 9px;
+  background: #e3c894;
+  border: 1px solid #8e5233;
+  color: #4c2319;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fd-ing-btn:hover {
+  background: #893226;
+  border-color: #5e1d16;
+  color: #ffe9c4;
+}
+
+.fd-ing-btn--dark {
+  background: #1a2136;
+  border-color: var(--copper);
+  color: var(--gold-bright);
+}
+
+.fd-ing-btn--dark:hover {
+  background: #653529;
+  border-color: var(--gold);
+  color: #fff2d6;
+}
+
+.fd-ing-mini-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fd-sheet-desc {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #351d1a;
+}
+
+.fd-sheet-id {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #7a5440;
+}
+
+/* 4. 吃的規矩 */
+.fd-rules-sec {
+  min-width: 0;
+}
+
+.fd-rules-list {
+  display: grid;
+  gap: 10px;
+}
+
+.fd-rule-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 14px 16px;
+  background: #111729;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+}
+
+.fd-rule-row.no-icon {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.fd-rule-icon-box {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: #0a0e1b;
+  border: 1px solid #6c5240;
+}
+
+.fd-rule-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fd-rule-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.fd-rule-copy h3 {
+  font-family: var(--song);
+  font-size: 18px;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+}
+
+.fd-rule-do {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+.fd-rule-see {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--jade);
+}
+
+.fd-rule-jump {
+  white-space: nowrap;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 11px;
+}
+
+/* 5. 最後一行 */
+.fd-closing {
+  padding: 14px 18px;
+  border-top: 1px solid var(--copper);
+  border-bottom: 1px solid var(--line);
+  background: #0f1526;
+  color: #e8dcc6;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+
+/* 響應式：確保 1440 與 390 都不橫向捲動 */
+@media (max-width: 940px) {
+  .fd-opener-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-split {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-sheet {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .fd-daily-main {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .fd-daily-icon-box {
+    width: 96px;
+    height: 96px;
+  }
+
+  .fd-daily-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .fd-station-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fd-grid {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    padding: 8px;
+  }
+
+  .fd-slot-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .fd-rule-row,
+  .fd-rule-row.no-icon {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .fd-rule-jump {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .fd-station-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .fd-daily-main {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .fd-sheet-head {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .fd-sheet-icon-box {
+    width: 64px;
+    height: 64px;
+  }
+
+  .fd-sheet-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fd-sheet-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-stage *,
+  .fd-opener * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

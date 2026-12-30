@@ -2,7 +2,7 @@
   "use strict";
   const $=id=>document.getElementById(id);
   const folder="assets/curseforge/0.1.2/";
-  const media=name=>(name==="festival"?"assets/tales/0.1.2/play/":folder)+name+".gif";
+  const media=name=>name.includes("/")?name:(name==="festival"?"assets/tales/0.1.2/play/":folder)+name+".gif";
   const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function el(tag,cls,txt) {
     const x=document.createElement(tag);
@@ -18,7 +18,7 @@
   }
   const routes=[
     {id:"aoandon_boss",short:"青行燈",place:"百物語　／　召喚準備",name:"青行燈・澪燈",icon:"hyaku_page",start:"blue-lantern",art:"hundred-tales",hue:"#95eae8",
-     entry:"點選下方五個位置，模擬在講台周圍放置靈魂燈籠。遊戲中也可以混用藍色蠟燭方塊。",call:"蹲下，用主手右鍵點講台",
+     entry:"帶著百物語青燈按一次就能開戰。想練原本的祭壇，就點下方五個位置放燈籠。",call:"蹲下，用主手右鍵點講台",
      q:"開戰後，一盞木框紙燈熄滅，怪談從燈裡現身。要朝哪裡揮擊？",choices:["追著黑影砍","把熄滅的燈打亮"],ok:1,
      hint:"找燈芯變灰、冒出青焰的那盞紙燈。",end:"紙燈重新亮起，怪談被收回。趁澪燈失去平衡時反擊。",
      more:[["怪談抄本","recipes.html#kaidan_codex"],["旅人澪燈","entities.html#aoandon"]]},
@@ -43,7 +43,7 @@
      hint:"琴聲還沒停，第二波就來了。身旁有什麼能隔開你和琴弦？",end:"石柱截斷了音刃。下一道來時，試著把它打回他胸口的光。",
      more:[["冥殿入口","world.html#underworld%2Forpheus_hall"],["試奏骨琴","weapons.html#orpheus_lyre"]]},
     {id:"phanes",short:"初光",place:"露天平地　／　七十重光幕",name:"法涅斯",icon:"phanes_cosmic_egg",art:"phanes",hue:"#ffe29a",
-     entry:"空曠的平地上，雲影跑得越來越快。封光宇宙蛋在你手中微微發熱。",call:"對準方塊頂面，打開宇宙蛋",
+     entry:"空曠的平地上，雲影跑得越來越快。封光宇宙蛋在你手中微微發熱。",call:"對著天空，打開宇宙蛋",
      q:"六座光稜圍住法涅斯，只有其中一座正在蓄光。先打哪裡？",choices:["集中攻擊蓄光的光稜","依次繞過六座光稜"],ok:0,
      hint:"六座光稜與神明共用一面光幕。最亮的那一座正要出招。",end:"蓄光被截斷，光幕又碎了兩重。等最後一重散去，終幕才剛開始。",
      more:[["製作宇宙蛋","recipes.html#phanes_cosmic_egg"]]},
@@ -53,9 +53,14 @@
      hint:"這柄刀比你預想的長。等腳步先亂了，再找破綻。",end:"鎧甲沉沉地歪向一側。現在，輪到你拔刀。",
      more:[["去古戰場","world.html#japan%2Fforsaken_field"]]},
     {id:"taro_maru_boss",short:"應援團",place:"應援團　／　三三七拍子",name:"太郎丸",icon:"taro_maru_boss_spawn_egg",art:"festival",hue:"#ffd296",
-     entry:"標靶旁的六塊紅白羊毛鋪好了。遠處，應援棒敲了兩下。",call:"用主手敲一下標靶",
+     entry:"應援哨的尾音還沒散，遠處的應援棒就敲了兩下。",call:"吹響三三七應援哨",
      q:"咚、咚、咚。咚、咚、咚。太郎丸高舉雙棒，最後一段要跟著打幾拍？",choices:["再打三拍","跟上七拍"],ok:1,
-     hint:"團長還舉著棒子呢。聽清楚，是三、三、七。",end:"鼓點收住，團長眼眶紅了。最後七拍能跟上五拍，就足以讓他感動落淚。",more:[]}
+     hint:"團長還舉著棒子呢。聽清楚，是三、三、七。",end:"鼓點收住，團長眼眶紅了。最後七拍能跟上五拍，就足以讓他感動落淚。",more:[]},
+    {id:"take_kaguya",short:"竹取",place:"竹取之里　／　石橋盡頭",name:"竹取之君・輝夜",icon:"assets/curseforge/0.1.3/players/take_kaguya-seal.gif",start:"assets/curseforge/0.1.3/shows/kaguya_moon.gif",art:"assets/curseforge/0.1.3/shows/kaguya_sweep.gif",hue:"#dff0b2",
+     entry:"走過石橋，竹葉的聲音停了。輝夜收回望著月亮的目光，手裡的金竹一節節長了出來。",call:"向輝夜行禮",
+     q:"金竹每打中你一次，就多長一節。要怎麼讓它變短？",choices:["退到更遠的地方","看準來勢，乾淨地擋下這一擊"],ok:1,
+     hint:"竹節是你挨打時長出來的。反過來想一想。",end:"一節金竹應聲落地。等竹節全數削去，她會跪坐下來，那就是你的機會。",
+     more:[["竹取路引","summon.html"],["動畫演出","show-013.html"]]}
   ];
   if(GmsLang.en){
     const english=[
@@ -66,7 +71,8 @@
       ["Orpheus","Hall of Orpheus","Orpheus","Pink flames light a note block between the pillars in the Nether.","Play the note block","The first wave of sound blades sweeps the hall. Where do you go?","Stay in the middle","Duck behind a pillar","Put something solid between you and the strings.","The stone stops the blades. Try batting the next one back at his heart."],
       ["First Light","Open sky","Phanes","Clouds race above the clearing. The Veiled Cosmic Egg warms in your hand.","Use the egg on a block’s top face","Six prisms surround Phanes. Only one gathers light. Which do you hit?","The charging prism","All six in order","The brightest one is about to strike.","The light breaks. The interrupted attack costs two extra veils."],
       ["Battlefield","The Forfeited Armour’s Battlefield","Hachiman","There is no one inside the armour, yet you hear bells.","Step into view","The mask breaks. A dragging blade rushes towards you. When do you strike?","Meet the blade head on","Dodge and wait for the stumble","The reach is longer than it looks.","The armour tips to one side. Now draw your blade."],
-      ["Cheer Squad","Three, three, seven","Taro-maru","Six wool blocks surround a target. Two batons knock in the distance.","Use the target","Three beats, then three more. How many are in the last group?","Three again","Seven","Listen for three, three, seven.","The captain tears up. Matching five of the final seven is enough."]
+      ["Cheer Squad","Three, three, seven","Taro-maru","Six wool blocks surround a target. Two batons knock in the distance.","Use the target","Three beats, then three more. How many are in the last group?","Three again","Seven","Listen for three, three, seven.","The captain tears up. Matching five of the final seven is enough."],
+      ["Kaguya","The bamboo village, past the stone bridge","Kaguya, Lady of the Bamboo","The leaves fall silent past the bridge. Kaguya looks away from the moon, and a golden stalk grows in her hand, joint by joint.","Bow to Kaguya","Each time the stalk hits you it grows another joint. How do you cut it back?","Move further away","Block one blow cleanly","The joints grow when you are hit. Turn that around.","A joint of golden bamboo drops to the ground. When none are left she kneels. That is your opening."]
     ];
     routes.forEach((r,i)=>{
       const [short,place,name,entry,call,q,a,b,hint,end]=english[i];
@@ -131,13 +137,13 @@
       }else{
         if(!seen.includes(r.id)){seen.push(r.id);try{localStorage.setItem(saveKey,JSON.stringify(seen))}catch{}}
         window.dispatchEvent(new CustomEvent("gms-seal"));
-        note.textContent=seen.length===routes.length?"已完成全部八項首領試煉。":"已收下「"+r.short+"」的朱印。";
+        note.textContent=seen.length===routes.length?"已完成全部九項首領試煉。":"已收下「"+r.short+"」的朱印。";
         const next=routes.findIndex((v,i)=>i>index&&!seen.includes(v.id));
         const first=routes.findIndex(v=>!seen.includes(v.id));
         const target=next>=0?next:first>=0?first:(index+1)%routes.length;
         choice.append(button(GmsLang.L("下一站　","Next · ")+routes[target].short+"  ›",()=>open(target,true),"act"),button(GmsLang.L("重走這一段","Try again"),()=>move(0),"again"));
       }
-      more.append(link(index===2?"前鬼":"首領圖鑑","entities.html#"+r.id),...r.more.map(p=>link(...p)));
+      more.append(...(r.id==="take_kaguya"?[]:[link(index===2?"前鬼":"首領圖鑑","entities.html#"+r.id)]),...r.more.map(p=>link(...p)));
       for(const [i,b] of [...stops.children].entries()){
         const done=seen.includes(routes[i].id);
         b.setAttribute("aria-pressed",String(i===index));b.classList.toggle("stamped",done);
@@ -154,7 +160,7 @@
       if(focus)$("road").scrollIntoView({block:"start"});
     }
     routes.forEach((r,i)=>{
-      const b=button("",()=>open(i,true));const im=new Image();im.alt="";im.src=folder+"icons/"+r.icon+".png";
+      const b=button("",()=>open(i,true));const im=new Image();im.alt="";im.src=r.icon.includes("/")?r.icon:folder+"icons/"+r.icon+".png";
       b.append(im,el("span","",r.short));stops.append(b);
     });
     const route=()=>{
@@ -183,7 +189,7 @@
     const overview=el("div","move-fan"),pearl=el("span","move-pearl"),view=el("div","move-copy");
     const token=new Image();
     if(record.icon){token.src=record.icon;token.alt="";pearl.append(token);}
-    else pearl.textContent=record.name[0];
+    else pearl.textContent=GmsLang.tr(record.name)[0];
     overview.append(pearl,view);
     const back=button("退一招",()=>{if(route.length>1)route.pop();draw()});
     const restart=button("回到起手式",()=>reset(start));
@@ -212,7 +218,7 @@
       const what=current.input?[current.input,current.when].filter(Boolean).join("　·　"):"起手式";
       view.replaceChildren(el("small","",what),el("strong","",pretty(m.name)));
       if(!quiet&&!document.documentElement.classList.contains("motion-rest")&&route.length>1)pearl.animate([{rotate:"-17deg",scale:.72},{rotate:"7deg",scale:1.08},{rotate:"0deg",scale:1}],{duration:360});
-      if(m.design&&m.design!==m.name)now.append(el("p","",m.design));
+      if(m.design&&m.design!==m.name&&(!GmsLang.en||GmsLang.tr(m.design)!==m.design))now.append(el("p","",m.design));
       branches.replaceChildren();
       for(const n of m.next){
         const to=lookup.get(n.target);if(!to)continue;

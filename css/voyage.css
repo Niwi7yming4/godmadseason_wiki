@@ -40,7 +40,7 @@
 .tiller button{position:relative;width:43px;height:43px;background:none;border:none;color:#f4cca0;font:28px/1 Georgia;display:grid;place-items:center;padding-bottom:4px;isolation:isolate}
 .tiller button:before{position:absolute;content:"";inset:7px;border:1px solid #dcaa6da3;transform:rotate(45deg);z-index:-1;background:#0d1028a6}
 .tiller button:hover:before{background:#90341e94;border-color:#ffd58c}
-.route-knots{position:relative;display:grid;grid-template-columns:repeat(8,1fr);padding:0 4% 18px;background:linear-gradient(#0b1020 0%,#0b1020e0 47%,#10132977),var(--surf)}
+.route-knots{position:relative;display:grid;grid-template-columns:repeat(9,1fr);padding:0 4% 18px;background:linear-gradient(#0b1020 0%,#0b1020e0 47%,#10132977),var(--surf)}
 .route-knots:before{position:absolute;content:"";height:1px;inset:14px 2% auto;background:var(--trim)}
 .route-knots button{display:flex;flex-direction:column;align-items:center;gap:15px;justify-content:start;border:0;background:none;color:#c7b9aa;font:600 clamp(15px,1.46cqw,22px)/1.5 var(--label);letter-spacing:.12em;padding:10px 0 12px;position:relative}
 .route-knots i{width:9px;height:9px;transform:rotate(45deg);display:block;background:#302339;border:1px solid #dc9862;outline:3px solid #0b1020}
@@ -68,7 +68,7 @@
  .directions{font-size:14px;line-height:1.75;max-width:100%;margin:6px 0 10px}
  .go-tale{font-size:15px;min-height:43px}
  .go-tale img{width:28px;height:28px}
- .route-knots{margin-top:14px;grid-template-columns:repeat(4,1fr);padding-inline:2%;padding-bottom:13px}
+ .route-knots{margin-top:14px;grid-template-columns:repeat(5,1fr);padding-inline:2%;padding-bottom:13px}
  .route-knots:after{position:absolute;content:"";height:1px;inset:66px 2% auto;background:var(--trim)}
  .route-knots button{font-size:clamp(14px,3.9cqw,18px);height:52px;gap:9px;letter-spacing:.02em;z-index:1}
  .route-knots i{flex:none}

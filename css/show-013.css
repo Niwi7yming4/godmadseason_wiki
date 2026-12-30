@@ -1,0 +1,411 @@
+/* 0.1.3 動畫演出・看動作 */
+.sh-head .sh-version {
+  margin: 0 0 2px;
+  font: 600 13px/1.4 var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--jade);
+}
+
+.sh-head p {
+  max-width: min(58%, 42em);
+  color: var(--text-main);
+}
+
+.sh-theatre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: 24px;
+}
+
+.sh-stage-card {
+  min-width: 0;
+  background: #101628;
+  border: 1px solid var(--copper);
+  box-shadow: inset 0 0 0 1px #090d1a;
+}
+
+.sh-screen-wrap {
+  position: relative;
+  background: radial-gradient(ellipse at center, #1d243c 0%, #090d1a 78%);
+  border-bottom: 1px solid var(--line);
+}
+
+.sh-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 480px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.sh-screen img,
+.sh-screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.sh-screen img.sh-img-fetching {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sh-status-msg {
+  margin: 0;
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.sh-state-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  background: #081225e6;
+  border-left: 2px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.sh-state-badge.is-still {
+  border-left-color: var(--jade);
+  color: var(--jade);
+}
+
+.sh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #0d1323;
+  border-bottom: 1px solid var(--line);
+}
+
+.sh-play-btn {
+  min-width: 112px;
+  border-color: var(--copper);
+  color: var(--gold-bright);
+  background: #1b2236;
+}
+
+.sh-play-btn[aria-pressed="true"] {
+  border-color: var(--jade);
+  color: var(--jade);
+  background: #122831;
+}
+
+.sh-step-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-counter {
+  margin-left: auto;
+  font: 13px/1.4 var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.sh-caption {
+  padding: 18px 20px 22px;
+  background: #101628;
+}
+
+.sh-caption-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sh-group-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--copper);
+  background: #231a29;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.sh-caption-title {
+  margin: 0;
+  font: 700 clamp(22px, 2.1vw, 30px)/1.35 var(--song);
+  color: var(--gold-bright);
+  letter-spacing: 0.05em;
+}
+
+.sh-caption-note {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-main);
+  max-width: 46em;
+}
+
+.sh-caption-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sh-codex-link {
+  border-color: var(--copper);
+  color: var(--gold-bright);
+  background: #1b1726;
+}
+
+.sh-codex-link:hover {
+  background: #653529;
+  color: #ffefcf;
+  text-decoration: none;
+}
+
+/* 戲單 */
+.sh-playlist-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #0d1323;
+}
+
+.sh-playlist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #12182b;
+}
+
+.sh-playlist-head h2 {
+  margin: 0;
+  font: 700 18px/1.3 var(--song);
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+}
+
+.sh-playlist-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sh-playlist {
+  max-height: 560px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--copper) #101628;
+}
+
+.sh-group + .sh-group {
+  border-top: 1px solid var(--line);
+}
+
+.sh-group-title {
+  margin: 0;
+  padding: 9px 16px 6px;
+  font: 600 12px/1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  background: #111729;
+  border-bottom: 1px solid #c3935e26;
+}
+
+.sh-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sh-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid #c3935e1f;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.sh-item-list li:last-child .sh-item {
+  border-bottom: 0;
+}
+
+.sh-item:hover {
+  background: #231d31;
+  color: var(--gold-bright);
+}
+
+.sh-item.is-active {
+  background: #3d1e24;
+  color: var(--gold-bright);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.sh-item-mark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--copper);
+  transform: rotate(45deg);
+}
+
+.sh-item.is-active .sh-item-mark {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+}
+
+.sh-item-label {
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-item:focus-visible,
+.sh-controls button:focus-visible,
+.sh-codex-link:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: -2px;
+}
+
+/* 三件進遊戲自己找的小動作 */
+.sh-details {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.sh-details-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 18px;
+}
+
+.sh-details-head h2 {
+  margin: 0;
+  font: 700 clamp(20px, 1.9vw, 26px)/1.4 var(--song);
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.sh-details-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sh-details-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #0e1424cc;
+}
+
+.sh-detail-item {
+  min-width: 0;
+  padding: 20px 22px;
+}
+
+.sh-detail-item + .sh-detail-item {
+  border-left: 1px solid var(--line);
+}
+
+.sh-detail-index {
+  display: block;
+  font: 600 12px/1.3 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--copper);
+  margin-bottom: 6px;
+}
+
+.sh-detail-item h3 {
+  margin: 0 0 8px;
+  font: 700 18px/1.45 var(--song);
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+}
+
+.sh-detail-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-main);
+}
+
+@media (max-width: 940px) {
+  .sh-theatre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sh-playlist {
+    max-height: 360px;
+  }
+
+  .sh-details-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sh-detail-item + .sh-detail-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 740px) {
+  .sh-head p {
+    max-width: 88%;
+  }
+
+  .sh-theatre {
+    margin-top: 16px;
+    gap: 16px;
+  }
+
+  .sh-screen {
+    min-height: 190px;
+  }
+
+  .sh-controls {
+    padding: 10px 12px;
+  }
+
+  .sh-counter {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .sh-caption {
+    padding: 14px 14px 18px;
+  }
+
+  .sh-detail-item {
+    padding: 16px;
+  }
+}

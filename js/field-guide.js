@@ -7,7 +7,7 @@ const find=id=>rows.find(r=>r.id===id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const onGuide=document.body.dataset.page==="guide";
 const directory="assets/tales/0.1.2/",cf="assets/curseforge/0.1.2/";
-const paths={"^":"assets/curseforge/0.1.1/","@":directory+"landmarks/","~":directory+"play/","%":directory+"scrolls/"};
+const paths={"^":"assets/curseforge/0.1.1/","@":directory+"landmarks/","~":directory+"play/","%":directory+"scrolls/","*":"assets/curseforge/0.1.3/tokens/","=":"assets/curseforge/0.1.3/shows/"};
 const media=src=>(paths[src[0]]?paths[src[0]]+src.slice(1):cf+src)+".gif";
 const diagram=s=>s.startsWith("+")||s.startsWith("!");
 function el(tag,cls="",text=""){
@@ -43,14 +43,16 @@ if(en){
  const cast={
    hachiman_yoroi:["Approach the seated armour within its sight. When its mask breaks, evade the dragging cut and punish the stumble.","A player kill grants the Storm-Clad Musha outfit along with two Boss Souls."],
    jorogumo_boss:["Follow the red parasol into the lantern district. Jump the low thread, then hit the leg supporting the hanging tayu.","Drop a red lantern or change the paper theatre scene to trip her. Look for a Tayu’s Hairpin and umbrella ribs after the battle."],
-   orpheus_boss:["Use the note block in the Nether hall. Pillars stop incoming sound blades. Bat a blade back at his heart.","Break the ribs of the halo to silence strings. Face him when the music stops. Look for the Heartstring Core, golden leaves and Echo of Eurydice."],
+   orpheus_boss:["Use a Broken Lyre of the Styx, or touch the note block in the Nether hall. Pillars stop incoming sound blades. Bat a blade back at his heart.","Break the ribs of the halo to silence strings. Face him when the music stops. Look for the Heartstring Core, golden leaves and Echo of Eurydice."],
    zenki_boss:["The red guardian of Omine brings down a heavy axe. His partner Goki attacks from the flank.","Interrupt an incoming attack with a bell or horagai. The pair share rewards including mounted horns, a horagai and a Shugendo Charm."],
    goki_boss:["The blue guardian of Omine casts a chain from the flank while Zenki attacks with his axe.","Snag the hook on a post. Lure both guardians into the same sacred rope circle. When one kneels the other takes up his power."],
-   taro_maru_boss:["Use a target near six red or white wool blocks. Watch the captain’s batons for the beat.","Swing three, three and seven times. Match at least five of the last seven. Rewards include a banner and steak."],
+   taro_maru_boss:["Use a Rally Whistle once, or place six red or white wool blocks around a target. Watch the captain’s batons for the beat.","Swing three, three and seven times. Match at least five of the last seven. Rewards include a banner and steak."],
    haniwa_boss:["Open a sarcophagus near the guardian or take the jade from its stand. Reflect the chest beam with a shield or bronze mirror.","Light the cinnabar signs or roll a Sengoku Stone into the guardian. The guardian drops jade, mirror shards and cinnabar powder."],
    haniwa_guard:["A clay warrior awakened by sounds in the burial chambers.","Watch both sides of the passage before rolling a stone."],
    kofun_sengoku:["A heavy stone that you can send rolling through the burial chamber.","Line it up with the guardian before pushing."],
-   aoandon_boss:["Build a lectern altar and sneak to use it. Four strikes to the fingers free you from the giant’s hand.","Hit an extinguished paper lamp to seal its tale. Miodo drops a Kaidan Codex, lanterns, glasses and torn leaves."],
+   aoandon_boss:["Use a Lantern of a Hundred Tales once. A lectern with five lights still works if you sneak. Four strikes to the fingers free you from the giant’s hand.","Hit an extinguished paper lamp to seal its tale. Miodo drops a Kaidan Codex, lanterns, glasses and torn leaves."],
+   kyuubi:["The Nine-Tails lights the lamps one by one. Watch for the tail stab, the turning sweep and the shadow tail behind you.","Use a Nine-Tailed Fox Mask once toward the sky to call her. She can drop Boss Souls."],
+   inugami:["A hound with a blade longer than its body.","Visit a village and open a chest underground. Then play the Houndbone Flute at night, away from any village."],
    tale_shade:["Aoandon’s final tale copies the weapon in your hand.","A clean hit dispels the shade."],
    phanes:["Use a Veiled Cosmic Egg on the top of a block under open sky. Leave the central 9 × 9 area clear for seven blocks above it.","Six prisms share seventy veils across four phases. Target the one gathering light. Phanes drops three Primal Light Remnants."],
    phanes_veil_prism:["A ground prism that shares the giant’s veils.","Attacking a charging prism interrupts the move and strips two extra veils."]
@@ -146,6 +148,8 @@ function makeScreen(well,step,ready,failed){
 // All titles, instructions and controls retain their text, including offline.
 function stepIcon(src,row){
  if(src==="showcase-meal")return GmsAltars.icon("ramen");
+ if(src[0]==="*")return "assets/curseforge/0.1.3/tokens/"+(src==="*phanes"?"phanes_cosmic_egg":src.slice(1)+"_token")+".png";
+ if(src[0]==="="){const k=src.slice(1);return k.startsWith("kaguya")?"assets/curseforge/0.1.3/players/take_kaguya-seal.gif":"assets/curseforge/0.1.3/tokens/"+k.split("_").slice(0,k==="yuki_onna"?2:1).join("_")+"_token.png"}
  if(src.startsWith("+"))return GmsAltars.icon(GmsAltars.cells(src.slice(1))[0].type);
  const id=src.replace(/^[@!]/,""),spot={
    stairs:"jpn_line_lantern_red",flower:"flower_parasol",mound:"kofun_magatama",mountain:"sacred_horagai",
@@ -290,7 +294,7 @@ function player(host,mode,start){
  }
  function showKit(src){
    markMaterial();kit.replaceChildren();
-   const data=src.startsWith("+")?GmsAltars.supplies(src.slice(1)):[];
+   const data=src.startsWith("+")?GmsAltars.supplies(src.slice(1)).slice(0,row.ritual?1:9):[];
    if(!data.length||src==="+egg")return;
    for(const part of data){
      const b=button("","fg-material",()=>{
@@ -368,10 +372,11 @@ function player(host,mode,start){
    }
    host.prepend(nav);
  }
+ const base=()=>row.altar||0;
  function paint(){
    if(!screen||!loaded)return;
    const p=Math.min(1,elapsed/duration);
-   const focus=row.steps[idx].src.startsWith("+")&&(row.ritual||idx===1&&row.quantity!==undefined);
+   const focus=row.steps[idx].src.startsWith("+")&&(row.ritual||idx===base()+1&&row.quantity!==undefined);
    const v=screen.draw(focus?1:p,elapsed,playing&&live&&!document.hidden,top,focus?p:null,highlight);
    if(!tally.hidden&&v!==undefined&&v!==position){
      position=v;tally.textContent=v+" / "+row.quantity;
@@ -425,11 +430,11 @@ function player(host,mode,start){
    if(!playing&&diagram(src))elapsed=duration*.94;
    if(!src.startsWith("+")||src==="+egg")top=false;
    overhead.hidden=!src.startsWith("+")||src==="+egg";syncAngle();
-   cue.hidden=!(src.startsWith("+")&&(row.ritual||idx===1&&row.quantity!==undefined));
-   cue.textContent=(["blue","web","desk","grind","bell"].includes(src.slice(1))?"Shift ＋ ":"")+L("右鍵","Use");
+   cue.hidden=!(src.startsWith("+")&&(row.ritual||idx===base()+1&&row.quantity!==undefined));
+   cue.textContent=(!row.ritual&&["blue","web","desk","grind","bell"].includes(src.slice(1))?"Shift ＋ ":"")+L("右鍵","Use");
    scene.dataset.type=src[0];
-   badge.textContent=src[0]==="@"?L("地標外觀","Landmark"):src[0]==="+"?L("擺放示範","Placement"):src[0]==="!"?L("井梯剖面","Shaft cutaway"):src[0]==="%"?L("古卷演武","Scroll"):L("動作演示","In motion");
-   tally.hidden=!row.quantity||idx>0;nudge.hidden=tally.hidden;
+   badge.textContent=src[0]==="@"?L("地標外觀","Landmark"):src[0]==="+"?row.ritual?L("現場位置","On site"):L("擺放示範","Placement"):src[0]==="!"?L("井梯剖面","Shaft cutaway"):src[0]==="%"?L("古卷演武","Scroll"):src[0]==="*"?L("信物動作","Token"):L("動作演示","In motion");
+   tally.hidden=!row.quantity||idx!==base();nudge.hidden=tally.hidden;
    showKit(src);
    crest.src=stepIcon(src,row);
    q(".fg-caption-title span").textContent=en?("STEP "+(idx+1)):("第"+"一二三四五六七八九"[idx]+"步");
@@ -438,7 +443,7 @@ function player(host,mode,start){
    if(step.link)path.append(link(step.link,step.button+" ›"));
    if(src==="showcase-meal")path.append(link("items.html#gourmet_sushi_boat",L("查龍宮壽司舟 ›","Ryugu Sushi Boat ›")));
    if(row.id==="egg"&&!idx)path.append(link("recipes.html#phanes_cosmic_egg",L("宇宙蛋配方 ›","Egg recipe ›")));
-   if(row.ritual)path.append(link("guide.html#"+row.ritual,L("祭壇擺法 ›","Altar layout ›")));
+   if(row.ritual)path.append(link("guide.html#"+row.ritual,L("隨身信物 ›","Portable token ›")));
    if(row.site&&!row.world)path.append(link("guide.html#"+row.site,L("看所在地 ›","See location ›")));
    screen=makeScreen(view,step,()=>{loaded=true;queue()},()=>{playing=false;loaded=true;refresh()});
    const stepMenu=host.querySelector(".fg-index");
@@ -457,8 +462,8 @@ function player(host,mode,start){
      body.append(el("p","",(en?w.biomes.map(tr):w.biomes).join(en?", ":"、")));
      body.append(el("p","",L("舊存檔請往尚未生成的區域找。下列指令需要指令權限。","In an old save, explore new chunks. This optional command requires permission.")));
      body.append(el("code","",w.command));details.append(btn,body);extra.append(details);
-   }else if(row.quantity){
-     extra.append(el("p","fg-note",L("每個祭壇約兩分鐘後才能再次使用。附近四十八格內有同種首領時，先結束眼前的戰鬥。","Each altar has a two-minute cooldown. A boss of the same type within 48 blocks prevents another summon.")));
+   }else if(row.token){
+     extra.append(el("p","fg-note",L("首領真的出現才扣一件信物。打贏之後，同一種首領要隔兩分鐘才叫得來。附近已有同種首領時，畫面會指向牠。","A token is spent only when the boss appears. After a win, wait two minutes before calling the same boss again. If one is already nearby, you are pointed to it.")));
    }
  }
  function switchTo(r){

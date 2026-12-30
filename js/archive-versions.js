@@ -1,9 +1,18 @@
 // 新增版本時加入資料。current 為現行展示，retired 為歷史版；classic 可獨立設定。
 window.ARCHIVE_VERSIONS = [
   {
+    "version": "0.1.3",
+    "title": "竹取月宴 · The Moon Feast",
+    "status": "current",
+    "classic": false,
+    "note": "三座城的灶火點著，輝夜在竹林裡等你。首領也能用一件小信物請來。",
+    "cover": "assets/curseforge/0.1.3/moon-feast.gif",
+    "page": "archive-0.1.3.html"
+  },
+  {
     "version": "0.1.2",
     "title": "破勢・止水 · Break & Counter",
-    "status": "current",
+    "status": "retired",
     "classic": false,
     "note": "澪燈翻開最後一頁。沿著青焰走入花街與古墳，在冥殿聽一場安魂曲。",
     "cover": "assets/curseforge/0.1.2/blue-lantern.gif",

@@ -34,7 +34,7 @@
   const links = {executions:"雙人處決",scrolls:"神器古卷",weapons:"神兵與連段",equipment:"裝備與服飾",entities:"角色與生物",world:"世界探索",items:"道具與符生",symbionts:"符生宿主",recipes:"配方",advancements:"進度",vfx:"粒子圖鑑"};
   const controls={"L+R":"左右鍵同按","sprint+L":"疾跑左鍵","sneak+L":"蹲下左鍵","air+L":"空中左鍵","sneak+R":"蹲下右鍵","slide+L":"滑鏟左鍵","slide+R":"滑鏟右鍵","L":"左鍵","R":"右鍵","Lhold":"蓄左鍵","Rhold":"蓄右鍵","SL":"蹲下左鍵","SR":"蹲下右鍵","G":"神器鍵","C":"滑鏟"};
   const pathFor = (page,id) => page+".html#"+encodeURIComponent(id);
-  const searchValue = (record) => [record.id,record.name,record.searchOriginal,GmsLang.tr(record.name),GmsLang.tr(record.category),record.actor,record.opponent,record.nickname,record.nature,printLines(record),printLines(record.en),record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).flatMap(x=>[x.name,pretty(x.name),...x.next.map(n=>when(n.condition))]),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
+  const searchValue = (record) => [record.id,record.name,record.name_en,record.searchOriginal,GmsLang.tr(record.name),GmsLang.tr(record.category),record.actor,record.opponent,record.nickname,record.nature,printLines(record),printLines(record.en),record.category,record.desc,record.status,record.slot,record.owner,record.resultId,record.boss,record.interaction,record.parent,record.cooked,...(record.hosts||[]).map(h=>h.name+" "+h.id),...(record.tips||[]),...(record.normals||[]),...(record.combo||[]).flatMap(x=>[x.name,pretty(x.name),...x.next.map(n=>when(n.condition))]),...Object.values(record.skills||{}),...(record.ingredients||[]),...Object.values(record.key||{}),...(record.biomes||[]),...(record.triggers||[]),...(record.moves||[]).map(move=>typeof move==="string"?move:move.name)].join(" ").toLowerCase();
   const markup = (title,content) => content ? '<section class="detail-section"><h3>'+escape(title)+'</h3>'+content+'</section>' : "";
   const list = values => values?.length ? "<ul>"+values.map(v=>"<li>"+escape(v)+"</li>").join("")+"</ul>" : "";
   const info = (rows) => '<dl class="detail-facts">'+rows.filter(([k,v])=>v!==undefined&&v!==null&&v!=="").map(([k,v])=>"<div><dt>"+escape(k)+"</dt><dd>"+escape(v)+"</dd></div>").join("")+"</dl>";
@@ -83,8 +83,55 @@
     motion.onclick=()=>{playing=!playing;select(current);};
     select(0);
   }
+  const rangeNames = {
+    spring:"春",summer:"夏",autumn:"秋",winter:"冬",day:"日間",night:"夜間",dusk:"黃昏至夜裡",
+    FARM:"田園牧場",WOODS:"山林",CEDAR:"杉木林",SNOW:"雪坡",BAMBOO:"竹林",HIGH:"山道",
+    BANK:"溪岸",FLOWERS:"花田",POOL:"靜水",STREAM:"清流",SILT:"淺泥灘",ESTUARY:"河口",
+    SHORE:"近岸",REEF:"岩礁",OPEN:"外海",DEEP:"深海",COOL:"寒海"
+  };
+  const guideName = row => GmsLang.en && row.name_en || row.name;
+  function guideLink(target){
+    const {entities,food}=GmsGuide;
+    const page=food.get(target.id)===target?"food":entities.get(target.id)===target?"entities":"items";
+    const name=escape(GmsLang.en ? target.name_en || GmsLang.tr(target.name) : target.name);
+    const image=target.icon ? '<img width="48" height="48" loading="lazy" src="'+escape(target.icon)+'" alt="">' : "";
+    return '<a class="guide-link" href="'+pathFor(page,target.id)+'" aria-label="'+name+'">'+image+'<span>'+name+'</span></a>';
+  }
+  function guideDetails(record,page){
+    if(!window.GmsGuide || (page!=="entities" && page!=="items"))return "";
+    const guide=window.GmsGuide;
+    const entity=page==="entities";
+    const source=(entity?guide.entities:guide.objects).get(record.id);
+    const book=entity && guide.wild[record.id];
+    const motion=entity && guide.motion(record.id);
+    const html=[];
+    if(motion && !record.media){
+      html.push('<figure class="detail-media guide-motion"><img loading="lazy" src="'+escape(motion)+'" alt="'+escape(guideName(record))+'"></figure>');
+    }
+    if(book){
+      const [season,time,...places]=book.range;
+      const labels=[rangeNames[season]||"四季",rangeNames[time]||"晝夜",...places.map(k=>rangeNames[k])];
+      html.push('<p class="guide-range">'+labels.map(s=>'<span>'+escape(s)+'</span>').join(" · ")+'</p>');
+      if(Object.keys(book.alts).length){
+        const base=book.icon.slice(0,book.icon.lastIndexOf("/cards/"));
+        html.push('<div class="guide-row guide-variants"><strong>變體</strong>'+Object.entries(book.alts).map(([key,label])=>
+          '<a class="guide-link" href="'+base+'/moves/'+key+'.gif" aria-label="'+escape(label)+'"><img src="'+base+'/cards/'+key+'.png" alt="" loading="lazy"><span>'+escape(label)+'</span></a>').join("")+'</div>');
+      }
+    }
+    for(const [label,targets] of guide.rows.get(source)||[]){
+      const icons=Array.from(targets,guideLink);
+      html.push('<div class="guide-row"><strong>'+escape(label)+'</strong>'+icons.slice(0,8).join(""));
+      if(icons.length>8)html.push('<details><summary aria-label="展開其餘圖示">＋</summary>'+icons.slice(8).join("")+'</details>');
+      html.push('</div>');
+    }
+    return html.join("");
+  }
+
   function details(record,page){
     const out=[];
+    out.push(guideDetails(record,page));
+    if(page==="recipes" && record.status==="0.1.3" && record.desc && !/^產出 /.test(record.desc))
+      out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
     if(record.desc&&page!=="scrolls"&&page!=="recipes")out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
     if(record.scrollId)out.push('<a class="mc-btn" href="'+pathFor("scrolls",record.scrollId)+'">翻閱相關古卷</a>');
     if(page==="scrolls"){
@@ -120,16 +167,20 @@
       const places=data.catalog.world.filter(r=>r.enemyIds?.includes(record.id));
       if(places.length)out.push(markup("挑戰地點",places.map(t=>'<a class="mc-btn" href="'+pathFor("world",t.id)+'">'+escape(t.name)+'</a>').join(" ")));
     }
+    // The original exploration link covers the previous season only.
+    if(page==="world" && record.status==="0.1.3")record={...record,new:false};
     if(page==="world"&&record.new)out.push('<nav class="guide-links"><a href="versions-0.1.1-to-0.1.2.html#topic-adventure">六處新地點的探索路線</a></nav>');
 
     if(record.media&&page!=="vfx")out.push('<figure class="detail-media"><img src="'+escape(record.media)+'" alt="'+escape(record.name)+'展示"><figcaption>'+escape(record.name)+'</figcaption></figure>');
+    if(page==="entities" && window.GmsGuide?.omitTips.has(record.id))record={...record,tips:[]};
     const tips=(record.tips||[]).filter(x=>x!==record.desc);
     if(tips.length)out.push(markup("旅途提示",list(tips)));
     if(page==="weapons"){
       out.push(markup("武器手感",info([["基礎傷害",record.baseDamage],["攻速變化",record.attackSpeed],["可選招式",record.combo?.length||0]])));
       if(record.normals?.length)out.push(markup("普攻順序",pills(record.normals.map(pretty))));
       if(record.skills)out.push(markup("技法",info(Object.entries(record.skills).map(([k,v])=>[({light:"短按右鍵",hold:"蓄力右鍵",sneak:"潛行技能"}[k]||k),pretty(v)]).concat([["終極技",pretty(record.ultimate)]]))));
-      if(record.combo?.length)out.push('<details class="detail-section"><summary>翻閱招式表 · '+record.combo.length+' 招</summary><p class="catalog-muted">命中與揮空可能接出不同招式。英文招式或代號附上繁中導讀名，原名保留在括號內。</p>'+table(["目前招式","動作","下一步"],record.combo.map(r=>[pretty(r.name)===r.name?r.name:pretty(r.name)+"（"+r.name+"）",r.design||"—",r.next.map(n=>(controls[n.input]||n.input)+(n.condition?"（"+when(n.condition)+"）":"")+" → "+pretty(n.name)).join("　")||"收勢"]))+'</details>');
+      if(record.combo?.length&&GmsLang.en)out.push('<details class="detail-section"><summary>Moves · '+record.combo.length+'</summary><p class="catalog-muted">Hits and misses can lead to different moves.</p>'+table(["Move","Next"],record.combo.map(r=>[pretty(r.name),r.next.map(n=>GmsLang.tr(controls[n.input]||n.input)+(n.condition?" ("+when(n.condition)+")":"")+" → "+pretty(n.name)).join(" · ")||"Finish"])).replace('<th>','<th style="width:34%">')+'</details>');
+      else if(record.combo?.length)out.push('<details class="detail-section"><summary>翻閱招式表 · '+record.combo.length+' 招</summary><p class="catalog-muted">命中與揮空可能接出不同招式。英文招式或代號附上繁中導讀名，原名保留在括號內。</p>'+table(["目前招式","動作","下一步"],record.combo.map(r=>[pretty(r.name)===r.name?r.name:pretty(r.name)+"（"+r.name+"）",r.design||"—",r.next.map(n=>(controls[n.input]||n.input)+(n.condition?"（"+when(n.condition)+"）":"")+" → "+pretty(n.name)).join("　")||"收勢"]))+'</details>');
       if(record.id==="egui_true_blade")out.push(markup("取得方式",'<a class="mc-btn" href="recipes.html#egui_true_blade">查看真刀配方</a>'));
     }
     if(page==="equipment"){
@@ -201,6 +252,11 @@
     const requested = new URLSearchParams(location.search).get("q");
     query.value=requested||"";
     const opts=[...new Set(all.map(categoryOf))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    if(page==="items" && window.GmsGuide){
+      const meals=text("a","料理都收在食事篇","guide-food");
+      meals.href="food.html";
+      selector.closest("label").append(meals);
+    }
     for(const group of opts){const option=text("option",group);option.value=group;selector.append(option);}
     let requestedHash="";
     try{requestedHash=decodeURIComponent(location.hash.slice(1));}catch{}
@@ -215,10 +271,28 @@
     function show(record,updateHash,explicit=updateHash){
       if(!record){document.querySelector(".atlas-head .altar")?.remove();split.classList.remove("reading");panel.innerHTML='<div class="detail-empty">可以用武器名、地名，或古卷中的一句詩再找一次。</div>';return;}
       active=stateKey(record);
-      panel.innerHTML='<div class="detail-heading">'+icon(record)+'<div><p class="catalog-muted">'+escape(categoryOf(record))+'</p><h2>'+escape(record.name)+'</h2></div></div>'+
+      panel.innerHTML='<div class="detail-heading">'+icon(record)+'<div><p class="catalog-muted">'+escape(categoryOf(record))+'</p><h2>'+escape(guideName(record))+'</h2></div></div>'+
         '<button type="button" class="mc-btn catalog-back" id="catalog-back">返回條目列表</button>'+
         '<div class="detail-badges">'+(record.new?'<span class="tag tag-jade">本季新增</span>':record.status==="保留舊版相容"?'<span class="tag tag-gold">舊版相容</span>':'')+'</div>'+
         (isGlobal?'<a class="mc-btn" href="'+pathFor(record.page,record.id)+'">前往 '+escape(links[record.page])+'</a>':'')+details(record,record.page);
+      for(const more of panel.querySelectorAll(".guide-row details")){
+        more.addEventListener("toggle",()=>{
+          more.querySelector("summary").setAttribute("aria-label",more.open?"收起圖示":"展開其餘圖示");
+        });
+      }
+      for(const variant of panel.querySelectorAll(".guide-variants a")){
+        variant.addEventListener("click",event=>{
+          if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+          const image=panel.querySelector(".guide-motion img");
+          if(!image)return;
+          event.preventDefault();
+          const active=variant.getAttribute("aria-current")==="true";
+          for(const link of panel.querySelectorAll(".guide-variants a"))link.removeAttribute("aria-current");
+          if(!active)variant.setAttribute("aria-current","true");
+          image.src=active ? GmsGuide.motion(record.id) : variant.href;
+          image.alt=active ? guideName(record) : variant.getAttribute("aria-label");
+        });
+      }
       bindClip(panel);
       if(record.page==="scrolls")bindPlate(panel,record);
       window.GmsJourney?.detail(panel,record,record.page,controls);
@@ -251,7 +325,7 @@
           ? '<span aria-hidden="true" class="folio-seal">'+(record.listed?'卷'+('〇一二三四五六七八九'[record.chapter]||escape(record.chapter)):'附錄')+'</span>'
           :icon(record);
         button.innerHTML=(record.page==="vfx"?'<img class="vfx-preview" loading="lazy" src="'+escape(record.media)+'" alt="">':slip)+
-          '<div class="catalog-row-copy"><strong>'+escape(record.name)+'</strong><span>'+escape(categoryOf(record))+'</span></div>'+(record.new?'<span class="catalog-new" aria-label="新條目">新</span>':'');
+          '<div class="catalog-row-copy"><strong>'+escape(guideName(record))+'</strong><span>'+escape(categoryOf(record))+'</span></div>'+(record.new?'<span class="catalog-new" aria-label="新條目">新</span>':'');
         button.addEventListener("click",()=>show(record,true));
         grid.append(button);
       }

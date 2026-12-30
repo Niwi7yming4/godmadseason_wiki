@@ -12,10 +12,27 @@ const palettes=[
  "3679a8 6c98be 335789 15264d 6479b6 a1d8f2 f6ffff eefaff",
  "7e4d96 97639a 45416c 211b38 7e3893 d48da9 ffc4c1 ffddaf",
  "ac3042 914957 622241 271527 8b1526 e33338 ff9d6d ffc384",
- "395890 5d5893 3e3668 171a35 cb3724 f76b37 ffd36b ffe1aa"
+ "395890 5d5893 3e3668 171a35 cb3724 f76b37 ffd36b ffe1aa",
+ "2f5c8a 4f7f9c 2b5b62 11283c 2c7a55 8fc26a e4e79b eafbe9",
+ "8e2f3a a3483f 5c1f34 2a1024 9c2519 f0602b ffb45c ffd9a0",
+ "9e4734 bb6847 743633 351c2d a52921 ec5523 ffa948 ffe9bd",
+ "694276 886491 483654 201b32 b63129 e65b48 ffd179 ffe7a2",
+ "407393 84a4bd 496a91 172e4a 537dae b1def1 eafaff f5ffff",
+ "933640 a6584d 672e48 2e1528 c33236 ff7650 ffcc76 ffe7ba",
+ "743339 873744 591f29 251522 bd4120 f8631a ffc34c ffec91",
+ "503453 735275 392345 1e1630 732938 e72943 ff8580 ffd2bc",
+ "494781 816998 413960 221b3c 8c5443 d79261 ffce7b ffe4bc",
+ "245576 477388 16455d 0b2039 248597 58bcae ffc669 fff5c9",
+ "af6153 c08174 765267 372439 9f533d eb9471 ffde98 fff1cf",
+ "a4443b a25552 673449 311c32 a72532 eb6242 ffba61 ffe6ac",
+ "467da0 6a9ec7 365483 14254d 3e7591 ed9273 ffc099 fff1ce",
+ "222854 3b4476 212b50 10152c 24446e 697bb2 ffe49c cbeaff",
+ "945238 aa754f 664239 2e1e2c 9b252c e24932 f7b85b ffe9be",
+ "37234c 57345b 32243f 130f25 942745 d34466 f095a9 ffdacd"
 ].map(s=>s.split(" ").map(c=>"#"+c));
-function decorate(root,n,act=-1){
- const [sky,ridge,near,ink,leaf,petal,bright,ivory]=palettes[n],rng=seed(11334+n*715);
+function decorate(root,n,act=-1,backdrop){
+ const landscape=backdrop===undefined?n:11+backdrop;
+ const [sky,ridge,near,ink,leaf,petal,bright,ivory]=palettes[landscape],rng=seed(11334+n*715);
  const gold="#efb866",hot="#ffebb0",red="#b5362d",dark="#451e2a";
  root.style.setProperty("--dusk",sky);
  root.style.setProperty("--petal",bright);
@@ -146,6 +163,145 @@ function decorate(root,n,act=-1){
     }
   };
   tw(x,y,-pi*.5+dir*.27,len,4);
+ }
+ // Side wings are mirrored, leaving the centre clear for the performer.
+ function wing(kind){
+  const x=150+round(rng()*16),y=194;
+  function frame(top,w){
+   for(const dx of [-w,w]){
+    b(x+dx-4,top,9,y-top,ink);b(x+dx-2,top,3,y-top,leaf);
+    b(x+dx-6,y-7,13,7,near);
+   }
+   b(x-w-5,top,2*w+10,7,ink);
+   roof(x,top-6,w+19);
+  }
+  function windows(u,v,cols,rows){
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    b(u+i*9,v+j*11,6,8,rng()<.36?near:bright);
+   }
+  }
+  switch(kind){
+   case 0:
+    branch(99,203,1,49);
+    for(let j=0;j<10;j++){
+     b(114+j*8,149+j*5,26,6,ink);b(114+j*8,149+j*5,26,2,bright);
+     bloom(113+j*7,146+j*5,5+rng()*5);
+    }
+    break;
+   case 1:
+    for(let j=0;j<11;j++){
+     b(x-19-j*2,139+j*5,38+4*j,6,near);b(x-19-j*2,139+j*5,38+4*j,2,ivory);
+    }
+    gate(x,148,51);
+    break;
+   case 2:
+    b(x-41,124,82,70,ivory);frame(116,42);
+    for(let j=-36;j<=36;j+=9)b(x+j,125,2,66,near);
+    for(let j=0;j<5;j++)b(x-40,131+j*12,80,2,near);
+    b(x-50,190,100,6,bright);tree(97,200,103,true);
+    for(let j=0;j<46;j++)b(94+rng()*125,66+rng()*115,2,2,ivory);
+    break;
+   case 3:
+    frame(81,43);
+    for(let j=0;j<7;j++){
+     b(x-42+j*12,88,12,18+5*(j%2),leaf);b(x-42+j*12,104,12,2,gold);
+    }
+    for(const dx of [-24,0,24])l(x+dx,92,x+dx*.7,145,gold);
+    b(x-7,133,14,15,ivory);b(x-9,130,18,5,ink);
+    b(x-9,148,18,24,red);l(x,150,x-19,141,ink,4);l(x,150,x+17,141,ink,4);
+    b(x-50,174,100,20,ink);b(x-50,174,100,3,gold);
+    break;
+   case 4:
+    b(x-15,85,30,70,ink);b(x-39,138,78,57,near);
+    for(let j=-34;j<=34;j+=10)b(x+j,139,2,54,ink);
+    b(x-25,152,50,42,ink);
+    for(let j=0;j<40;j++){
+     const h=rng()*27+6;
+     b(x-20+j,191-h,1,h,petal);b(x-20+j,191-h*.54,1,h*.54,ivory);
+     b(x+rng()*46-23,112+rng()*49,2,3,bright);
+    }
+    roof(x,133,48);
+    break;
+   case 5:
+    for(let j=0;j<4;j++){
+     const u=105+j*28,v=134+rng()*28;
+     b(u,v,17,197-v,ink);b(u,v,17,3,near);b(u-4,188,25,8,ink);
+     b(u+7,v+6,2,17,gold);
+    }
+    for(let j=0;j<15;j++){
+     const u=98+rng()*118,v=166+rng()*26;
+     l(u,207,u+3,v,leaf,2);
+     for(let k=-2;k<=2;k++){
+      l(u+3,v,u+3+6*k,v-13+2*k*k,petal,2);
+      b(u+2+6*k,v-14+2*k*k,3,2,bright);
+     }
+    }
+    break;
+   case 6:
+    frame(88,38);b(x-3,91,6,20,gold);
+    for(let j=0;j<52;j++){
+     const w=14+round(10*(j/52)**4);
+     b(x-w,108+j,w*2,1,leaf);b(x-w+3,108+j,4,1,petal);
+    }
+    for(const v of [116,143,157])b(x-22,v,44,3,gold);
+    b(x+14,124,55,8,ink);b(x+19,125,49,2,bright);
+    break;
+   case 7:
+    for(let j=0;j<24;j++)b(89+rng()*119,171+rng()*34,8+rng()*26,2,j%3?near:bright);
+    for(let j=0;j<16;j++)b(x-50+j,173+j,100-j*2,1,ink);
+    b(x-50,173,101,3,gold);b(x,97,3,77,ink);
+    l(x,99,x-34,167,ivory);l(x,99,x+34,167,ivory);
+    b(x-27,133,55,6,ink);lamp(x-19,140,2);lamp(x+19,140,2);
+    break;
+   case 8:
+    b(x-44,155,88,39,leaf);b(x-50,151,100,7,gold);
+    for(let j=-40;j<44;j+=12)b(x+j,159,3,35,ink);
+    for(let j=-1;j<=1;j++)for(let k=0;k<58;k++)
+     b(x+j*24+6*sin(k*.14+j),145-k,4,2,ivory);
+    b(x-50,189,100,5,bright);
+    break;
+   case 9:
+    b(x-41,111,82,82,ink);windows(x-35,115,8,3);
+    roof(x,102,51);roof(x,146,50);
+    for(let j=0;j<5;j++){
+     b(x-38+j*16,155,14,22,leaf);b(x-35+j*16,159,6,7,ivory);
+    }
+    lamp(x+36,151,2);
+    break;
+   case 10:
+    b(x-50,154,111,41,near);b(x-54,149,118,6,ink);
+    b(x-34,88,68,62,ink);b(x-36,86,72,4,bright);
+    windows(x-29,100,7,4);
+    for(let j=0;j<4;j++)arc(x+19,76,11+j,0,2*pi,ivory);
+    l(x+18,76,x+18,68,ink,2);l(x+18,76,x+24,78,ink,2);
+    for(let j=0;j<12;j++)b(x-49+j*10,122,2,28,bright);
+    b(x-49,121,112,2,bright);
+    break;
+   case 11:
+    for(let j=0;j<3;j++){
+     const u=92+j*39,v=65+round(rng()*60);
+     b(u,v,37,195-v,ink);b(u+13,v-10,12,10,ink);b(u+18,v-27,1,17,bright);
+     windows(u+2,v+4,4,Math.floor((191-v)/11));
+    }
+    break;
+   case 12:
+    for(let j=0;j<4;j++){
+     const u=101+j*29,v=62+round(rng()*56);
+     l(u,v,u+7,198,ink,4);b(u-3,v,37,3,gold);
+     b(u+5,v+3,25,64,leaf);b(u+8,v+5,2,60,bright);
+     for(let k=0;k<15;k++)b(u+17-k,v+22+k,2*k+1,2,ivory);
+     l(u+5,v+60,u+29,v+60,gold,2);
+    }
+    break;
+   case 13:
+    for(let j=0;j<7;j++){
+     const u=94+j*16,v=86+j*13+rng()*7;
+     b(u,v,18,201-v,ink);b(u,v,18,3,petal);b(u+3,v+6,2,27,near);
+     if(j%2===0)lamp(u+8,v-20,1,leaf);
+    }
+    for(let j=0;j<5;j++)cloud(100+j*18,151+j*10,59,bright);
+    break;
+  }
  }
  sheet("night");
  for(let i=0;i<62;i++){
@@ -289,7 +445,8 @@ function decorate(root,n,act=-1){
   }
   if(n===1&&!alt)gate(172,211,56);
   if(n===5||n===4)for(let i=0;i<5;i++)tree(88+19*i,209,47+rng()*62,n===5);
-  branch(93,209,1,(alt?29:37)+rng()*13);
+  if(backdrop!==undefined)wing(backdrop);
+  else branch(93,209,1,(alt?29:37)+rng()*13);
   if(n===0&&!alt){
    gate(128,212,42);
    l(124,92,124,111,dark,2);lamp(124,109,2);

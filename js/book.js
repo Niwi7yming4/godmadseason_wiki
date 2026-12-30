@@ -10,11 +10,31 @@ const cast=[
  ["yuki_onna","雪女","雪澄","雪中燈火","輕撥鬢髮","想靠近雪澄，可以在附近放一盞燈籠。她怕熱，燈火得隔開一些。",2320],
  ["murasaki_no_ue","紫之上","女官","隔扇私語","理一理髮簪","想打聽附近的奇聞，找紫之上坐一會兒。她熟悉這一帶的人情與傳聞。",2720],
  ["jorogumo","絡新婦","綾絡","花街茶席","輕拂流蘇","綾絡奉上的茶可以喝。入座時留意她手邊的紅線，小心別牽動它。",2080],
- ["taro_maru","太郎丸","應援","夏夜祭拍","跟著拍手","跟太郎丸一起打拍子。拍到最後一下，記得蹲下。",1920]
+ ["taro_maru","太郎丸","應援","夏夜祭拍","跟著拍手","跟太郎丸一起打拍子。拍到最後一下，記得蹲下。",1920],
+ ["take_kaguya","輝夜","月宴","竹下望月","向她行禮","帶著竹取路引去找她。金竹每打中你一次就長一節，擋得乾淨，竹節才會斷。",2880],
+ ["kijo_momiji_oni","鬼相紅葉","鬼化","紅葉焚風","舉刀相迎","把紅葉鬼女逼到第二型態，刀會從她的右臂長出來。留意背後那隻楓葉靈手。",1120]
 ].map(([id,name,seal,scene,action,fact,ms])=>({id,name,seal,scene,action,fact,ms}));
-const actorDir="assets/tales/0.1.2/players/",familiar="assets/tales/0.1.2/familiar/";
+const original=cast.length;
+const personaMs=[1680, 2000, 1600, 3740, 2000, 800, 1920, 2000, 1600, 1760, 5520, 4080, 3360, 1760, 3600, 3240, 2800, 3240, 2560, 2800, 1440, 1200, 2400, 1520, 1760, 2320, 2560, 2400, 2320, 3240, 4320, 2800, 2800, 1440, 1680, 2880, 1760, 1760, 1760, 2240, 1280, 4320, 2880, 2080, 1760, 2240, 2400, 1440, 2880, 3960];
+// Scene numbers follow the order of the fourteen wings in paper-stage.js.
+const places=[0, 8, 1, 0, 2, 3, 3, 4, 9, 0, 5, 6, 7, 7, 9, 9, 9, 9, 8, 9, 8, 9, 9, 1, 7, 11, 10, 7, 1, 11, 10, 11, 3, 7, 12, 9, 1, 12, 2, 1, 0, 0, 9, 5, 6, 1, 7, 6, 12, 13];
+const L=(zh,en)=>GmsLang.L(zh,en);
+function addGuests(){
+ for(const [i,[id,...fields]] of window.GmsPersona.entries()){
+  const [name,seal,scene,action,fact]=fields.map(pair=>L(...pair));
+  const backdrop=places[i];
+  cast.push({id,name,seal,scene,action,fact,ms:personaMs[i],backdrop});
+  lately.add(id);
+  marks.push(sceneryMarks[backdrop]);
+ }
+}
+const actorDir="assets/tales/0.1.2/players/",lately=new Set(["take_kaguya","kijo_momiji_oni"]),actorOf=id=>(lately.has(id)?"assets/curseforge/0.1.3/players/":actorDir)+id,familiar="assets/tales/0.1.2/familiar/";
 const foxDir=familiar+"paper_fox_",craneDir=familiar+"crane_";
-const nums="壹貳參肆伍陸柒捌玖",reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const nums=Array.from({length:61},(_,i)=>{
+ const units="壹貳參肆伍陸柒捌玖拾";
+ const tens=Math.floor((i+1)/10),ones=(i+1)%10;
+ return (tens>1?units[tens-1]:"")+(tens?units[9]:"")+(ones?units[ones-1]:"");
+}),reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const quiet=()=>reduce.matches||document.documentElement.classList.contains("motion-rest");
 const svg=(body)=>'<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">'+body+'</svg>';
 const marks=[
@@ -26,8 +46,27 @@ const marks=[
  'M16 3v26M5 10l22 12M5 22l22-12M12 6l4 4 4-4m-8 20 4-4 4 4M6 15l5-2-1-5m12 16-1-5 5-2M6 17l5 2-1 5m12-16-1 5 5 2',
  'M2 11Q16-1 30 11L16 27zM10 7l6 20 6-20M6 16q9-7 20 0M16 6v21',
  'M16 3v26M3 16h26M7 7l18 18M25 7 7 25M16 6l7 3 3 7-3 7-7 3-7-3-3-7 3-7zM16 11l5 5-5 5-5-5z',
- 'M5 22l10-15 4 3L9 25zM17 19l7-14 4 2-7 14zM6 24l-2 4m15-7-3 6M6 7v5M3 9h6M24 25h5m-2-3v6'
+ 'M5 22l10-15 4 3L9 25zM17 19l7-14 4 2-7 14zM6 24l-2 4m15-7-3 6M6 7v5M3 9h6M24 25h5m-2-3v6',
+ 'M12 30V3m8 27V9M9 11h6m-6 9h6m2-2h6M12 8Q5 7 3 12m17 1q7-3 9 2M24 4a5 5 0 1 0 4 7 5 5 0 0 1-4-7',
+ 'M16 29V17M16 17 6 23l2-6-5-3 6-2-1-6 5 3 3-7 3 7 5-3-1 6 6 2-5 3 2 6zM16 17V8m0 9-7-3m7 3 7-3'
 ].map(d=>svg('<path d="'+d+'"/>'));
+const sceneryMarks=[
+ "M16 29V8m0 12L4 12l4 9-3 3 11-2 11 2-3-3 4-9-8 4-4-13-4 13",
+ "M3 5q13 4 26 0M5 9h22M9 9v14m14 0V9M5 14h22M9 23h14M6 26h20M3 29h26",
+ "M3 13 16 4l13 9H3m4 1v13h18V14M16 14v13M7 19h18M4 28h24",
+ "M5 4h22M8 4v11m16 0V4M12 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0M8 15l8 4 8-4m-8 4v5l-6 5m6-5 6 5",
+ "M4 21h24l-6 5H10zM16 21Q4 17 13 8l2 6 5-11q12 16-4 18",
+ "M16 29V14Q7 6 4 14m12 0Q24 4 28 12M16 14Q12 5 17 3m-1 11Q6 20 3 16m13-2q7 8 13 2",
+ "M5 23h22l-3-5V12a8 8 0 0 0-16 0v6zM13 26q3 5 6 0M7 18h18",
+ "M3 18h26l-6 7H9zM16 18V4m-4 3h8v8h-8zM6 28h20",
+ "M3 18q13 4 26 0-3 11-13 11T3 18M9 15Q4 10 10 5m6 10Q11 9 17 3m6 12q-5-5 1-10",
+ "M3 12 16 4l13 8H3m3 0v16h20V12M9 16h14v12H9zM13 16v12m6 0V16",
+ "M3 28h26M6 28V12h20v16M3 12h26M10 12V5h12v7M16 6v3h3M10 17h12m-12 5h12",
+ "M4 29V11h10v18M14 29V4h13v25M8 15h2m-2 5h2m9-11h4m-4 5h4m-4 5h4m-4 5h4",
+ "M6 29V3m1 3q6-4 11 0t10 0l-4 6 4 6q-5 4-10 0T7 18",
+ "M4 28 14 8h4l10 20M3 7h26M9 7v11M23 7v11M12 24h8M14 18h4"
+].map(d=>svg('<path d="'+d+'"/>'));
+if(window.GmsPersona)addGuests();
 function role(root,index,small){
  const $=s=>root.querySelector(s),player=$(".paper-actor"),pic=player.querySelector("img"),still=player.querySelector("canvas");
  const action=$(".paper-action"),toggle=$(".paper-pause");
@@ -47,7 +86,7 @@ function role(root,index,small){
  function idle(){
    clearTimeout(timer);act=false;
    root.classList.remove("performing");
-   pic.src=actorDir+rec.id+".gif?v=5";
+   pic.src=actorOf(rec.id)+".gif?v=5";
    pic.onload=sync;
    sync();
  }
@@ -60,27 +99,30 @@ function role(root,index,small){
      still.hidden=true;pic.hidden=false;
      timer=setTimeout(idle,rec.ms);
    };
-   pic.src=actorDir+rec.id+"-act.gif?v=5";
+   pic.src=actorOf(rec.id)+"-act.gif?v=5";
    pic.onerror=()=>{pic.onerror=null;idle()};
  }
  function display(n){
   rec=cast[n];index=n;
   root.dataset.guest=rec.id;
   GmsPaper.codex(root);
-  GmsPaper.decorate(root,index);
+  GmsPaper.decorate(root,index,-1,rec.backdrop);
   action.innerHTML=marks[n]+"<span>"+rec.action+"</span>";
-  player.setAttribute("aria-label",rec.name+"，"+rec.action);
+  player.setAttribute("aria-label",rec.name+L("，",", ")+rec.action);
   player.title=rec.action;
   const entry=$(".paper-entry-link");
-  if(small){entry.href="index.html#theatre-"+rec.id;entry.textContent="翻頁劇場　›"}
+  if(small){entry.href="index.html#theatre-"+rec.id;entry.textContent=L("翻頁劇場　›","Page theatre ›")}
   else{
-   entry.href="entities.html#"+rec.id;
-   entry.textContent="查閱"+rec.name+"圖鑑　›";
+   entry.href=n<original&&lately.has(rec.id)?"show-013.html":"entities.html#"+rec.id;
+   entry.textContent=n>=original?L("查閱"+rec.name+"圖鑑　›","View "+rec.name+" in the guide ›"):lately.has(rec.id)?GmsLang.L("看她的動畫演出　›","See her move ›"):"查閱"+rec.name+"圖鑑　›";
    $(".b-name").textContent=rec.name;$(".b-seal").textContent=rec.seal;
    $(".b-fact").textContent=rec.fact;
    $(".b-place").textContent=rec.scene;
-   $(".b-page").textContent="第"+nums[n]+"折";
-   GmsArt.brush($(".b-ink"),rec.name,"t",true,34);
+   $(".b-page").textContent=L("第"+nums[n]+"折","Act "+(n+1));
+   const latin=n>=original&&GmsLang.en;
+   root.classList.toggle("persona-en",latin);
+   root.classList.toggle("persona-long",!latin&&rec.name.length>5);
+   if(!latin)GmsArt.brush($(".b-ink"),rec.name,"t",true,34);
    $(".stamp-face").innerHTML=marks[n];
    root.querySelectorAll(".cast-list button").forEach((el,i)=>el.setAttribute("aria-pressed",String(i===n)));
   }
@@ -129,17 +171,36 @@ function buttons(){
 }
 function insert(panel,p,r){
  currentPocket=null;
+ delete panel.dataset.waitingGuest;
  if(p!=="entities")return;
  const i=cast.findIndex(a=>a.id===r.id);
- if(i<0)return;
+ if(i<0){
+  if(!window.GmsPersona&&r.id){
+   loadGuests().then(ready=>{
+    if(ready&&panel.isConnected&&panel.dataset.waitingGuest===r.id)insert(panel,p,r);
+   });
+   panel.dataset.waitingGuest=r.id;
+  }
+  return;
+ }
  const el=document.createElement("section");
  el.className="paper-theatre pocket";
- el.setAttribute("aria-label",cast[i].name+"的立體書");
+ el.setAttribute("aria-label",L(cast[i].name+"的立體書",cast[i].name+" pop-up book"));
  el.innerHTML=artwork(false)+'<div class="pocket-tools">'+buttons()+'<button type="button" class="paper-pause"></button></div>';
  panel.querySelector(".detail-badges").after(el);
  currentPocket=role(el,i,true);
 }
-let currentPocket;
+let currentPocket,loading;
+function loadGuests(){
+ if(!loading)loading=new Promise(resolve=>{
+  const script=document.createElement("script");
+  script.src="js/persona-013.js?v=v013-persona3";
+  script.onload=()=>{addGuests();resolve(true)};
+  script.onerror=()=>{loading=null;script.remove();resolve(false)};
+  document.head.append(script);
+ });
+ return loading;
+}
 /* Each segment of the turning sheet is tangent to its two neighbours. The
    changing arc length is integrated from the bound edge to the free corner. */
 function binder(root){
@@ -182,14 +243,44 @@ function home(root){
    <button type="button" class="leaf-next" aria-label="下一頁" title="下一頁">›</button>
  </div>
  <div class="book-tools">${buttons()}</div>
- <nav class="cast-list" aria-label="翻到角色所在的一頁"></nav>`;
+ <div class="cast-groups" role="group" aria-label="${L("人物分類","Cast categories")}"></div>
+ <nav id="theatre-cast" class="cast-list" aria-label="翻到角色所在的一頁"></nav>`;
  GmsArt.title($("h2"));
- const tabs=$(".cast-list");
+ const tabs=$(".cast-list"),filters=$(".cast-groups");
+ const labels=[L("全部","All"),L("舊識","Old friends"),L("旅途相逢","On the road"),L("異界來客","Visitors"),L("刀兵行伍","Soldiers"),L("神鬼首領","Bosses")];
+ const group=i=>i<original?1:i<36?2:i<44?3:i<50?4:5;
+ let selected=0,visible=[];
+ function filter(value){
+  selected=value;
+  visible=[];
+  for(const [i,button] of Array.from(tabs.children).entries()){
+   button.hidden=!!value&&group(i)!==value;
+   if(!button.hidden)visible.push(i);
+  }
+  Array.from(filters.children).forEach((button,i)=>button.setAttribute("aria-pressed",String(i===value)));
+ }
+ function adjacent(step){
+  const at=visible.indexOf(pending??n);
+  if(at<0)return step>0?visible[0]:visible.at(-1);
+  return visible[(at+step+visible.length)%visible.length];
+ }
+ labels.forEach((label,i)=>{
+  const button=document.createElement("button");
+  button.type="button";button.textContent=label;
+  button.setAttribute("aria-controls","theatre-cast");
+  button.onclick=()=>{
+   filter(i);
+   if(!visible.includes(n)||busy)jump(visible.includes(n)?n:visible[0]);
+   else updateIndexScroll();
+  };
+  filters.append(button);
+ });
  for(const [i,r] of cast.entries()){
   const tab=document.createElement("button");
-  tab.type="button";tab.innerHTML='<img class="miniature" alt="" draggable="false" loading="lazy" src="'+actorDir+r.id+'-seal.gif"><span>'+r.name+'</span>';
+  tab.type="button";tab.innerHTML='<img class="miniature" alt="" draggable="false" loading="lazy" src="'+actorOf(r.id)+'-seal.gif"><span>'+r.name+'</span>';
   tab.onclick=()=>jump(i);tabs.append(tab);
  }
+ filter(0);
  const stage=$(".pop-stage"),fold=$(".fold-book"),open=$(".open-volume");
  const rng=GmsArt.seed(13287);
  for(let i=0;i<25;i++){
@@ -209,6 +300,7 @@ function home(root){
    }
  }
  function updateIndex(m){
+  if(selected&&group(m)!==selected&&pending===null)filter(group(m));
   n=m;stageRole.display(n);
   updateIndexScroll();
  }
@@ -242,12 +334,12 @@ function home(root){
    if(location.hash!==hash)try{history.replaceState(null,"",hash)}catch{}
   }
   if(closed){updateIndex(i);shut(false);return}
-  if(i===n)return;
+  if(i===n){updateIndexScroll();return}
   lift();busy=true;
   root.classList.add("turning");
   const direction=dir||Math.sign(i-n);
   let swapped=false;
-  const preload=new Image();preload.src=actorDir+cast[i].id+".gif?v=5";
+  const preload=new Image();preload.src=actorOf(cast[i].id)+".gif?v=5";
   animate(1070,p=>{
     const u=ease((p-.21)/.54);
     crease(p<.5?ease(p/.28):1-ease((p-.68)/.32));
@@ -282,13 +374,19 @@ function home(root){
  }
  fold.onclick=()=>shut(!closed);
  open.onclick=()=>shut(false);
- $(".leaf-prev").onclick=()=>jump(n-1,true,-1);
- $(".leaf-next").onclick=()=>jump(n+1,true,1);
+ $(".leaf-prev").onclick=()=>jump(adjacent(-1),true,-1);
+ $(".leaf-next").onclick=()=>jump(adjacent(1),true,1);
  root.addEventListener("keydown",e=>{
   if(root.classList.contains("showing"))return;
   const d=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
   if(!d||e.altKey||e.metaKey||e.ctrlKey)return;
-  e.preventDefault();const i=(n+d+cast.length)%cast.length;
+  e.preventDefault();
+  if(filters.contains(e.target)){
+   const buttons=Array.from(filters.children);
+   buttons[(buttons.indexOf(e.target)+d+buttons.length)%buttons.length].focus();
+   return;
+  }
+  const i=adjacent(d);
   if(tabs.contains(e.target))tabs.children[i].focus({preventScroll:true});
   jump(i,true,d);
  });
@@ -297,7 +395,7 @@ function home(root){
   if(e.pointerId!==touch?.id)return;
   const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;
   if(Math.abs(dx)>Math.max(32,Math.abs(dy)*1.4)){
-   ignoreClick=performance.now()+400;jump(n-Math.sign(dx),true,-Math.sign(dx));
+   ignoreClick=performance.now()+400;jump(adjacent(-Math.sign(dx)),true,-Math.sign(dx));
   }
  };
  stage.onpointercancel=stage.onpointerleave=()=>{touch=null;stage.style.setProperty("--pan","0px")};
@@ -325,11 +423,16 @@ function home(root){
  };
  function restore(){
    if(!/^#theatre(?:-|$)/.test(location.hash))return;
-   if(n!==pick())jump(pick(),false);
+   if(n!==pick()||busy)jump(pick(),false);
    requestAnimationFrame(()=>{root.scrollIntoView({block:"start"});lift()});
  }
  updateIndexScroll();
- function updateIndexScroll(){const el=tabs.children[n];tabs.scrollLeft=el.offsetLeft+(el.offsetWidth-tabs.clientWidth)/2}
+ function updateIndexScroll(){
+  const el=tabs.children[n];
+  if(el.hidden)return;
+  tabs.scrollLeft=el.offsetLeft+(el.offsetWidth-tabs.clientWidth)/2;
+  tabs.scrollTop=el.offsetTop+(el.offsetHeight-tabs.clientHeight)/2;
+ }
  crease(1);
  const observer=new IntersectionObserver(([entry])=>{
    root.classList.toggle("offstage",!entry.isIntersecting);

@@ -97,7 +97,7 @@
      }
      const buttons=[...document.querySelectorAll(".route-knots button")],at=buttons.findIndex(b=>b.getAttribute("aria-pressed")==="true");
      const rest=buttons.slice(at+1).concat(buttons.slice(0,at)),dest=rest.find(b=>!b.classList.contains("won"))||rest[0];
-     if(dest)return {name:"試煉地圖",tip:"拖著我放到地名上，就能換島。"+(!dest.classList.contains("won")?"下一枚朱印可以去「"+dest.textContent+"」找。":"八座島都收齊了，可以再挑一場。"),label:"前往"+dest.textContent,act:()=>{dest.click();direct($("#voyage"));}};
+     if(dest)return {name:"試煉地圖",tip:"拖著我放到地名上，就能換島。"+(!dest.classList.contains("won")?"下一枚朱印可以去「"+dest.textContent+"」找。":"九座島都收齊了，可以再挑一場。"),label:"前往"+dest.textContent,act:()=>{dest.click();direct($("#voyage"));}};
    }
    if(detail){
      const name=detail.querySelector("h2").textContent,find=s=>view.querySelector(s);

@@ -5,27 +5,29 @@ const root=document.querySelector("#voyage");
 if(!root)return;
 const {seed,brush,glow,box,line,board}=GmsArt;
 const routes=GmsJourney.routes;
-const path="assets/tales/0.1.2/isles/";
+const path="assets/tales/0.1.2/isles/",art=name=>(name==="moon"?"assets/curseforge/0.1.3/isles/":path)+name+".gif";
 const places=[
- ["story","百物語","怪談","在講台召喚青行燈，練習從鬼手中掙脫，或擊亮灰燈收回怪談。","#69e3fa"],
+ ["story","百物語","怪談","帶著百物語青燈按一次，青行燈就來。練習從鬼手中掙脫，或擊亮灰燈收回怪談。","#69e3fa"],
  ["street","常夜遊郭","花街","戴上能面潛入花街，沿發亮的蛛絲找出支撐絡新婦的蛛足。","#ff8784"],
  ["omine","大峰奧駈","修驗","借山道的木樁擋住後鬼的水鏈，再把兩鬼引到同一圈注連繩裡。","#77ded1"],
  ["kofun","黃泉橫穴","古墳","帶著銅鏡進入石室，將埴輪守衛胸前射出的光束反射回去。","#c1f6d8"],
- ["hall","冥府琴殿","冥府","在冥殿敲響音階盒，利用石柱躲避俄耳甫斯的音刃。","#dfa4ff"],
+ ["hall","冥府琴殿","冥府","點一下冥殿的音階盒，或帶冥河斷弦琴開戰。利用石柱躲避俄耳甫斯的音刃。","#dfa4ff"],
  ["dawn","初光","初光","在露天平地打開宇宙蛋。找出蓄光的光稜，逐層擊破法涅斯的光幕。","#ffdd80"],
  ["war","古戰場","戰場","八幡失格大鎧衝鋒時，避開刀路，等他失衡後再出手。","#ff8053"],
- ["drum","應援團","祭典","在標靶旁擺好紅白羊毛，跟著太郎丸的應援棒練習三三七拍子。","#ffbb73"]
+ ["drum","應援團","祭典","吹響三三七應援哨，團長就到。跟著太郎丸的應援棒練習三三七拍子。","#ffbb73"],
+ ["moon","竹取","月宴","帶著竹取路引，對主世界的竹子使用。走過石橋，輝夜在月下等你。","#d9efac"]
 ];
 if(GmsLang.en){
  const english=[
-  ["Hundred Tales","Build a lantern altar. Escape the giant hand and return an escaped tale to its lamp."],
+  ["Hundred Tales","Use the Lantern of a Hundred Tales once to call Aoandon. Escape the giant hand and return an escaped tale to its lamp."],
   ["Lantern Street","Enter the theatre district in a Noh mask. A gleaming thread gives away the leg holding Jorogumo up."],
   ["Omine","Catch Goki’s chain on a post. Draw both guardians into the roped ground."],
   ["The Mound","Bring a bronze mirror into the burial chamber and return the guardian’s beam."],
-  ["Orpheus","Play the note block in the Nether hall. Duck behind pillars to avoid blades of sound."],
+  ["Orpheus","Touch the note block in the Nether hall, or bring the Broken Lyre. Duck behind pillars to avoid blades of sound."],
   ["First Light","Use a cosmic egg under open sky. Seek the charging prism to break Phanes’ veils."],
   ["Battlefield","Sidestep the charge. Strike the instant the armour loses its balance."],
-  ["Cheer Squad","Set red and white wool beside a target. Follow Taro-maru’s batons in groups of three, three and seven."]
+  ["Cheer Squad","Blow the Rally Whistle and the captain arrives. Follow Taro-maru’s batons in groups of three, three and seven."],
+  ["Kaguya","Use the Bamboo Pass on bamboo in the Overworld. Cross the stone bridge. She waits under the moon."]
  ];
  places.forEach((p,i)=>{p[1]=english[i][0];p[3]=english[i][1]});
 }
@@ -148,21 +150,22 @@ function engrave(i){
  root.style.setProperty("--aura",hue);
  $(".voyage-heading .book-sr").textContent=title;
  if(!GmsLang.en)brush(glyph,title,"t",false,30);brush(seal,stamp,"p",true);
+ if(i===8){const s=seal.getContext("2d"),w=seal.width,h=seal.height;s.globalCompositeOperation="destination-over";s.fillStyle="#b3262f";s.fillRect(1,0,w-2,h);s.fillRect(0,1,w,h-2);s.globalCompositeOperation="source-over"}
  root.style.setProperty("--length",title.length);
  $(".captain").textContent=route.name;
  $(".directions").textContent=desc;
  const play=$(".go-tale");
- play.querySelector("img").src="assets/curseforge/0.1.2/icons/"+(i===0?"hyaku_paper_lantern":route.icon)+".png";
+ play.querySelector("img").src=route.icon.includes("/")?route.icon:"assets/curseforge/0.1.2/icons/"+(i===0?"hyaku_paper_lantern":route.icon)+".png";
  play.href=i===0?"#tale-summon":"#"+route.id;
  play.querySelector("span").textContent=i===0?"進入百物語":"進入試煉";
  let guide=$(".isle-lesson");
  if(!guide){guide=document.createElement("a");guide.className="isle-lesson";$(".passage").append(guide)}
- guide.href="guide.html#"+["blue","web","mountain","mound","music","egg","field","drum"][i];
+ guide.href=i===8?"guide.html#meet-kaguya":"guide.html#"+["blue","web","mountain","mound","music","egg","field","drum"][i];
  guide.textContent=[2,3,6].includes(i)?GmsLang.L("尋路教學","Find it"):GmsLang.L("召喚教學","Summon");
  const entry=$(".go-entry"),world=route.more.find(v=>v[1].startsWith("world."));
- entry.href=world?world[1]:"entities.html#"+route.id;
- entry.textContent=world?"地點圖鑑":"首領圖鑑";
- $(".locus").textContent=["壹","貳","參","肆","伍","陸","柒","捌"][i];
+ entry.href=world?world[1]:i===8?"show-013.html":"entities.html#"+route.id;
+ entry.textContent=i===8?GmsLang.L("動畫演出","See her move"):world?"地點圖鑑":"首領圖鑑";
+ $(".locus").textContent=["壹","貳","參","肆","伍","陸","柒","捌","玖"][i];
  for(const [k,b] of knots.entries()){
     b.setAttribute("aria-pressed",String(k===i));
     isles[k].setAttribute("aria-label",k===i?GmsLang.L("進入","Enter ")+title:places[k][1]);
@@ -191,7 +194,7 @@ for(const [i,[name,title]] of places.entries()){
  b.type="button";b.append(stamp,document.createTextNode(title));b.onclick=()=>choose(mod(i-selected+4)-4);
  $(".route-knots").append(b);knots.push(b);
  const isle=document.createElement("button"),im=new Image();
- im.src=path+name+".gif";im.alt="";im.draggable=false;
+ im.src=art(name);im.alt="";im.draggable=false;
  isle.append(im);isle.type="button";isle.tabIndex=-1;isle.className="floating";
  isle.onclick=e=>{
    if(performance.now()-take<230&&take)return;

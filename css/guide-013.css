@@ -1,0 +1,94 @@
+[data-catalog="items"] .guide-food {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: .4rem;
+  font-size: .85rem;
+  font-weight: normal;
+  color: inherit;
+  text-underline-offset: .2em;
+}
+#catalog-detail .guide-motion img {
+  display: block;
+  width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#catalog-detail .guide-range {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: inherit;
+}
+#catalog-detail .guide-range span { white-space: nowrap }
+#catalog-detail .guide-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+  margin: .9rem 0;
+}
+#catalog-detail .guide-row strong {
+  font-size: .9rem;
+  padding-right: .4rem;
+}
+#catalog-detail .guide-link,
+#catalog-detail .guide-row summary {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 3px;
+  border: 1px solid #93774980;
+  border-radius: 5px;
+  background: #ae90501a;
+  color: inherit;
+  cursor: pointer;
+  font-size: .85rem;
+  text-decoration: none;
+  text-align: center;
+}
+#catalog-detail .guide-link img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#catalog-detail .guide-link[aria-current="true"],
+#catalog-detail .guide-link:is(:hover,:focus-visible),
+#catalog-detail .guide-row summary:is(:hover,:focus-visible) {
+  outline: 2px solid currentColor;
+  z-index: 2;
+}
+#catalog-detail .guide-row details { display: contents }
+#catalog-detail .guide-row summary { font-size: 1.3rem; list-style: none }
+#catalog-detail .guide-row details[open] summary { order: 1 }
+#catalog-detail .guide-row details[open] summary { transform: rotate(45deg) }
+@media (min-width: 741px) and (hover: hover) {
+  #catalog-detail .guide-link img + span {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 10rem;
+    background: #29241c;
+    color: #fff6dd;
+    padding: .3rem .55rem;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  #catalog-detail .guide-link:is(:hover,:focus-visible) img + span { display: block }
+}
+@media (max-width: 740px), (hover: none) {
+  #catalog-detail .guide-link {
+    flex-direction: column;
+    width: 5rem;
+    align-self: stretch;
+    font-size: .78rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+}

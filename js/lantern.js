@@ -44,7 +44,7 @@ function lantern(x,y,k,lit,a){
  }
 }
 const stories=[
- ['召喚條件','在講台周圍放至少五個靈魂燈籠或藍色蠟燭方塊。蹲下，用主手右鍵點講台。','觀看巨鬼出招','在講台召喚青行燈','靈魂燈籠和藍色蠟燭可以混用。蠟燭以方塊計算，在同一格疊放多支仍只算一個。','放好至少五個方塊後，蹲下用主手右鍵點講台。開戰後，場邊會出現木框紙燈，先記住它們的位置。','旅途中也會遇到說書人澪燈。完成她的委託，有機會拿到百物語殘頁。',7,'練習擺放燈籠','index.html#aoandon_boss'],
+ ['召喚條件','帶著百物語青燈，對空按一次使用鍵。想照舊搭祭壇，就在講台周圍放五個靈魂燈籠或藍色蠟燭方塊，蹲下再點。','觀看巨鬼出招','召喚青行燈','百物語青燈用螢光墨囊、紙、藍色染料各一份合成。對空按一次，青行燈現身才會扣掉。','自己搭的講台祭壇也還能用，靈魂燈籠和藍色蠟燭可以混搭。開戰後，場邊會出現木框紙燈，先記住它們的位置。','旅途中也會遇到說書人澪燈。完成她的委託，有機會拿到百物語殘頁。',7,'練習擺放燈籠','index.html#aoandon_boss'],
  ['鬼手掙脫','被鬼手舉起時，朝手指連續揮擊。趁鬼手還沒往下摔，掙開它的手掌。','揮擊掙脫','被抓住時如何掙脫','鬼手會從腳下鑽出。被舉到半空後，立刻朝手指連續揮擊。','魂火越來越密，碎砂聲的音調越來越高，表示鬼手正在鬆開。繼續揮擊，直到鬼手落下。','本頁用四次點擊模擬掙脫。遊戲中持續揮擊即可。',4,'青行燈圖鑑','entities.html#aoandon_boss'],
  ['燈火機制','找出燈芯變灰、頂端冒出青焰的紙燈。趁怪談仍在場，靠近並朝燈芯揮擊。','擊亮灰燈','辨認灰燈與反擊時機','戰場周圍最多會出現六盞木框紙燈。每當怪談現身，對應的紙燈會熄滅，頂端冒出一縷青焰。','靠近灰燈並朝它揮擊。燈芯重新亮起時，怪談會被收回，澪燈也會短暫失去平衡。','這項機制只適用於戰場的木框紙燈。召喚時擺放的燈籠和蠟燭沒有這個作用。',7,'戰鬥演練','index.html#aoandon_boss'],
  ['戰利品','戰後可取得怪談抄本、兩盞小紙燈籠、青行燈的眼鏡和三至五張百物語殘頁。','查看抄本用途','怪談抄本與百物語殘頁','使用怪談抄本會向前捲起紙頁風暴，每本只能使用一次。','在合成格中放入一本書和四張百物語殘頁，任意排列即可再做一本抄本。','將小紙燈籠放在書櫃或擺了書的講台旁，偶爾會有青焰飛向書頁。',3,'怪談抄本配方','recipes.html#kaidan_codex']
@@ -52,7 +52,7 @@ const stories=[
 const results=[null,['掙脫成功','鬼手鬆開後就能恢復行動，避開下摔。','重新練習'],['反擊時機','燈芯轉回暖色，怪談被收回。趁澪燈失去平衡時反擊。','重新練習']]
 if(GmsLang.en){
  const lines=[
-  ['Summoning','Surround a lectern with five soul lanterns or blue candle blocks. Sneak and use it with your main hand.','Watch the giant','Call Aoandon','Lanterns and blue candles can be mixed. Multiple candles on a single block count as one.','Place lights on the four diagonal corners and one two blocks farther out. Watch for the framed paper lamps when combat begins.','Meet Miodo on your travels. Her errands can reward torn pages.','Watch placement'],
+  ['Summoning','Use the Lantern of a Hundred Tales once toward the sky. To build the altar instead, put five soul lanterns or blue candle blocks around a lectern, then sneak and use it.','Watch the giant','Call Aoandon','Craft the token from a glow ink sac, paper and blue dye. It is spent only when Aoandon appears.','The lectern altar still works, and lanterns and blue candles can be mixed. Watch for the framed paper lamps when combat begins.','Meet Miodo on your travels. Her errands can reward torn pages.','Watch placement'],
   ['Escape the hand','Strike the fingers as soon as the giant grabs you. Escape before it slams you down.','Strike the hand','Break the grip','The hand bursts from beneath your feet. Strike its fingers immediately.','When the flames gather and the sound rises, the grip is weakening. Keep attacking.','Practise with four clicks here. In combat, keep swinging.','Aoandon entry'],
   ['Relight a lamp','Find the grey wick with a blue flame. Hit the lamp while its tale is loose.','Relight','Read the flames','Up to six wooden lamps appear. Each escaping tale darkens one lamp.','Hit the matching lamp. It will swallow the tale, leaving Miodo momentarily off balance.','Only the framed lamps on the battlefield do this. The lights used to call her have a different purpose.','Practice'],
   ['Loot','Find a Kaidan Codex, two small paper lanterns, glasses and three to five torn leaves.','Read about the codex','Pages and the codex','The codex releases a storm of pages in front of you. Each copy works once.','Combine a book and four torn leaves in any pattern to craft another.','Place a paper lantern near a bookshelf or a lectern holding a book. Watch for blue flames.','Codex recipe']

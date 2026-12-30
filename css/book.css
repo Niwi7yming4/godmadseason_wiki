@@ -212,7 +212,7 @@
 .paper-theatre .paper-entry-link{color:var(--rice);letter-spacing:.06em;min-height:42px}
 .paper-entry-link:hover{box-shadow:inset 0 -1px #f1ab64}
 .cast-list{
- display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative;max-width:1200px;
+ display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;max-width:1200px;
  margin:auto;border-top:1px solid var(--line);padding-bottom:14px;
 }
 .paper-theatre .cast-list button{
@@ -269,7 +269,7 @@
  .b-place:before{display:none}
  .paper-theatre :is(.leaf-prev,.leaf-next){top:36%}
  .leaf-prev{left:0}.leaf-next{right:0}
- .cast-list{grid-template-columns:repeat(9,1fr)}
+ .cast-list{grid-template-columns:repeat(11,1fr)}
  .paper-theatre .cast-list button{font-size:13px}
  .book-tools{margin-bottom:17px}
 }

@@ -57,6 +57,7 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 腐化與餓鬼|Corruption & hungry ghosts
 衛士與傀儡|Guards & puppets
 首領祭壇與世界|Boss sites & altars
+首領據點與世界|Boss sites & world
 已收藏|Bookmarked
 澪燈的立體書|Miodo’s pop-up book
 紙芝居・雪夜回信|Kamishibai · A Winter Letter
@@ -108,6 +109,7 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 一張殘頁|a torn leaf
 查回它的用途。| to its uses.
 在講台周圍放至少五個靈魂燈籠或藍色蠟燭方塊。蹲下，用主手右鍵點講台。|Place five soul lanterns or blue candle blocks around a lectern. Sneak and use it with your main hand.
+帶著百物語青燈，對空按一次使用鍵。想照舊搭祭壇，就在講台周圍放五個靈魂燈籠或藍色蠟燭方塊，蹲下再點。|Use the Lantern of a Hundred Tales once toward the sky. To build the altar instead, put five soul lanterns or blue candle blocks around a lectern, then sneak and use it.
 玫瑰橫攔勾腕，反向旋柄纏肩，抽身帶倒|Catch the wrist with the rose, turn the shaft around the shoulder and pull away.
 抬手撥枝，腕被帶高，扭身跪地|The wrist rises while brushing the branch away. A twist brings the defender to one knee.
 左鏡壓手，從盾緣內跨，右劍直貫|Pin the hand with the mirror, step inside the rim and thrust with the sword.
@@ -276,6 +278,7 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 挑戰地點|Where to find them
 神明、首領與生態|Gods, bosses and creatures
 旅人澪燈在村裡收故事。想跟她交手，先在講台旁點好五盞燈。|Miodo collects tales in villages. To challenge her, arrange five lights around a lectern.
+旅人澪燈在村裡收故事。想跟她交手，帶一盞百物語青燈，對空按一次就好。|Miodo collects tales in villages. To challenge her, use a Lantern of a Hundred Tales once toward the sky.
 演練召喚|Practise summoning
 道具、符生與建材|Items, symbionts and blocks
 還缺哪一件？在工作台點選手邊已有的材料。同一種材料會一起標記，備齊後成品會亮起。|Tick the ingredients you have. Matching slots light up and the result appears when you have everything.
@@ -371,6 +374,17 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 夏夜祭拍|Summer festival
 跟著拍手|Clap along
 跟太郎丸一起打拍子。拍到最後一下，記得蹲下。|Keep time with Taro-maru. Crouch on the final beat.
+竹取路引|Bamboo Pass
+輝夜|Kaguya
+月宴|Moon Feast
+竹下望月|Moon over bamboo
+向她行禮|Bow to her
+帶著竹取路引去找她。金竹每打中你一次就長一節，擋得乾淨，竹節才會斷。|Take the Bamboo Pass to find her. Her stalk grows each time it hits you. A clean block breaks a joint.
+鬼相紅葉|Momiji, Unbound
+鬼化|Oni form
+紅葉焚風|Burning maples
+舉刀相迎|Raise your blade
+把紅葉鬼女逼到第二型態，刀會從她的右臂長出來。留意背後那隻楓葉靈手。|Push Kijo Momiji into her second form and the blade grows from her right arm. Mind the maple spirit hand behind her.
 大天狗收扇再展翼。右側扇面在胸前合攏，舉到頭頂時重新打開。|Daitengu folds his fan against his chest, then opens it overhead as his wings spread.
 九尾向前撲，兩臂張開。看右側的金邊袖口、斜襟與分開的裙襬。兩邊都以衣裝為中心。|The Nine-Tails lunges. Look for the gold cuffs, crossing collar and divided hem on the right.
 第一形態的伊邪那美同時抬臂。右側的金冠、交領和兩道長袖隨轉身展開。兩版依人物高度對齊。|Izanami raises both arms. Watch the crown, collar and long sleeves in the new version on the right.
@@ -391,6 +405,14 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 神的瘋狂時節|God’s Mad Season
 神的瘋狂時節首頁|God’s Mad Season home
 官方百科　·　0.1.2|Official Wiki · 0.1.2
+官方百科　·　0.1.3|Official Wiki · 0.1.3
+竹取月宴 0.1.3|The Moon Feast 0.1.3
+0.1.3 竹取月宴|0.1.3 The Moon Feast
+食事篇|Dining
+召喚篇|Summoning
+減負篇|Less trouble
+動畫演出|Animations
+封面典藏|Cover gallery
 神的瘋狂時節　·　Minecraft 1.20.1　/　Forge|God’s Mad Season · Minecraft 1.20.1 / Forge
 主要分類|Navigation
 試煉地圖|Trials
@@ -424,7 +446,7 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 像素字授權|Unifont licence
 芫荽授權|Iansui licence
 首領試煉|Boss trials
-八處試煉|Eight trials
+九處試煉|Nine trials
 上座島|Previous island
 上一座島|Previous island
 下一座島|Next island
@@ -555,6 +577,7 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 異獸遭遇地|Creature haunts
 聚落|Settlements
 首領祭壇|Boss altars
+首領據點|Boss sites
 地牢|Dungeons
 特殊維度|Dimensions
 世界天象|World events
@@ -607,6 +630,16 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 修正|Fixed
 全部|All
 全部展開|Expand all
+主手持環，或主手留空、副手裝環，以腿使兵。|Hold the ring in your main hand, or leave it empty with the ring in your off hand, and fight with your legs.
+代號|ID
+取得方式|How to get
+查看真刀配方|View recipe
+獨立活體妖刀。五段連斬、餓鬼協戰、技能切換與飢餓／魂魄機制。|A living demon blade: five-hit combos, hungry ghosts at your side, switchable skills, and a hunger and soul gauge.
+荷魯斯與賽特雙面刃的賽特型態。|The Set side of the two-faced blade of Horus and Set.
+共生體寄入原版斧後的戰鬥招式。|Moves for a vanilla axe that hosts a symbiont.
+共生體寄入原版三叉戟後的戰鬥招式。|Moves for a vanilla trident that hosts a symbiont.
+共生體寄入原版劍後的戰鬥招式。|Moves for a vanilla sword that hosts a symbiont.
+修驗・天狗飛緣索的鉤頭招式設定。|Hook moves for the Tengu Flying Tether.
 全部收起|Collapse all
 清除|Clear
 物品|Items
@@ -642,6 +675,65 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 俄耳甫斯|Orpheus
 八幡失格大鎧|Hachiman
 `);
+add(`互動設施與裝飾|Interactive blocks and decorations
+吉原建材|Yoshiwara building materials
+常世建材|Tokoyo building materials
+溫泉設施|Hot spring facilities
+貨幣與福引|Currency and prize draws
+飲食|Food and drink
+黃泉建材|Yomi building materials
+砧板|Cutting board
+配方圖鑑|Recipe guide
+探索地點|Explore locations
+神話武器|Mythic weapons
+符生與寄生|Symbionts and parasites
+來源|Source
+掉落|Drops
+做成|Makes
+相關|Related
+物產|Harvest
+上桌|Dishes
+邀牠吃|Offer
+料理都收在食事篇|Find all dishes in the food guide
+展開其餘圖示|Show more icons
+收起圖示|Show fewer icons
+變體|Variants
+山林|Woodlands
+杉木林|Cedar groves
+田園牧場|Farmland
+雪坡|Snowy slopes
+溪岸|Stream banks
+山道|Mountain trails
+竹林|Bamboo groves
+花田|Flower fields
+清流|Clear streams
+淺泥灘|Mudflats
+河口|Estuaries
+近岸|Coastal waters
+岩礁|Rocky reefs
+外海|Open sea
+寒海|Cold seas
+靜水|Still waters
+深海|Deep sea
+四季|All seasons
+春|Spring
+夏|Summer
+秋|Autumn
+冬|Winter
+晝夜|Day and night
+日間|Daytime
+夜間|Night
+黃昏至夜裡|Dusk to night
+冬毛|Winter coat
+母雉|Hen
+上鞍|Saddled
+掛箱|Pack saddle
+結繭|Cocoon
+鵜繩|Fishing tether
+秋鮭|Autumn run
+黑金|Black and gold
+`);
+window.GmsGuideDictionary = entries => Object.assign(T, entries);
 function tr(s){
  if(!s||!/[一-鿿]/.test(s))return s;
  const v=s.trim();
@@ -661,7 +753,7 @@ function tr(s){
    .replace(/^第 (\d+) 卷 · 卷內第 (\d+) 篇$/,"Book $1 · Entry $2")
    .replace(/^還要放 (\d+) 個燈籠。$/,"Lights remaining · $1")
    .replace(/^放置第(\d+)盞燈$/,"Place lantern $1")
-   .replace(/^產出 (\d+) 件$/,"Makes $1").replace(/^(\d+) 件$/,"$1 items")
+   .replace(/^產出 (\d+) 件$/,"Makes $1").replace(/^1 件$/,"1 item").replace(/^(\d+) 件$/,"$1 items").replace(/^([\d.]+) 秒$/,"$1 s")
    .replace(/^動作 (\d+ \/ \d+)$/,"Move $1")
    .replace(/^首領試煉　(.+)\s+›$/,(_,t)=>"Trial · "+(T[t.trim()]||t.trim())+" ›")
    .replace(/^全文搜尋「(.*)」　›$/,(_,t)=>"Search all for “"+t+"” ›");
@@ -688,7 +780,7 @@ function linkLanguage(a){
 }
 function init(){
  if(en){
-  document.title=(document.querySelector(".stage h1")?.textContent.trim()&&tr(document.querySelector(".stage h1").textContent.trim())||"God’s Mad Season")+" · Wiki 0.1.2";
+  document.title=(document.querySelector(".stage h1")?.textContent.trim()&&tr(document.querySelector(".stage h1").textContent.trim())||"God’s Mad Season")+" · Wiki 0.1.3";
   if(document.body.dataset.page==="home")document.title="God’s Mad Season · Official Wiki";
   translate(document.body);
   new MutationObserver(changes=>{

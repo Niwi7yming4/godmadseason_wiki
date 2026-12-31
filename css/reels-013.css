@@ -1,0 +1,30 @@
+#reels {min-width:0}
+#reels .reel-banner {min-height:150px;padding-block:24px}
+#reels .reel-banner p {max-width:50em;color:#f3e5c8;line-height:1.65}
+.reel-tabs,.reel-controls,.reel-more,.reel-angles,.reel-head {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reel-tabs {margin:18px 0 12px}
+.reel-body {display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);gap:15px;align-items:start}
+.reel-pane,.reel-aside {padding:16px;min-width:0}
+.reel-pane {scroll-margin-top:88px}
+.reel-head {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-bottom:12px}
+#reels .reel-head h2 {font-size:clamp(18px,1.5vw,25px);color:#ffdf9f;line-height:1.45;margin:0;overflow-wrap:anywhere}
+#reels .reel-icon {width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+.reel-mark {color:#dba76c;min-width:26px;text-align:center}
+.reel-angles:not(:empty){margin:0 0 12px}
+#reels .mc-btn {font-size:15px;line-height:1.45;white-space:normal;min-width:0;overflow-wrap:anywhere;height:auto;padding:7px 12px;cursor:pointer}
+#reels [aria-pressed=true] {background:#493427;color:#ffe9a8;border-color:#d2a75f;box-shadow:inset 0 0 0 2px #846439}
+.reel-screen {width:100%;aspect-ratio:16/9;background:#090d1b;outline:2px solid #725335;position:relative}
+.reel-screen img,.reel-screen canvas {width:100%;height:100%;display:block;position:absolute;object-fit:contain}
+.reel-controls,.reel-more {margin-top:14px}
+.reel-controls a {margin-left:auto}
+.reel-note,.reel-small {margin:12px 0 0;line-height:1.7;color:#f3e4ce}
+.reel-small {color:#c0c5d6;font-size:14px}
+.reel-aside {padding:12px}
+.reel-query {width:100%;font:inherit;border:2px solid #8b734d;background:#090f20;color:#ffefcc;padding:10px 12px}
+.reel-query::placeholder {color:#bfc5d6}
+.reel-list {position:relative;overflow:auto;max-height:clamp(370px,57vh,670px);margin-top:10px;scrollbar-color:#927345 #131829}
+#reels .reel-list button {width:100%;display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;margin-bottom:4px;padding:7px 9px;min-height:49px}
+#reels .reel-list .reel-icon {width:30px;height:30px;flex:none}
+#reels :focus-visible {outline:2px solid #b0f1de;outline-offset:-2px}
+@media(max-width:1000px){.reel-body{grid-template-columns:minmax(0,1fr) 235px}.reel-pane{padding:12px}}
+@media(max-width:820px){.reel-body{display:flex;flex-direction:column}.reel-pane,.reel-aside{width:100%}.reel-list{max-height:320px}#reels .mc-btn{font-size:14px;padding:6px 8px}.reel-controls,.reel-tabs,.reel-angles{gap:5px}.reel-controls a{margin:0}#reels .reel-banner{padding:16px;min-height:0}}

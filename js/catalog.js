@@ -130,6 +130,11 @@
   function details(record,page){
     const out=[];
     out.push(guideDetails(record,page));
+    if (page === "entities") {
+      const guest = new Map(Object.entries({"npc_6_musashibo": "hosh2", "npc_2_chiyo": "hkom3", "npc_8_tanukichi": "hmeal2", "npc_3_ginji": "giftgj2", "aoandon": "aoandon-booknori", "yuki_onna": "yuki_onna-ice", "zashiki_warashi": "zashiki_warashi-sekihan", "kappa_sumotori": "kappa_sumotori-maki", "fox_witch": "fox_witch-inari", "shuten_doji": "shuten_doji-sake"})).get(record.id);
+      if (window.GmsGuideWild?.[record.id]) out.push('<a class="mc-btn" href="wildlife.html#'+escape(record.id)+'">'+GmsLang.L("看生態演示","Watch wildlife")+'</a>');
+      if (guest) out.push('<a class="mc-btn" href="residents.html#'+guest+'">'+GmsLang.L("看居民食堂","Watch town dining")+'</a>');
+    }
     if(page==="recipes" && record.status==="0.1.3" && record.desc && !/^產出 /.test(record.desc))
       out.push('<p class="detail-description">'+escape(record.desc)+'</p>');
     if(record.desc&&page!=="scrolls"&&page!=="recipes")out.push('<p class="detail-description">'+escape(record.desc)+'</p>');

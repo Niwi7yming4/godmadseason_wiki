@@ -7,7 +7,7 @@ const find=id=>rows.find(r=>r.id===id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const onGuide=document.body.dataset.page==="guide";
 const directory="assets/tales/0.1.2/",cf="assets/curseforge/0.1.2/";
-const paths={"^":"assets/curseforge/0.1.1/","@":directory+"landmarks/","~":directory+"play/","%":directory+"scrolls/","*":"assets/curseforge/0.1.3/tokens/","=":"assets/curseforge/0.1.3/shows/"};
+const paths={"^":"assets/curseforge/0.1.1/","@":directory+"landmarks/","~":directory+"play/","%":directory+"scrolls/","*":"assets/curseforge/0.1.3/theater/tokens/","=":"assets/curseforge/0.1.3/theater/shows/"};
 const media=src=>(paths[src[0]]?paths[src[0]]+src.slice(1):cf+src)+".gif";
 const diagram=s=>s.startsWith("+")||s.startsWith("!");
 function el(tag,cls="",text=""){

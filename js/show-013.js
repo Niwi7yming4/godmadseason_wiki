@@ -13,7 +13,7 @@
       note: "竹節張開，袖子先出來，人才站直。",
       note_en: "The stalk opens, sleeves first, then she stands.",
       link: "entities.html",
-      gif: "assets/curseforge/0.1.3/shows/kaguya_unfurl.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/kaguya_unfurl.gif",
       w: 640,
       h: 400
     },
@@ -26,7 +26,7 @@
       note: "對決之外，她會停下來看月亮。",
       note_en: "Between duels she stops for the moon.",
       link: "entities.html",
-      gif: "assets/curseforge/0.1.3/shows/kaguya_moon.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/kaguya_moon.gif",
       w: 640,
       h: 400
     },
@@ -39,7 +39,7 @@
       note: "金竹槍跟著腰轉，袖子慢半拍才落下。",
       note_en: "The spear turns with her waist; the sleeves land half a beat later.",
       link: "entities.html",
-      gif: "assets/curseforge/0.1.3/shows/kaguya_sweep.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/kaguya_sweep.gif",
       w: 640,
       h: 400
     },
@@ -52,7 +52,7 @@
       note: "舉刀、換腳、落刀，腳步帶著刀走。",
       note_en: "Raise, change feet, cut. The feet carry the blade.",
       link: "entities.html#kijo_momiji_boss",
-      gif: "assets/curseforge/0.1.3/shows/momiji_arc.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/momiji_arc.gif",
       w: 640,
       h: 400
     },
@@ -65,7 +65,7 @@
       note: "左袖遮住刀身，看肩膀才知道刀從哪邊來。",
       note_en: "The left sleeve hides the blade. Watch the shoulder.",
       link: "entities.html#kijo_momiji_boss",
-      gif: "assets/curseforge/0.1.3/shows/momiji_hidden.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/momiji_hidden.gif",
       w: 640,
       h: 400
     },
@@ -78,7 +78,7 @@
       note: "第二型態，刀從右臂長出來，背後的楓葉靈手跟著動。",
       note_en: "Second form: the blade grows from her arm and the maple spirit hand follows.",
       link: "entities.html#kijo_momiji_boss",
-      gif: "assets/curseforge/0.1.3/shows/momiji_oni.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/momiji_oni.gif",
       w: 640,
       h: 400
     },
@@ -91,7 +91,7 @@
       note: "聽聲辨位，三下敲在三個方向。",
       note_en: "He listens, then strikes three ways.",
       link: "entities.html",
-      gif: "assets/curseforge/0.1.3/shows/monk_three.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/monk_three.gif",
       w: 640,
       h: 400
     },
@@ -104,10 +104,20 @@
       note: "活塞、齒輪與砂輪連成一支，磨刀時整個人壓上去。",
       note_en: "Piston, gears and stone in one tool. He leans his weight in to grind.",
       link: "entities.html",
-      gif: "assets/curseforge/0.1.3/shows/smith_work.gif",
+      gif: "assets/curseforge/0.1.3/theater/shows/smith_work.gif",
       w: 640,
       h: 400
     },
+    {"group": "人物演出", "group_en": "Characters", "id": "yuki_onna", "title": "冰雪與幽魂・雪女・雪澄", "title_en": "Yuki Onna", "note": "暴雪迴旋", "note_en": "Blizzard turn", "link": "entities.html#yuki_onna", "gif": "assets/curseforge/0.1.3/theater/shows/yuki_onna.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "yukino", "title": "神代・雪乃", "title_en": "Kamishiro Yukino", "note": "五式連斬", "note_en": "Five forms", "link": "entities.html#kamishiro_yukino", "gif": "assets/curseforge/0.1.3/theater/shows/yukino.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "inugami", "title": "犬神", "title_en": "Inugami", "note": "三連斬", "note_en": "Triple slash", "link": "entities.html#inugami", "gif": "assets/curseforge/0.1.3/theater/shows/inugami.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "oshizu", "title": "時鐘人柱・お靜", "title_en": "Oshizu, Pillar of the Hour Bell", "note": "羽掃", "note_en": "Feather sweep", "link": "entities.html#oshizu", "gif": "assets/curseforge/0.1.3/theater/shows/oshizu.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "kugutsushi", "title": "傀儡師", "title_en": "Kugutsushi", "note": "交錯牽線", "note_en": "Crossed strings", "link": "entities.html#kugutsushi", "gif": "assets/curseforge/0.1.3/theater/shows/kugutsushi.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "samurai_puppet", "title": "武士木偶", "title_en": "Samurai Puppet", "note": "雙刀", "note_en": "Twin blades", "link": "entities.html#samurai_puppet", "gif": "assets/curseforge/0.1.3/theater/shows/samurai_puppet.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "reaper", "title": "憂鬱的社畜・黑色死神", "title_en": "Office Reaper", "note": "整理領帶", "note_en": "Straightening his tie", "link": "entities.html#office_reaper", "gif": "assets/curseforge/0.1.3/theater/shows/reaper.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "ginji", "title": "銀次", "title_en": "Ginji", "note": "醉斬", "note_en": "Drunken cut", "link": "entities.html#npc_3_ginji", "gif": "assets/curseforge/0.1.3/theater/shows/ginji.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "kagura", "title": "神樂", "title_en": "Kagura", "note": "旋身橫掃", "note_en": "Spinning sweep", "link": "entities.html#npc_4_kagura", "gif": "assets/curseforge/0.1.3/theater/shows/kagura.gif", "w": 640, "h": 400},
+    {"group": "人物演出", "group_en": "Characters", "id": "duck", "title": "拳鬥肌肉鴨", "title_en": "Buff Duck", "note": "三連拳", "note_en": "Three punches", "link": "entities.html#buff_duck_brawler", "gif": "assets/curseforge/0.1.3/theater/shows/duck.gif", "w": 640, "h": 400},
     {
       group: "召喚信物",
       group_en: "Summoning tokens",
@@ -117,7 +127,7 @@
       note: "蛋殼展開，托出光核。",
       note_en: "",
       link: "summon.html#phanes_cosmic_egg",
-      gif: "assets/curseforge/0.1.3/tokens/phanes.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/phanes.gif",
       w: 702,
       h: 252
     },
@@ -130,7 +140,7 @@
       note: "提起銅環，燈身一節節撐開。",
       note_en: "",
       link: "summon.html#aoandon_token",
-      gif: "assets/curseforge/0.1.3/tokens/aoandon.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/aoandon.gif",
       w: 702,
       h: 252
     },
@@ -143,7 +153,7 @@
       note: "吹哨，爪印旁的繫帶跟著擺。",
       note_en: "",
       link: "summon.html#taro_maru_token",
-      gif: "assets/curseforge/0.1.3/tokens/taro_maru.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/taro_maru.gif",
       w: 702,
       h: 252
     },
@@ -156,7 +166,7 @@
       note: "轉開小傘，蛛飾垂落。",
       note_en: "",
       link: "summon.html#jorogumo_token",
-      gif: "assets/curseforge/0.1.3/tokens/jorogumo.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/jorogumo.gif",
       w: 702,
       h: 252
     },
@@ -169,7 +179,7 @@
       note: "搖鈴，梅花短冊回擺。",
       note_en: "",
       link: "summon.html#yuki_onna_token",
-      gif: "assets/curseforge/0.1.3/tokens/yuki_onna.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/yuki_onna.gif",
       w: 702,
       h: 252
     },
@@ -182,7 +192,7 @@
       note: "抖開摺扇，楓葉在扇面連成一幅。",
       note_en: "",
       link: "summon.html#momiji_token",
-      gif: "assets/curseforge/0.1.3/tokens/momiji.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/momiji.gif",
       w: 702,
       h: 252
     },
@@ -195,7 +205,7 @@
       note: "提線，木偶舞刀。",
       note_en: "",
       link: "summon.html#kugutsushi_token",
-      gif: "assets/curseforge/0.1.3/tokens/kugutsushi.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/kugutsushi.gif",
       w: 702,
       h: 252
     },
@@ -208,7 +218,7 @@
       note: "拉開卷軸，露出雪字。",
       note_en: "",
       link: "summon.html#yukino_token",
-      gif: "assets/curseforge/0.1.3/tokens/yukino.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/yukino.gif",
       w: 702,
       h: 252
     },
@@ -221,7 +231,7 @@
       note: "抬印落章，印繩跟著落下。",
       note_en: "",
       link: "summon.html#reaper_token",
-      gif: "assets/curseforge/0.1.3/tokens/reaper.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/reaper.gif",
       w: 702,
       h: 252
     },
@@ -234,7 +244,7 @@
       note: "撥過金弦，斷弦一根根接上。",
       note_en: "",
       link: "summon.html#orpheus_token",
-      gif: "assets/curseforge/0.1.3/tokens/orpheus.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/orpheus.gif",
       w: 702,
       h: 252
     },
@@ -247,7 +257,7 @@
       note: "舉笛吹奏。",
       note_en: "",
       link: "summon.html#inugami_token",
-      gif: "assets/curseforge/0.1.3/tokens/inugami.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/inugami.gif",
       w: 702,
       h: 252
     },
@@ -260,7 +270,7 @@
       note: "舉起狐面，九尾展開。",
       note_en: "",
       link: "summon.html#kyuubi_token",
-      gif: "assets/curseforge/0.1.3/tokens/kyuubi.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/kyuubi.gif",
       w: 702,
       h: 252
     },
@@ -273,7 +283,7 @@
       note: "捧起陣兜，鍬形立起。",
       note_en: "",
       link: "summon.html#hachiman_yoroi_token",
-      gif: "assets/curseforge/0.1.3/tokens/hachiman_yoroi.gif",
+      gif: "assets/curseforge/0.1.3/theater/tokens/hachiman_yoroi.gif",
       w: 702,
       h: 252
     }
@@ -352,6 +362,17 @@
     )
   );
   header.append(versionLine, h1, lead);
+  const more = el("nav", "guide-links");
+  for (const [url, zh, english] of [
+    ["food-effects.html", "料理特效篇", "Food Effects"],
+    ["residents.html", "居民食堂", "Town Dining"],
+    ["wildlife.html", "山海生態", "Wildlife"]
+  ]) {
+    const a = el("a", "mc-btn", L(zh, english));
+    a.href = url;
+    more.append(a);
+  }
+  header.append(more);
 
   // 主區：戲台 + 戲單
   const theatre = el("section", "sh-theatre");

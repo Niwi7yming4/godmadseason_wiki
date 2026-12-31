@@ -409,6 +409,9 @@ add(`天照走出岩戶的那一刻，日輪化成一柄劍，烈陽沿著刃口
 竹取月宴 0.1.3|The Moon Feast 0.1.3
 0.1.3 竹取月宴|0.1.3 The Moon Feast
 食事篇|Dining
+料理特效篇|Food Effects
+居民食堂|Town Dining
+山海生態|Wildlife
 召喚篇|Summoning
 減負篇|Less trouble
 動畫演出|Animations

@@ -56,7 +56,7 @@
      entry:"應援哨的尾音還沒散，遠處的應援棒就敲了兩下。",call:"吹響三三七應援哨",
      q:"咚、咚、咚。咚、咚、咚。太郎丸高舉雙棒，最後一段要跟著打幾拍？",choices:["再打三拍","跟上七拍"],ok:1,
      hint:"團長還舉著棒子呢。聽清楚，是三、三、七。",end:"鼓點收住，團長眼眶紅了。最後七拍能跟上五拍，就足以讓他感動落淚。",more:[]},
-    {id:"take_kaguya",short:"竹取",place:"竹取之里　／　石橋盡頭",name:"竹取之君・輝夜",icon:"assets/curseforge/0.1.3/players/take_kaguya-seal.gif",start:"assets/curseforge/0.1.3/shows/kaguya_moon.gif",art:"assets/curseforge/0.1.3/shows/kaguya_sweep.gif",hue:"#dff0b2",
+    {id:"take_kaguya",short:"竹取",place:"竹取之里　／　石橋盡頭",name:"竹取之君・輝夜",icon:"assets/curseforge/0.1.3/players/take_kaguya-seal.gif",start:"assets/curseforge/0.1.3/theater/shows/kaguya_moon.gif",art:"assets/curseforge/0.1.3/theater/shows/kaguya_sweep.gif",hue:"#dff0b2",
      entry:"走過石橋，竹葉的聲音停了。輝夜收回望著月亮的目光，手裡的金竹一節節長了出來。",call:"向輝夜行禮",
      q:"金竹每打中你一次，就多長一節。要怎麼讓它變短？",choices:["退到更遠的地方","看準來勢，乾淨地擋下這一擊"],ok:1,
      hint:"竹節是你挨打時長出來的。反過來想一想。",end:"一節金竹應聲落地。等竹節全數削去，她會跪坐下來，那就是你的機會。",

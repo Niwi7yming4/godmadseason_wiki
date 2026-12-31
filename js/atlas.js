@@ -19,7 +19,7 @@
     ["戰鬥",["weapons","executions","scrolls","equipment"]],
     ["探索",["entities","world","advancements","vfx"]],
     ["製作",["items","recipes","symbionts","search"]],
-    ["竹取月宴 0.1.3",[["食事篇","food.html"],["召喚篇","summon.html"],["減負篇","ease.html"],["動畫演出","show-013.html"]]],
+    ["竹取月宴 0.1.3",[["食事篇","food.html"],["料理特效篇","food-effects.html"],["居民食堂","residents.html"],["山海生態","wildlife.html"],["召喚篇","summon.html"],["減負篇","ease.html"],["動畫演出","show-013.html"]]],
     ["版本與說明",[
       ["行旅動畫導覽","guide.html"],["版本更新","versions.html"],["歷代典藏","archive.html"],["封面典藏","covers.html"],["旅人須知","agents.html"],["我是巨人我驕傲","i-am-giant-and-proud/index.html"],["0.1.0 回歸指南","versions-0.1.0-to-0.1.2.html"]
     ]]
@@ -187,6 +187,12 @@
         }
       }else{
         entries??=Object.entries(cat).flatMap(([p,rows])=>rows.map(r=>[p,r,(r.name+" "+GmsLang.tr(r.name)+" "+r.id+" "+r.category+" "+(r.combo||[]).map(m=>m.name+" "+GmsMoves.pretty(m.name)).join(" ")).toLowerCase()]));
+        for(const [zh,en,file,topics] of [
+          ["料理特效篇","Food Effects","food-effects","第一人稱 吃飯 下廚 飲食 特殊演出 first person eating cooking"],
+          ["居民食堂","Town Dining","residents","村民 三城 掌廚 贈禮 villager gifts residents"],
+          ["山海生態","Wildlife","wildlife","野生生物 動物 赴席 野餐 餵食 水族 picnic feeding animals"]
+        ]) if((zh+" "+en+" "+topics).toLowerCase().includes(word))
+          area.append(link(GmsLang.L(zh,en),file+".html","ref-entry"));
         const matches=entries.filter(row=>row[2].includes(word)).sort((a,b)=>a[2].indexOf(word)-b[2].indexOf(word));
         for(const [p,r] of matches.slice(0,7))area.append(reference(p,r));
       }

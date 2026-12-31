@@ -264,7 +264,7 @@
       if (playing) {
         frame.append(
           makeImg(
-            "assets/curseforge/0.1.3/tokens/aoandon.gif",
+            "assets/curseforge/0.1.3/theater/tokens/aoandon.gif",
             L("提起銅環，百物語青燈燈身舒展的召喚動作", "Raising the copper ring as the Lantern of a Hundred Tales opens"),
             380,
             214

@@ -214,6 +214,9 @@
       stepsEl.append(li);
     }
     openerCopy.append(titleEl, leadEl, stepsEl);
+    const theater = el("a", "mc-btn", L("料理特效篇 · 看第一人稱演示", "Food effects · Watch in first person"));
+    theater.href = "food-effects.html";
+    openerCopy.append(theater);
 
     // 今日一品容器
     const dailyBox = el("section", "fd-daily");
@@ -482,6 +485,11 @@
       if (sub) headCopy.append(el("div", "fd-sheet-alt", sub));
       head.append(headCopy);
       sheetEl.append(head);
+      if (item.kind === "料理") {
+        const watch = el("a", "mc-btn", L("看取食與下廚演示", "Watch eating and cooking"));
+        watch.href = "food-effects.html#" + item.id;
+        sheetEl.append(watch);
+      }
 
       const hasStation = Boolean(item.station);
       const hasIngredients = Boolean(item.ingredients && item.ingredients.length);

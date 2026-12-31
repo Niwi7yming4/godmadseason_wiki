@@ -65,8 +65,8 @@ function home(){
  const upcoming=new Image();upcoming.fetchPriority='low'
  out.innerHTML='<section class="runway" aria-label="出擊坪"><div id="platform"></div><div class="route"><div class="railbar"><div><button id="allStations">全部</button><button id="mechas">機甲 <b>12</b></button><button id="beasts">巨獸 <b>16</b></button></div><span id="station"></span><div><button aria-label="上一站" id="prior">←</button><button id="rotate"></button><button aria-label="下一站" id="next">→</button></div></div><div id="rail" role="group" aria-label="出擊路線，左右鍵切換">'+order.map(k=>'<button><img draggable="false" alt="" src="'+pic(k)+'">'+short(k)+'</button>').join('')+'</div></div></section>'+
  '<div class="below"><section class="first"><img src="'+pic('iron_mecha_core')+'" alt="鐵巨人守衛核心"><div><h2>怎麼上機？</h2><p>先合成核心，再找空地組裝。跟著鐵巨人走一遍。</p></div><a class="go" href="#start">開始上機導覽 <b>→</b></a></section>'+
- '<section class="bulletin"><div><h2>0.3.1 新內容</h2><p>四隻新巨獸登場。先認動作，再挑反擊時機。</p><div class="fresh">'+['xingtian','ophanim','steam_rat','apartment'].map(k=>'<a href="#monsters/'+k+'"><img loading="lazy" alt="" src="'+pic(k)+'">'+short(k)+'</a>').join('')+'</div><p>'+link('monsters','cthulhu','克蘇魯的 12 招')+'　看懂光束、漩渦和海嘯，找出破綻。</p><p>工程拖車和拼裝骨架變大了。機甲對戰預設取消每秒共用傷害上限，單次實扣不到生命上限的 1% 也不會打斷出招。</p><a href="versions.html">查看版本更新 →</a>　<a href="archive-0.3.1.html">實機展示 →</a></div>'+
- '<div id="download" tabindex="-1"><h2>下載與版本</h2><p>Minecraft 1.20.1<br>Forge 47.4.10 以上 · Java 17</p><p>先備份世界，再確認伺服器與玩家裝的是同一版。</p><a class="go" href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">前往 CurseForge 下載 ↗</a><p><a href="versions.html#publish">核對 0.3.1 檔案 →</a>　<a href="archive.html">歷代版本 →</a></p></div></section></div>'
+ '<section class="bulletin"><div><h2>0.3.2　硬碰硬</h2><p>想看刑天和鐵巨人交手？拿開戰哨對地按右鍵，選「刑天 × 鐵巨人」。想自己上場，就帶深海信物到海邊按右鍵，喚醒克蘇魯・真身。</p><div class="jumpLinks"><a href="giants.html">巨獸圖鑑</a> <a href="true_form.html">克蘇魯・真身攻略</a> <a href="arena.html">開戰哨與競技場</a> <a href="facilities.html">設施</a> <a href="refit.html">換裝與座艙</a> <a href="turtle.html">巨龜內部</a></div></div>'+
+ '<div id="download" tabindex="-1"><h2>下載與版本</h2><a class="go" href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">前往 CurseForge 下載 ↗</a> <a class="go" href="versions.html">版本更新 →</a><p><a href="archive.html">歷代版本 →</a></p></div></section></div>'
  $('.below').append($('.first'))
  const btn=all('#rail button'),rail=by('rail'),plat=by('platform')
  let timer,onscreen=true,hover=false
@@ -305,8 +305,8 @@ window.launchPage=(c,k)=>{
  if(!$('.mast .badge')||!window.restoreMast){
   const brand=$('.brand'),nav=$('.topline nav')
   window.restoreMast={logo:brand.innerHTML,nav:nav.innerHTML}
-  $('.brand').innerHTML='<span class="badge">巨</span><span>我是巨人我驕傲<small>機甲百科　0.3.1</small></span>'
-  $('.topline nav').innerHTML=[['home','出擊坪'],['start','怎麼上機'],['frames','機甲'],['monsters','巨獸'],['recipes','合成表']].map(([id,n])=>'<a href="#'+id+'">'+n+'</a>').join('')+'<a href="#home?download">下載</a>'
+  $('.brand').innerHTML='<span class="badge">巨</span><span>我是巨人我驕傲<small>機甲百科　0.3.2</small></span>'
+  $('.topline nav').innerHTML=[['home','出擊坪'],['start','怎麼上機'],['frames','機甲'],['monsters','巨獸'],['recipes','合成表']].map(([id,n])=>'<a href="'+(id==='monsters'?'giants.html':'#'+id)+'">'+n+'</a>').join('')+'<a href="versions.html">更新</a><a href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">下載</a>'
  }
  for(const a of all('.topline nav a'))if(a.hash===(c==='home'&&q.has('download')?'#home?download':'#'+c))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  by('main').className='hangar';by('nav').innerHTML=''

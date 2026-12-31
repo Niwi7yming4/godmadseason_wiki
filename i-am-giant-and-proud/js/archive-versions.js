@@ -1,7 +1,8 @@
 const ARCHIVE_VERSIONS=[
+ {"version":"0.3.2","status":"current","classic":false,"page":"intro.html"},
  {
   "version": "0.3.1",
-  "status": "current",
+  "status": "retired",
   "classic": false,
   "page": "archive-0.3.1.html",
   "sha256": {

@@ -23,7 +23,7 @@
 .depot main :is(input,select){padding:10px 12px;min-height:46px;color:#fff1da;background:#171818;border:2px solid #746a5a;box-shadow:inset 3px 3px #05050466}
 .depot input::placeholder{color:#c6bfad}
 .depot main :is(button,.btn,.actions a,.jumpLinks a,.download){background:linear-gradient(#14151652,#100f10a1),var(--slats) center/64px;border:2px solid #101011;box-shadow:inset 2px 2px #aca79080,inset -2px -3px #060707b5;min-height:44px;padding:9px 16px;color:#fff3d8;font-weight:800;text-decoration:none;text-shadow:1px 2px #14120e;display:inline-flex;align-items:center;justify-content:center}
-.depot main :is(button:hover,button[aria-pressed=true],.download,.actions a:first-child,.jumpLinks a:first-child){color:#241a0d;text-shadow:none;background:#efb33e var(--ochre) center/100% 100%;box-shadow:inset 2px 3px #ffe39599,inset -3px -4px #6f39098c}
+.depot main :is(button:hover,button[aria-pressed=true],.download,.actions a:first-child,.jumpLinks a[aria-current="page"],.jumpLinks:not(:has([aria-current])) a:first-child){color:#241a0d;text-shadow:none;background:#efb33e var(--ochre) center/100% 100%;box-shadow:inset 2px 3px #ffe39599,inset -3px -4px #6f39098c}
 .depot .jumpLinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
 .depot :is(.banner,.story-top,.dossier,.bench,.filters,.publish,#chapters,.subnav){border:14px solid #363732;border-image:var(--steel) 8 repeat;box-shadow:0 5px 0 #090b0bd6,0 7px 16px #100e0b82;background:#252729}
 .depot :is(.banner,.story-top,.dossier){position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;isolation:isolate;margin:0;min-height:198px}
@@ -238,3 +238,26 @@
  .depot .hero:before{background:linear-gradient(0deg,#121312e8,transparent 78%)}
  .depot .banner p{max-width:19em;text-wrap:pretty}
 }
+
+.depot .proof032{margin:16px 0 28px;background:#151819;border:1px solid #50514b}
+.depot .proof032 img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;margin:auto}
+.depot .proof032 figcaption{color:#ffda83;padding:8px 14px;font-size:14px}
+.depot #profile .proof032 img,.depot[data-page="arena"] .proof032 img{max-height:340px}
+.depot[data-page="giants"] .story-top{--scene:url(../launch/waste/chicken_don.webp)}
+.depot[data-page="true_form"] .story-top{--scene:url(../../assets/curseforge/i-am-giant-and-proud/0.3.2/colossus.webp)}
+.depot[data-page="arena"] .story-top{--scene:url(../launch/waste/xingtian.webp)}
+.depot[data-page="facilities"] .story-top{--scene:url(../../assets/curseforge/i-am-giant-and-proud/0.3.2/base.webp)}
+.depot[data-page="refit"] .story-top{--scene:url(../../assets/curseforge/i-am-giant-and-proud/0.3.2/cockpit.webp)}
+.depot[data-page="turtle"] .story-top{--scene:url(../../assets/curseforge/i-am-giant-and-proud/0.3.2/bridge.webp)}
+.depot .story-top.guide032::before{background:linear-gradient(90deg,#111416 8%,#121617ed 34%,#16181730 89%),var(--scene) right center/auto 100% no-repeat,#151819}
+@media(max-width:650px){
+ .depot .story-top.guide032::before{background:linear-gradient(90deg,#111416ed,#11141685),var(--scene) center/cover}
+ .depot .story-top .jumpLinks{display:flex;flex-wrap:wrap;max-width:100%}
+}
+
+#profile video{display:block;width:100%;max-height:340px}
+.beast-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}
+.beast-info dt{color:var(--gold);font-weight:700}
+.beast-info dd{margin:0}
+.move-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.move-tags span{padding:3px 9px;background:#262c30;border:1px solid #545958;color:#ece4d3;font-size:14px}

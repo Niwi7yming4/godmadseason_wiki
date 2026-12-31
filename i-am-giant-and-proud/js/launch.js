@@ -65,7 +65,7 @@ function home(){
  const upcoming=new Image();upcoming.fetchPriority='low'
  out.innerHTML='<section class="runway" aria-label="出擊坪"><div id="platform"></div><div class="route"><div class="railbar"><div><button id="allStations">全部</button><button id="mechas">機甲 <b>12</b></button><button id="beasts">巨獸 <b>16</b></button></div><span id="station"></span><div><button aria-label="上一站" id="prior">←</button><button id="rotate"></button><button aria-label="下一站" id="next">→</button></div></div><div id="rail" role="group" aria-label="出擊路線，左右鍵切換">'+order.map(k=>'<button><img draggable="false" alt="" src="'+pic(k)+'">'+short(k)+'</button>').join('')+'</div></div></section>'+
  '<div class="below"><section class="first"><img src="'+pic('iron_mecha_core')+'" alt="鐵巨人守衛核心"><div><h2>怎麼上機？</h2><p>先合成核心，再找空地組裝。跟著鐵巨人走一遍。</p></div><a class="go" href="#start">開始上機導覽 <b>→</b></a></section>'+
- '<section class="bulletin"><div><h2>0.3.2　硬碰硬</h2><p>想看刑天和鐵巨人交手？拿開戰哨對地按右鍵，選「刑天 × 鐵巨人」。想自己上場，就帶深海信物到海邊按右鍵，喚醒克蘇魯・真身。</p><div class="jumpLinks"><a href="giants.html">巨獸圖鑑</a> <a href="true_form.html">克蘇魯・真身攻略</a> <a href="arena.html">開戰哨與競技場</a> <a href="facilities.html">設施</a> <a href="refit.html">換裝與座艙</a> <a href="turtle.html">巨龜內部</a></div></div>'+
+ '<section class="bulletin"><div><h2>0.3.3　硬碰硬</h2><p>想看刑天和鐵巨人交手？拿開戰哨對地按右鍵，選「刑天 × 鐵巨人」。想自己上場，就帶深海信物到海邊按右鍵，喚醒克蘇魯・真身。</p><div class="jumpLinks"><a href="giants.html">巨獸圖鑑</a> <a href="true_form.html">克蘇魯・真身攻略</a> <a href="arena.html">開戰哨與競技場</a> <a href="facilities.html">設施</a> <a href="refit.html">換裝與座艙</a> <a href="turtle.html">巨龜內部</a></div></div>'+
  '<div id="download" tabindex="-1"><h2>下載與版本</h2><a class="go" href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">前往 CurseForge 下載 ↗</a> <a class="go" href="versions.html">版本更新 →</a><p><a href="archive.html">歷代版本 →</a></p></div></section></div>'
  $('.below').append($('.first'))
  const btn=all('#rail button'),rail=by('rail'),plat=by('platform')
@@ -305,7 +305,7 @@ window.launchPage=(c,k)=>{
  if(!$('.mast .badge')||!window.restoreMast){
   const brand=$('.brand'),nav=$('.topline nav')
   window.restoreMast={logo:brand.innerHTML,nav:nav.innerHTML}
-  $('.brand').innerHTML='<span class="badge">巨</span><span>我是巨人我驕傲<small>機甲百科　0.3.2</small></span>'
+  $('.brand').innerHTML='<span class="badge">巨</span><span>我是巨人我驕傲<small>機甲百科　0.3.3</small></span>'
   $('.topline nav').innerHTML=[['home','出擊坪'],['start','怎麼上機'],['frames','機甲'],['monsters','巨獸'],['recipes','合成表']].map(([id,n])=>'<a href="'+(id==='monsters'?'giants.html':'#'+id)+'">'+n+'</a>').join('')+'<a href="versions.html">更新</a><a href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">下載</a>'
  }
  for(const a of all('.topline nav a'))if(a.hash===(c==='home'&&q.has('download')?'#home?download':'#'+c))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')

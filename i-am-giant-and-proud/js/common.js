@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id),nav=$('links'),menu=$('menu')
 const english=document.documentElement.lang==='en',story=!$('app'),body=document.body
-const version=location.pathname.match(/0\.\d+\.\d+/)?.[0]||new URLSearchParams(location.search).get('v')||'0.3.2'
+const version=location.pathname.match(/0\.\d+\.\d+/)?.[0]||new URLSearchParams(location.search).get('v')||'0.3.3'
 if(story){
  for(const css of ['launch','waste','depot']){
  const link=document.createElement('link');link.rel='stylesheet';link.href='css/'+css+'.css';document.head.append(link)
@@ -16,7 +16,7 @@ if(story){
 window.mountMast=(c)=>{
  const main=document.querySelector('.brand'),bar=document.querySelector('.topline nav')
  main.innerHTML='<span class="badge"><img src="launch/units/iron_mecha_core.webp" alt=""></span><span>'+(english?'I Am Giant and Proud':'我是巨人我驕傲')+'<small>'+(english?'Wiki':'機甲百科')+'　'+version+'</small></span>'
- if(version!=='0.3.2')return
+ if(version!=='0.3.3')return
  const sections=english?[['home','Home'],['start','Guide'],['frames','Mechas'],['monsters','Titans'],['recipes','Crafting'],['versions','Updates']]:[['home','出擊坪'],['start','怎麼上機'],['frames','機甲'],['monsters','巨獸'],['recipes','合成表'],['versions','更新']]
  bar.innerHTML=sections.map(([k,n])=>'<a href="'+(k==='versions'?'versions.html':k==='monsters'?'giants.html':(story?'index.html':'')+'#'+k)+'" '+(c===k?'aria-current="page"':'')+'>'+n+'</a>').join('')+'<a href="https://www.curseforge.com/minecraft/mc-mods/i-am-giant-and-proud">'+(english?'Download':'下載')+'</a>'
  if(english){
